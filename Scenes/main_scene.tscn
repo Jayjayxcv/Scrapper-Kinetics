@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dcrddgybltapo"]
+
+[ext_resource type="Script" uid="uid://d1mpou53wunm2" path="res://Scenes/main_scene_manager.gd" id="1_iacmt"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_x6ack"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_iacmt"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_6ev3c"]
+[ext_resource type="PackedScene" uid="uid://bobxhvdbpgen0" path="res://Scenes/Entities/Objects/Scrap/scrap.tscn" id="5_iacmt"]
+
+[sub_resource type="Resource" id="Resource_maf8m"]
+script = ExtResource("4_6ev3c")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ev3c"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_52fb6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ia5b"]
+size = Vector3(6, 6, 6)
+
+[node name="MainScene" type="Node3D" unique_id=629318126]
+script = ExtResource("1_iacmt")
+
+[node name="Maincam" type="Camera3D" parent="." unique_id=960655241]
+current = true
+near = 0.48
+
+[node name="PhantomCameraHost" type="Node" parent="Maincam" unique_id=1451020007]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("2_x6ack")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="MainPCam" type="Node3D" parent="." unique_id=891747364]
+top_level = true
+script = ExtResource("3_iacmt")
+follow_mode = 1
+look_at_mode = 1
+tween_resource = SubResource("Resource_maf8m")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=835635767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=437308986]
+shape = SubResource("BoxShape3D_6ev3c")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=895059077]
+transform = Transform3D(60, 0, 0, 0, 2, 0, 0, 0, 60, 0, 0, 0)
+mesh = SubResource("BoxMesh_52fb6")
+
+[node name="Ground2" type="StaticBody3D" parent="." unique_id=471687342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1430326, -10.100759)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground2" unique_id=2091153850]
+shape = SubResource("BoxShape3D_2ia5b")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground2" unique_id=2138298252]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+mesh = SubResource("BoxMesh_52fb6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2072429216]
+transform = Transform3D(1, 0, 0, 0, -0.612907, 0.79015505, 0, -0.79015505, -0.612907, 0, 0, 0)
+shadow_enabled = true
+shadow_blur = 10.0
+
+[node name="SpawnLocations" type="Node3D" parent="." unique_id=1619671402]
+
+[node name="0" type="Marker3D" parent="SpawnLocations" unique_id=292039581 groups=["PlayerSpawnPoint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8883634, 0, -1.7753305)
+
+[node name="1" type="Marker3D" parent="SpawnLocations" unique_id=1960078634 groups=["PlayerSpawnPoint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0984654, 0, -1.7753305)
+
+[node name="2" type="Marker3D" parent="SpawnLocations" unique_id=1316382770 groups=["PlayerSpawnPoint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1261702, 0, 1.1381621)
+
+[node name="3" type="Marker3D" parent="SpawnLocations" unique_id=1161992215 groups=["PlayerSpawnPoint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8883634, 0, 1.1391507)
+
+[node name="4" type="Marker3D" parent="SpawnLocations" unique_id=1103800264 groups=["PlayerSpawnPoint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8883634, 0, 3.517849)
+
+[node name="5" type="Marker3D" parent="SpawnLocations" unique_id=600076109 groups=["PlayerSpawnPoint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9939518, 0, 3.5016546)
+
+[node name="6" type="Marker3D" parent="SpawnLocations" unique_id=2070352362 groups=["PlayerSpawnPoint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8883634, 0, 6.120792)
+
+[node name="7" type="Marker3D" parent="SpawnLocations" unique_id=738771651 groups=["PlayerSpawnPoint"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7200875, 0, 6.1603723)
+
+[node name="Scrap" parent="." unique_id=1842436542 instance=ExtResource("5_iacmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5406895, 0.5, 2.4164128)

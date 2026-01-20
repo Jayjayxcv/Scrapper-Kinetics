@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bobxhvdbpgen0"]
+
+[ext_resource type="PackedScene" uid="uid://dhfbsml2dd3pr" path="res://Systems/Interaction/interaction_component.tscn" id="1_2gftf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1eoh8"]
+albedo_color = Color(0.6862745, 0.09803922, 0.16470589, 1)
+emission_enabled = true
+emission = Color(0.78431374, 0.7137255, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kbn6g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rc8eh"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_2gftf"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Scrap" type="RigidBody3D" unique_id=1842436542]
+collision_layer = 3
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1701443313]
+material_override = SubResource("StandardMaterial3D_1eoh8")
+mesh = SubResource("BoxMesh_kbn6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1076642709]
+shape = SubResource("BoxShape3D_rc8eh")
+
+[node name="InteractionComponent" parent="." unique_id=864867556 node_paths=PackedStringArray("object_ref") instance=ExtResource("1_2gftf")]
+object_ref = NodePath("..")
+interaction_type = 0
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1195217685]
+replication_config = SubResource("SceneReplicationConfig_2gftf")

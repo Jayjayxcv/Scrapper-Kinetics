@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dhfbsml2dd3pr"]
+
+[ext_resource type="Script" uid="uid://dx6fkpt2ycnlo" path="res://Systems/Interaction/interaction_component.gd" id="1_7k236"]
+
+[node name="InteractionComponent" type="Node" unique_id=864867556]
+script = ExtResource("1_7k236")
+interaction_type = null

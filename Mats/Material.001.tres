@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dcnysubti1ecm"]
+
+[resource]
+resource_name = "Material.001"
+transparency = 1
+blend_mode = 1
+cull_mode = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.20985234, 0.3874587, 0.90655667, 1)
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://lnp1o3ihto5o"]
+
+[ext_resource type="Script" uid="uid://bknv0xij1p34" path="res://Scripts/player.gd" id="1_nqm6o"]
+[ext_resource type="PackedScene" uid="uid://bc7pjw4bcmijy" path="res://Models/Player.fbx" id="1_rd5lp"]
+[ext_resource type="PackedScene" uid="uid://de55exyv4kfso" path="res://Systems/Interaction/interaction_controller.tscn" id="3_qbyki"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_br7jp"]
+radius = 0.20751953
+height = 1.4887695
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_nqm6o"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Player" type="CharacterBody3D" unique_id=1039868724]
+script = ExtResource("1_nqm6o")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=191916389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09949541)
+
+[node name="Player" parent="Pivot" unique_id=697575216 instance=ExtResource("1_rd5lp")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CamSpot" type="Marker3D" parent="Pivot" unique_id=29022006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2795132, -0.17081669)
+
+[node name="InteractionRaycast" type="RayCast3D" parent="Pivot/CamSpot" unique_id=920881501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07060397, -0.16205311)
+target_position = Vector3(0, 0, -2)
+collision_mask = 3
+
+[node name="Hand" type="Marker3D" parent="Pivot/CamSpot/InteractionRaycast" unique_id=1807977950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.9976974)
+
+[node name="NameTag" type="Label3D" parent="Pivot" unique_id=2051014789]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.573767, -0.065757126)
+text = "Employee"
+outline_size = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=517990816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7407919, -0.008946896)
+shape = SubResource("CapsuleShape3D_br7jp")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=424792790]
+replication_config = SubResource("SceneReplicationConfig_nqm6o")
+
+[node name="InteractionController" parent="." unique_id=1160296632 instance=ExtResource("3_qbyki")]
