@@ -4,4 +4,3 @@
 
 [node name="InteractionComponent" type="Node" unique_id=864867556]
 script = ExtResource("1_7k236")
-interaction_type = null
