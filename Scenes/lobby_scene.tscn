@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cu7ed7jvm17ie" path="res://Scripts/multiplayer_controller.gd" id="1_v0j6l"]
 
-[node name="LanLobbyScreen" type="Control" unique_id=959258781]
+[node name="LobbyScene" type="Control" unique_id=959258781]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
