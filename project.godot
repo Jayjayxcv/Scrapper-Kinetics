@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Scrapper-Kinetics-LLC"
-run/main_scene="uid://b33hwu4vs2j0t"
+run/main_scene="uid://jyxaqp2eiogp"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -30,7 +30,7 @@ gdscript/warnings/unsafe_call_argument=2
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg")
+enabled=PackedStringArray("res://addons/nodetunnel/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
 
 [input]
 
@@ -90,3 +90,4 @@ secondary_interact={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

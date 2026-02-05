@@ -63,6 +63,9 @@ transform = Transform3D(1, 0, 0, 0, -0.612907, 0.79015505, 0, -0.79015505, -0.61
 shadow_enabled = true
 shadow_blur = 10.0
 
+[node name="Scrap" parent="." unique_id=1842436542 instance=ExtResource("5_iacmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5406895, 0.5, 2.4164128)
+
 [node name="SpawnLocations" type="Node3D" parent="." unique_id=1619671402]
 
 [node name="0" type="Marker3D" parent="SpawnLocations" unique_id=292039581 groups=["PlayerSpawnPoint"]]
@@ -88,6 +91,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8883634, 0, 6.120792)
 
 [node name="7" type="Marker3D" parent="SpawnLocations" unique_id=738771651 groups=["PlayerSpawnPoint"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7200875, 0, 6.1603723)
-
-[node name="Scrap" parent="." unique_id=1842436542 instance=ExtResource("5_iacmt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5406895, 0.5, 2.4164128)

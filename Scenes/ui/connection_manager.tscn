@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://bnj7t2o87d5tm"]
+
+[ext_resource type="Script" uid="uid://bbn5df1w8n3og" path="res://Scenes/ui/connection_manager.gd" id="1_l3p56"]
+[ext_resource type="Script" uid="uid://drcd30rkoh4iy" path="res://Scenes/ui/enet_connection_manager.gd" id="1_uubqg"]
+[ext_resource type="Script" uid="uid://rphxbrfmsxnt" path="res://Scenes/ui/relay_connection_manager.gd" id="3_08bll"]
+
+[node name="ConnectionManager" type="Control" unique_id=450805025 node_paths=PackedStringArray("enet", "relay")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l3p56")
+enet = NodePath("MarginContainer/ConnectionMethods/Enet")
+relay = NodePath("MarginContainer/ConnectionMethods/Relay")
+
+[node name="TitleContainer" type="MarginContainer" parent="." unique_id=1785050434]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 20
+
+[node name="Label" type="Label" parent="TitleContainer" unique_id=1012644838]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Connect To Lobby"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1331903422]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -46.5
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 250
+theme_override_constants/margin_right = 250
+
+[node name="ConnectionMethods" type="VBoxContainer" parent="MarginContainer" unique_id=1128687920]
+layout_mode = 2
+
+[node name="Relay" type="PanelContainer" parent="MarginContainer/ConnectionMethods" unique_id=154961951]
+layout_mode = 2
+script = ExtResource("3_08bll")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ConnectionMethods/Relay" unique_id=533636538]
+layout_mode = 2
+
+[node name="RelayLabel" type="Label" parent="MarginContainer/ConnectionMethods/Relay/VBoxContainer" unique_id=1141689824]
+layout_mode = 2
+text = "Connect Via Relay (Recommended)"
+
+[node name="HostRelay" type="Button" parent="MarginContainer/ConnectionMethods/Relay/VBoxContainer" unique_id=2059423595]
+layout_mode = 2
+text = "Host Via Relay"
+
+[node name="JoinMenu" type="HBoxContainer" parent="MarginContainer/ConnectionMethods/Relay/VBoxContainer" unique_id=1896919765]
+layout_mode = 2
+
+[node name="RoomCode" type="LineEdit" parent="MarginContainer/ConnectionMethods/Relay/VBoxContainer/JoinMenu" unique_id=1874006]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Room Code Here"
+
+[node name="Join" type="Button" parent="MarginContainer/ConnectionMethods/Relay/VBoxContainer/JoinMenu" unique_id=629151393]
+layout_mode = 2
+text = "Join"
+
+[node name="Enet" type="PanelContainer" parent="MarginContainer/ConnectionMethods" unique_id=1472601259 node_paths=PackedStringArray("host_ip", "host_port")]
+layout_mode = 2
+script = ExtResource("1_uubqg")
+host_ip = NodePath("VBoxContainer/JoinMenu/HostIp")
+host_port = NodePath("VBoxContainer/JoinMenu/HostPort")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ConnectionMethods/Enet" unique_id=1148885954]
+layout_mode = 2
+
+[node name="EnetLabel" type="Label" parent="MarginContainer/ConnectionMethods/Enet/VBoxContainer" unique_id=283657500]
+layout_mode = 2
+text = "Connect Via Enet"
+
+[node name="HostEnet" type="Button" parent="MarginContainer/ConnectionMethods/Enet/VBoxContainer" unique_id=52790973]
+layout_mode = 2
+text = "Host Via Enet"
+
+[node name="JoinMenu" type="HBoxContainer" parent="MarginContainer/ConnectionMethods/Enet/VBoxContainer" unique_id=122109200]
+layout_mode = 2
+
+[node name="HostIp" type="LineEdit" parent="MarginContainer/ConnectionMethods/Enet/VBoxContainer/JoinMenu" unique_id=1251276891]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "127.0.0.1"
+
+[node name="HostPort" type="LineEdit" parent="MarginContainer/ConnectionMethods/Enet/VBoxContainer/JoinMenu" unique_id=1595238852]
+layout_mode = 2
+text = "25565"
+
+[node name="Join" type="Button" parent="MarginContainer/ConnectionMethods/Enet/VBoxContainer/JoinMenu" unique_id=281265615]
+layout_mode = 2
+text = "Join"
+
+[connection signal="pressed" from="MarginContainer/ConnectionMethods/Relay/VBoxContainer/HostRelay" to="MarginContainer/ConnectionMethods/Relay" method="_on_host_relay_pressed"]
+[connection signal="pressed" from="MarginContainer/ConnectionMethods/Relay/VBoxContainer/JoinMenu/Join" to="MarginContainer/ConnectionMethods/Relay" method="_on_join_pressed"]
+[connection signal="pressed" from="MarginContainer/ConnectionMethods/Enet/VBoxContainer/HostEnet" to="MarginContainer/ConnectionMethods/Enet" method="_on_host_enet_pressed"]
+[connection signal="pressed" from="MarginContainer/ConnectionMethods/Enet/VBoxContainer/JoinMenu/Join" to="MarginContainer/ConnectionMethods/Enet" method="_on_join_pressed"]

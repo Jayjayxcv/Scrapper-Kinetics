@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://ct7dmftfiohku"]
+
+[ext_resource type="Script" uid="uid://c1tmh0kffu1gi" path="res://scenes/ui/lobby.gd" id="1_6oakf"]
+[ext_resource type="PackedScene" uid="uid://bkb432v3n77qg" path="res://scenes/ui/player_card.tscn" id="2_efll3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_r5v3i"]
+font_size = 32
+
+[node name="Lobby" type="Control" unique_id=1737114126 node_paths=PackedStringArray("host_controls", "player_cards")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6oakf")
+host_controls = [NodePath("Centered/Controls/Start")]
+player_card = ExtResource("2_efll3")
+player_cards = NodePath("Centered/PlayerCards")
+
+[node name="TitleMargin" type="MarginContainer" parent="." unique_id=2123615782]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 22
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TitleMargin" unique_id=668452260]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="TitleMargin/VBoxContainer" unique_id=902148204]
+layout_mode = 2
+text = "Waiting Lobby"
+label_settings = SubResource("LabelSettings_r5v3i")
+
+[node name="RoomCode" type="Label" parent="TitleMargin/VBoxContainer" unique_id=364839854]
+layout_mode = 2
+text = "Room Code: #####"
+horizontal_alignment = 1
+
+[node name="Centered" type="VBoxContainer" parent="." unique_id=573873418]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -20.0
+offset_right = 96.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 17
+
+[node name="PlayerCards" type="HBoxContainer" parent="Centered" unique_id=171467502]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayerCardSpawner" type="MultiplayerSpawner" parent="Centered/PlayerCards" unique_id=1130840316]
+_spawnable_scenes = PackedStringArray("uid://bkb432v3n77qg")
+spawn_path = NodePath("..")
+
+[node name="Controls" type="HBoxContainer" parent="Centered" unique_id=536840896]
+layout_mode = 2
+alignment = 1
+
+[node name="Start" type="Button" parent="Centered/Controls" unique_id=717071376]
+layout_mode = 2
+text = "Start Game"
+
+[node name="Quit" type="Button" parent="Centered/Controls" unique_id=1334070658]
+layout_mode = 2
+text = "Quit Game"
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="Centered/Controls/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Centered/Controls/Quit" to="." method="_on_quit_pressed"]
