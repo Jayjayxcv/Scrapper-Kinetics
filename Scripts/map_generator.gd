@@ -1,0 +1,366 @@
+extends Node3D
+
+@export var random_seed: int = 0   # 0 = random each run
+
+@export var prefabs: Array[PackedScene] = [] # add room options to this
+@export var dead_end: PackedScene # dead end, not permanent
+@export var first_door: Marker3D
+var doors: Array[Transform3D] = [] # not all doors, just unconneced ones
+var walls: Array[Transform3D] = [] # not all walls, just exposed ones
+
+@export var goal_rooms: int = 10 # how many rooms the map should have
+var rooms: int = 2 # counts rooms that will be placed but arent yet 
+
+var grid_map: Array[Vector3i]
+#var grid_map: Dictionary = {} # Keys: Vector3i, Values: RoomSegment
+@export var first_cell: Marker3D # Start room cell
+var cell_size: float = 10.0    # The physical size of one grid unit
+
+func _ready() -> void:
+	if prefabs.is_empty():
+		push_warning("No prefabs assigned!")
+		return
+		
+	if random_seed != 0:
+		seed(random_seed)
+	else:
+		randomize()
+		
+	if first_door:
+		doors.append(first_door.global_transform)
+	else:
+		push_error("Missing start 'ExitDoor'")
+		
+	var grid_pos: Vector3i = Vector3i(
+		int(round(first_cell.global_transform.origin.x / cell_size) as float),
+		int(round(first_cell.global_transform.origin.y / cell_size) as float),
+		int(round(first_cell.global_transform.origin.z / cell_size) as float)
+	)
+	grid_map.append(grid_pos)
+	
+	while rooms <= goal_rooms:
+		if doors.size() == 0:
+			break
+		
+		var fits: bool = true # if the room fits in the attempted location
+		var prefab: PackedScene # prefab to attempt to place
+		var instance: RoomSegment # instance of the room from the prefab
+		#var solid_walls: Array[Vector3i] = [] # should hold the global locations of the solid walls placed rooms
+		var door: int = randi() % doors.size() # picks a random door to try and place a room at
+		
+		var rooms_to_try: Array[PackedScene] = prefabs
+		while rooms_to_try.size() > 0:
+			var prefab_pick: int = randi() % prefabs.size()
+			prefab = rooms_to_try[prefab_pick]
+			instance = prefab.instantiate() as RoomSegment
+			
+			var needed_cells: Array[Vector3i] = [] # should hold the global locations of the cells from the room from the prefab
+			var test_walls: Array[Vector3i] = [] # should hold the global locations of the solid walls from the room from the prefab
+			var test_doors: Array[Vector3i] = [] # should hold the global locations of the doors from the room from the prefab
+			
+			# check if cells in the new room would overlap
+			for cell in instance.get_cells():
+				grid_pos = Vector3i(
+					int(round(cell.global_transform.origin.x / cell_size) as float),
+					int(round(cell.global_transform.origin.y / cell_size) as float),
+					int(round(cell.global_transform.origin.z / cell_size) as float)
+				)
+				needed_cells.append(grid_pos)
+			for cell in needed_cells:
+				if grid_map.has(cell):
+					fits = false
+			
+			# check if walls in the new room would cover an existing door
+			for wall in instance.get_walls():
+				grid_pos = Vector3i(
+					int(round(wall.global_transform.origin.x / cell_size) as float),
+					int(round(wall.global_transform.origin.y / cell_size) as float),
+					int(round(wall.global_transform.origin.z / cell_size) as float)
+				)
+				test_walls.append(grid_pos)
+			for test_door in doors:
+				var test_door_pos: Vector3i = Vector3i(
+					int(round(test_door.origin.x / cell_size) as float),
+					int(round(test_door.origin.y / cell_size) as float),
+					int(round(test_door.origin.z / cell_size) as float)
+				)
+				if test_walls.has(test_door_pos):
+					fits = false
+			
+			# check if doors in the new room would be covered by an existing wall
+			for test_door in instance.get_exits():
+				grid_pos = Vector3i(
+					int(round(test_door.global_transform.origin.x / cell_size) as float),
+					int(round(test_door.global_transform.origin.y / cell_size) as float),
+					int(round(test_door.global_transform.origin.z / cell_size) as float)
+				)
+				test_doors.append(grid_pos)
+			for test_wall in walls:
+				var test_wall_pos: Vector3i = Vector3i(
+					int(round(test_wall.origin.x / cell_size) as float),
+					int(round(test_wall.origin.y / cell_size) as float),
+					int(round(test_wall.origin.z / cell_size) as float)
+				)
+				if test_doors.has(test_wall_pos):
+					fits = false
+			
+			# places the room in the scene
+			if fits:
+				add_child(instance)
+				instance.global_transform = doors[door]
+				doors.remove_at(door)
+				
+				# add new room cells to permanent cells
+				for cell in instance.get_cells():
+					grid_pos = Vector3i(
+						int(round(cell.global_transform.origin.x / cell_size) as float),
+						int(round(cell.global_transform.origin.y / cell_size) as float),
+						int(round(cell.global_transform.origin.z / cell_size) as float)
+					)
+					grid_map.append(grid_pos)
+				
+				# adds new rooms exit doors to doors list
+				for x in instance.get_exits():
+					doors.append(x.global_transform)
+					rooms = rooms + 1
+				
+				# remove paired exit doors
+				
+				# add new room exposed walls, remove covered walls
+				
+				
+				# 
+				
+				break
+			else:
+				rooms_to_try.remove_at(prefab_pick)
+			
+		
+		
+		
+		#while !fits:
+			#fits = true
+			#prefab = prefabs[randi() % prefabs.size()] # random room
+			#instance = prefab.instantiate() as RoomSegment 
+			#needed_cells = instance.get_global_occupied_cells(grid_pos)
+			#for cell in needed_cells:
+				#if grid_map.has(cell):
+					#fits = false
+		#for cell in needed_cells:
+			#grid_map[cell] = instance
+			
+		#var door: int 
+		#prefab = prefabs[randi() % prefabs.size()] # random room
+		#instance = prefab.instantiate() as RoomSegment 
+		#while !fits:
+			#fits = true
+			##door = randi() % doors.size() # random door
+			#needed_cells = instance.get_global_occupied_cells(grid_pos)
+			#for cell in needed_cells:
+				#if grid_map.has(cell):
+					#fits = false
+		#for cell in needed_cells:
+			#grid_map[cell] = instance
+		
+		## places the room in the scene
+		#add_child(instance)
+		#instance.global_transform = doors[door]
+		#doors.remove_at(door)
+		## adds new rooms exit doors to doors list
+		#for x in instance.get_exits():
+			#doors.append(x.global_transform)
+			#rooms = rooms + 1
+			
+	#Add dead end rooms untill all doors are connected
+	#while doors.size() > 0:
+		#var prefab: PackedScene = dead_end
+		#var instance: RoomSegment = prefab.instantiate() as RoomSegment 
+		#var door: int = randi() % doors.size() # random door
+		#add_child(instance)
+		#instance.global_transform = doors[door]
+		#doors.remove_at(door)
+
+
+
+
+
+
+
+
+#Closed branching
+
+#@export var random_seed: int = 0   # 0 = random each run
+#
+#@export var prefabs: Array[PackedScene] = []
+#@export var dead_end: PackedScene
+#@export var exit_marker: Marker3D
+#var next_spawn_transform: Array[Transform3D] = []
+#
+#@export var goal_rooms: int = 10
+#var rooms: int = 2
+#
+#func _ready() -> void:
+	#if prefabs.is_empty():
+		#push_warning("No prefabs assigned!")
+		#return
+		#
+	#if random_seed != 0:
+		#seed(random_seed)
+	#else:
+		#randomize()
+		#
+	#if exit_marker:
+		#next_spawn_transform.append(exit_marker.global_transform)
+	#else:
+		#push_error("Missing start 'ExitDoor'")
+#
+	#while rooms <= goal_rooms:
+		#if next_spawn_transform.size() == 0:
+			#break
+		#var prefab: PackedScene = prefabs[randi() % prefabs.size()] # random room
+		#var instance: RoomSegment = prefab.instantiate() as RoomSegment 
+		#var door: int = randi() % next_spawn_transform.size() # random door
+		#add_child(instance)
+		#instance.global_transform = next_spawn_transform[door]
+		#next_spawn_transform.remove_at(door)
+		#for x in instance.get_exits():
+			#next_spawn_transform.append(x.global_transform)
+			#rooms = rooms + 1
+			#
+	#while next_spawn_transform.size() > 0:
+		#var prefab: PackedScene = dead_end
+		#var instance: RoomSegment = prefab.instantiate() as RoomSegment 
+		#var door: int = randi() % next_spawn_transform.size() # random door
+		#add_child(instance)
+		#instance.global_transform = next_spawn_transform[door]
+		#next_spawn_transform.remove_at(door)
+
+#basic branching
+
+#@export var random_seed: int = 0   # 0 = random each run
+#
+#@export var prefabs: Array[PackedScene] = []
+#@export var exit_marker: Marker3D
+#var next_spawn_transform: Array[Transform3D] = []
+#
+#var doors: int = 1
+#
+#func _ready() -> void:
+	#if prefabs.is_empty():
+		#push_warning("No prefabs assigned!")
+		#return
+		#
+	#if random_seed != 0:
+		#seed(random_seed)
+	#else:
+		#randomize()
+		#
+	#if exit_marker:
+		#next_spawn_transform.append(exit_marker.global_transform)
+	#else:
+		#push_error("Missing start 'ExitDoor'")
+#
+	#for i in range(10):
+		#if next_spawn_transform.size() == 0:
+			#break
+		#var prefab: PackedScene = prefabs[randi() % prefabs.size()] # random room
+		#var instance: RoomSegment = prefab.instantiate() as RoomSegment 
+		#var door: int = randi() % next_spawn_transform.size() # random door
+		#add_child(instance)
+		#instance.global_transform = next_spawn_transform[door]
+		#next_spawn_transform.remove_at(door)
+		##next_spawn_transform.append(instance.get_exits())
+		#for x in instance.get_exits():
+			#next_spawn_transform.append(x.global_transform)
+			
+#random linear
+
+#@export var prefabs: Array[PackedScene] = []
+#@export var start: PackedScene
+#var next_spawn_transform: Transform3D = Transform3D.IDENTITY
+#
+#func _ready() -> void:
+	#if prefabs.is_empty():
+		#push_warning("No prefabs assigned!")
+		#return
+		#
+	#var prefab: PackedScene = start
+	#var instance: Node3D = prefab.instantiate() as Node3D
+	#
+	#add_child(instance)
+	#instance.global_transform = next_spawn_transform
+	#var exit_marker: Marker3D = instance.find_child("ExitDoor", true, false)
+	#if exit_marker and exit_marker is Marker3D:
+		#next_spawn_transform = exit_marker.global_transform
+	#else:
+		#push_error("Missing 'ExitDoor' in: " + instance.name)
+		#
+	#while 1 == 1:
+		#prefab = prefabs[randi() % prefabs.size()]
+		#instance = prefab.instantiate() as Node3D
+		#
+		#add_child(instance)
+		#instance.global_transform = next_spawn_transform
+		#exit_marker = instance.find_child("ExitDoor", true, false)
+		#if exit_marker and exit_marker is Marker3D:
+			#next_spawn_transform = exit_marker.global_transform
+		#else:
+			#push_error("Missing 'ExitDoor' in: " + instance.name)
+			#break
+
+#planned Linear
+
+#@export var prefabs: Array[PackedScene] = []
+#var next_spawn_transform: Transform3D = Transform3D.IDENTITY
+#
+#func _ready() -> void:
+	#if prefabs.is_empty():
+		#push_warning("No prefabs assigned!")
+		#return
+		#
+	#for x in range(prefabs.size()):
+		#var prefab: PackedScene = prefabs[x]
+		#var instance: Node3D = prefab.instantiate() as Node3D
+		#
+		#add_child(instance)
+		#instance.global_transform = next_spawn_transform
+		##var exit_marker: Marker3D = instance.get_node("ExitDoor")
+		#var exit_marker: Marker3D = instance.find_child("ExitDoor", true, false)
+		#if exit_marker and exit_marker is Marker3D:
+			#next_spawn_transform = exit_marker.global_transform
+		#else:
+			#push_error("Missing 'ExitDoor' in: " + instance.name)
+			#break
+
+#Random Grid
+
+#@export var grid_size: int = 5
+#@export var tile_spacing: Vector3 = Vector3(10.0, 0.0, 10.0)
+#func _ready() -> void:
+	#if prefabs.is_empty():
+		#push_warning("No prefabs assigned!")
+		#return
+#
+	#if random_seed != 0:
+		#seed(random_seed)
+	#else:
+		#randomize()
+#
+	#spawn_grid()
+#
+#func spawn_grid() -> void:
+	#for x in range(grid_size):
+		#for z in range(grid_size):
+			#spawn_random_at(x, z)
+#
+#func spawn_random_at(x: int, z: int) -> void:
+	#var prefab: PackedScene = prefabs[randi() % prefabs.size()]
+	#var instance: Node3D = prefab.instantiate() as Node3D
+#
+	#instance.position = Vector3(
+		#x * tile_spacing.x,
+		#0.0,
+		#z * tile_spacing.z
+	#)
+#
+	#add_child(instance)

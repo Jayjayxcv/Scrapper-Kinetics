@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ctjbo70ihinb5"]
+
+[ext_resource type="Script" uid="uid://ds2ugggd3mudd" path="res://Scripts/map_generator.gd" id="1_dnmnp"]
+[ext_resource type="PackedScene" uid="uid://vpy4k5sk1lda" path="res://Prefabs/start_room.tscn" id="6_rromn"]
+
+[node name="MapGenerationScene" type="Node3D" unique_id=2004740745]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=935342504]
+script = ExtResource("1_dnmnp")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=959536550]
+transform = Transform3D(1, 0, 0, 0, 0.31125697, 0.9503258, 0, -0.9503258, 0.31125697, 19.147217, 31.557304, 11.492508)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1665765705]
+transform = Transform3D(1, 0, 0, 0, 0.07887669, 0.9968844, 0, -0.9968844, 0.07887669, 0, 6.392145, 0)
+
+[node name="StartRoom" parent="." unique_id=1071853269 instance=ExtResource("6_rromn")]
+
+[node name="StartRoomExitDoor" type="Marker3D" parent="." unique_id=720945846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="Tile1" type="Marker3D" parent="." unique_id=942443810]
