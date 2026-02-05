@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bkb432v3n77qg"]
+
+[node name="PlayerCard" type="VBoxContainer" unique_id=805966578]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1149205748]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=1334975092]
+layout_mode = 2
+text = "Player"
+horizontal_alignment = 1

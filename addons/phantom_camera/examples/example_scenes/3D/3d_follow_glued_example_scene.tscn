@@ -32,7 +32,7 @@ uv1_world_triplanar = true
 [node name="MainCamera3D" type="Camera3D" parent="." unique_id=774895304]
 unique_name_in_owner = true
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 0.638767, 0.7694, 0, -0.7694, 0.638768, 0, 6.39, 7)
+transform = Transform3D(0.999954, 0, 0, 0, 0.638683, 0.769345, 0, -0.769298, 0.638723, 0, 6.39, 7)
 
 [node name="PhantomCameraHost" type="Node" parent="MainCamera3D" unique_id=2102933072]
 process_priority = 300
@@ -63,7 +63,7 @@ follow_damping_value = Vector3(0.3, 0.3, 0.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.39, 7)
 enable_gravity = false
 
-[node name="PlayerVisual" parent="Player/PlayerCharacterBody3D" index="2"]
+[node name="PlayerVisual" parent="Player/PlayerCharacterBody3D" index="2" unique_id=1812902978]
 visible = false
 
 [node name="NPCs" type="Node" parent="." unique_id=1200601900]

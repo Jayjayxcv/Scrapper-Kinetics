@@ -234,6 +234,7 @@ text = "[WASD] to move
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1425454969]
 physics_interpolation_mode = 1
 position = Vector2(227, -28)
+offset = Vector2(-0.47353652, 8.713318)
 ignore_rotation = false
 zoom = Vector2(1.5, 1.5)
 editor_draw_limits = true

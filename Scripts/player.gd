@@ -12,8 +12,10 @@ class_name Player extends CharacterBody3D
 
 var target_velocity: Vector3 = Vector3.ZERO
 
+func _enter_tree() -> void:
+	set_multiplayer_authority(int(str(name)))
+
 func _ready() -> void:
-	$MultiplayerSynchronizer.set_multiplayer_authority(str(name).to_int())
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	

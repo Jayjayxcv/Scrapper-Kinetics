@@ -207,7 +207,7 @@ unique_name_in_owner = true
 visible = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1985985096]
-physics_interpolation_mode = 1
+physics_interpolation_mode = 2
 position = Vector2(374, -216)
 zoom = Vector2(1.5, 1.5)
 editor_draw_limits = true
