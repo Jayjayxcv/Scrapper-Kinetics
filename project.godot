@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Scrapper-Kinetics-LLC"
-run/main_scene="uid://b33hwu4vs2j0t"
+run/main_scene="uid://jyxaqp2eiogp"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
