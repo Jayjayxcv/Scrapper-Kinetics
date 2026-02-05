@@ -8,7 +8,7 @@ var last_potential_object: Object
 
 var interaction_component: InteractionComponent
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if $"../MultiplayerSynchronizer".get_multiplayer_authority() != multiplayer.get_unique_id():
 		return
 	
