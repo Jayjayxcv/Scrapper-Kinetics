@@ -16,20 +16,25 @@ var rooms: int = 2 # counts rooms that will be placed but arent yet
 var grid_map: Array[Vector3i]
 #var grid_map: Dictionary = {} # Keys: Vector3i, Values: RoomSegment
 @export var first_cell: Marker3D # Start room cell
-var cell_size: float = 10.0    # The physical size of one grid unit
+var cell_size: float = 1.0    # The physical size of one grid unit
 
 func _ready() -> void:
+	print("Goal rooms: ", goal_rooms)
+	print("Starting rooms count: ", rooms)
+	
 	if prefabs.is_empty():
 		push_warning("No prefabs assigned!")
 		return
 		
 	if random_seed != 0:
 		seed(random_seed)
+		print("Using seed: ", random_seed)
 	else:
 		randomize()
 		
 	if first_door:
 		doors.append(first_door.global_transform)
+		print("First door added at: ", first_door.global_transform.origin)
 	else:
 		push_error("Missing start 'ExitDoor'")
 		
@@ -49,8 +54,17 @@ func _ready() -> void:
 		int(round(first_cell.global_transform.origin.z / cell_size) as float)
 	)
 	grid_map.append(grid_pos)
+	print("First cell added at: ", grid_pos)
+	
+	var iteration: int = 0
+	print("\nIntermediate rooms placement start")
 	
 	while rooms <= goal_rooms:
+		iteration += 1
+		print("\nLoop count: ", iteration)
+		print("Current rooms: ", rooms, " / ", goal_rooms)
+		print("Available doors: ", doors.size())
+		
 		if doors.size() == 0:
 			break
 		
@@ -58,10 +72,13 @@ func _ready() -> void:
 		var instance: RoomSegment # instance of the room from the prefab
 		#var solid_walls: Array[Vector3i] = [] # should hold the global locations of the solid walls placed rooms
 		var door: int = randi() % doors.size() # picks a random door to try and place a room at
+		print("Next door position: ", doors[door].origin)
 		
 		#var rooms_to_try: Array[PackedScene] = prefabs # makes rooms_to_try and prefabs shared ... BAD dont do this in the future
 		var rooms_to_try: Array[PackedScene] = prefabs.duplicate() # makes rooms_to_try a copy of prefabs ... the right way to do this
 		while rooms_to_try.size() > 0:
+			print("Rooms to try: ", rooms_to_try.size())
+			
 			var fits: bool = true # if the room fits in the attempted location
 		
 			var prefab_pick: int = randi() % rooms_to_try.size()
@@ -69,6 +86,7 @@ func _ready() -> void:
 			instance = prefab.instantiate() as RoomSegment
 			add_child(instance) # line 70, getting an error
 			instance.global_transform = doors[door]
+			print("Room placed at: ", instance.global_transform.origin)
 			
 			var needed_cells: Array[Vector3i] = [] # should hold the global locations of the cells from the room from the prefab
 			var test_walls: Array[Vector3i] = [] # should hold the global locations of the solid walls from the room from the prefab
@@ -84,6 +102,7 @@ func _ready() -> void:
 				needed_cells.append(grid_pos)
 			for cell in needed_cells:
 				if grid_map.has(cell):
+					print("Room overlap at: ", cell)
 					fits = false
 			
 			# check if walls in the new room would cover an existing door
@@ -101,6 +120,7 @@ func _ready() -> void:
 					int(round(test_door.origin.z / cell_size) as float)
 				)
 				if test_walls.has(test_door_pos):
+					print("Wall covers door at: ", test_door_pos)
 					fits = false
 			
 			# check if doors in the new room would be covered by an existing wall
@@ -113,11 +133,15 @@ func _ready() -> void:
 				test_doors.append(grid_pos)
 			for test_door in test_doors:
 				if walls.has(test_door):
+					print("Door blocked by wall at: ", test_door)
 					fits = false
 			
 			# places the room in the scene
 			if fits:
+				print("Room fits")
+				print("Door count: ", doors.size())
 				doors.remove_at(door)
+				print("Becomes door count: ", doors.size())
 				
 				# add new room cells to permanent cells
 				for cell in instance.get_cells():
@@ -127,6 +151,8 @@ func _ready() -> void:
 						int(round(cell.global_transform.origin.z / cell_size) as float)
 					)
 					grid_map.append(grid_pos)
+					print("New cell at: ", grid_pos)
+				print("Added ", instance.get_cells().size(), " cells. Total cells: ", grid_map.size())
 				
 				# adds new rooms exit doors to, and remove paired exit doors from, doors list
 				for x in instance.get_exits(): # for each new exit
@@ -147,12 +173,14 @@ func _ready() -> void:
 							doors.remove_at(i)
 							rooms -= 1
 							is_new = false
+							print("Door pair at: ", new_exit_pos, ", Expected room count: ", rooms)
 							break
 						else:
 							i += 1
 					if is_new:
 						doors.append(x.global_transform)
 						rooms = rooms + 1
+						print("New door at: ", new_exit_pos, ", Expected room count: ", rooms)
 				
 				# add new room exposed walls, remove covered walls
 				for x in instance.get_walls(): # for each new wall
@@ -176,16 +204,24 @@ func _ready() -> void:
 			else:
 				instance.queue_free()
 				rooms_to_try.remove_at(prefab_pick)
-			
+				
+	print("Intermediate rooms placed, doors remaining: ", doors, ", Final expected room count: ", rooms)
 	#Add dead end rooms untill all doors are connected
 	while doors.size() > 0:
 		var prefab: PackedScene = dead_end
 		var instance: RoomSegment = prefab.instantiate() as RoomSegment 
 		var door: int = randi() % doors.size() # random door
+		var test_door_pos: Vector3i = Vector3i(
+			int(round(doors[door].origin.x / cell_size) as float), # doors[door] from doors is a transform3d
+			int(round(doors[door].origin.y / cell_size) as float),
+			int(round(doors[door].origin.z / cell_size) as float)
+		)
+		print("Closing room at: ", test_door_pos)
 		add_child(instance)
 		instance.global_transform = doors[door]
 		doors.remove_at(door)
-		
+	
+	print("All rooms placed")
 		
 		# OLD DO NOT USE
 		#while !fits:
