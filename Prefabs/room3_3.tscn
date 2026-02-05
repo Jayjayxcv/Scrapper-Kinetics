@@ -26,10 +26,11 @@ size = Vector3(3, 2, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_2vyca"]
 size = Vector3(3, 2, 1)
 
-[node name="StartRoom" type="Node3D" unique_id=1071853269 node_paths=PackedStringArray("exit_points", "tiles")]
+[node name="StartRoom" type="Node3D" unique_id=1071853269 node_paths=PackedStringArray("exit_points", "cells", "walls")]
 script = ExtResource("1_e1g3h")
 exit_points = [NodePath("EntranceDoor/ExitDoor"), NodePath("EntranceDoor/ExitDoor2")]
-tiles = [NodePath("EntranceDoor/Tile1")]
+cells = [NodePath("EntranceDoor/Tile1")]
+walls = [NodePath("EntranceDoor/Wall")]
 
 [node name="EntranceDoor" type="Marker3D" parent="." unique_id=865914100]
 
@@ -115,3 +116,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0
 
 [node name="Tile1" type="Marker3D" parent="EntranceDoor" unique_id=876071971]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="Wall" type="Marker3D" parent="EntranceDoor" unique_id=1133279758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)

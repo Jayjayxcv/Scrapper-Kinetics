@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://vpy4k5sk1lda"]
 
-[ext_resource type="Script" uid="uid://ctpbsmjpnuyg1" path="res://Scripts/room_manager.gd" id="1_iixkt"]
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_kkxj0"]
 size = Vector3(10, 1, 10)
 
@@ -26,9 +24,7 @@ size = Vector3(8, 2, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_5mx31"]
 size = Vector3(8, 2, 1)
 
-[node name="StartRoom" type="Node3D" unique_id=1071853269 node_paths=PackedStringArray("exit_points")]
-script = ExtResource("1_iixkt")
-exit_points = [NodePath("ExitDoor")]
+[node name="StartRoom" type="Node3D" unique_id=1071853269]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1179812598]
 
