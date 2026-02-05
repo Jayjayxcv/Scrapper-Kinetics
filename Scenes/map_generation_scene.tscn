@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://blxqcn7wq2w7f" path="res://Prefabs/room4.tscn" id="9_4y0j1"]
 [ext_resource type="PackedScene" uid="uid://3cgcnyloln6d" path="res://Prefabs/room5.tscn" id="9_uj64b"]
 [ext_resource type="PackedScene" uid="uid://c3ab6drsejtck" path="res://Prefabs/room6.tscn" id="10_uj64b"]
+[ext_resource type="PackedScene" uid="uid://c0pg25uql833d" path="res://Prefabs/room6_3.tscn" id="11_yuq7t"]
+[ext_resource type="PackedScene" uid="uid://c8ajx5mkk04og" path="res://Prefabs/room6_2.tscn" id="12_6v4kr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rromn"]
 size = Vector3(10, 1, 10)
@@ -40,7 +42,7 @@ size = Vector3(8, 2, 1)
 
 [node name="Node3D" type="Node3D" parent="." unique_id=935342504 node_paths=PackedStringArray("first_door", "start_walls", "first_cell")]
 script = ExtResource("1_dnmnp")
-prefabs = Array[PackedScene]([ExtResource("9_uj64b"), ExtResource("3_rromn"), ExtResource("4_uj64b"), ExtResource("5_ypi3x"), ExtResource("6_yuq7t"), ExtResource("7_6v4kr"), ExtResource("8_fwfiu"), ExtResource("9_4y0j1"), ExtResource("10_uj64b")])
+prefabs = Array[PackedScene]([ExtResource("9_uj64b"), ExtResource("3_rromn"), ExtResource("4_uj64b"), ExtResource("5_ypi3x"), ExtResource("6_yuq7t"), ExtResource("7_6v4kr"), ExtResource("8_fwfiu"), ExtResource("9_4y0j1"), ExtResource("10_uj64b"), ExtResource("11_yuq7t"), ExtResource("12_6v4kr")])
 dead_end = ExtResource("2_52vbe")
 first_door = NodePath("../StartRoomExitDoor")
 start_walls = [NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3")]
