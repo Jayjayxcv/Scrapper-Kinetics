@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://k6sve8rxn5ni"]
 
-[ext_resource type="Script" uid="uid://ctpbsmjpnuyg1" path="res://Scripts/room_manager.gd" id="1_yyqj5"]
+[ext_resource type="Script" uid="uid://ctpbsmjpnuyg1" path="res://Scripts/room_manager.gd" id="1_h6qtp"]
+[ext_resource type="PackedScene" uid="uid://bobxhvdbpgen0" path="res://Scenes/Entities/Objects/Scrap/scrap.tscn" id="2_awyd6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kkxj0"]
 size = Vector3(10, 1, 10)
@@ -21,7 +22,7 @@ size = Vector3(8, 2, 1)
 size = Vector3(8, 2, 1)
 
 [node name="StartRoom" type="Node3D" unique_id=1071853269 node_paths=PackedStringArray("exit_points", "cells", "walls")]
-script = ExtResource("1_yyqj5")
+script = ExtResource("1_h6qtp")
 exit_points = [NodePath("EntranceDoor/ExitDoor")]
 cells = [NodePath("EntranceDoor/Tile1")]
 walls = [NodePath("EntranceDoor/Wall"), NodePath("EntranceDoor/Wall2")]
@@ -104,3 +105,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
 
 [node name="Wall2" type="Marker3D" parent="EntranceDoor" unique_id=2123335579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
+
+[node name="Scrap" parent="." unique_id=1842436542 instance=ExtResource("2_awyd6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9996128, 0, -2.161137)

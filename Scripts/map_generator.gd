@@ -1,4 +1,5 @@
 extends Node3D
+class_name MapGenerator
 
 @export var random_seed: int = 0   # 0 = random each run
 
@@ -18,7 +19,14 @@ var grid_map: Array[Vector3i]
 @export var first_cell: Marker3D # Start room cell
 var cell_size: float = 1.0    # The physical size of one grid unit
 
-func _ready() -> void:
+@export var room_spawner: MultiplayerSpawner  
+
+
+
+func spawn_rooms(seed: int) -> void:
+	random_seed = seed
+	
+	
 	print("Goal rooms: ", goal_rooms)
 	print("Starting rooms count: ", rooms)
 	
@@ -84,7 +92,7 @@ func _ready() -> void:
 			var prefab_pick: int = randi() % rooms_to_try.size()
 			prefab = rooms_to_try[prefab_pick]
 			instance = prefab.instantiate() as RoomSegment
-			add_child(instance) # line 70, getting an error
+			add_child(instance,true) # line 70, getting an error
 			instance.global_transform = doors[door]
 			print("Room placed at: ", instance.global_transform.origin)
 			
@@ -217,12 +225,14 @@ func _ready() -> void:
 			int(round(doors[door].origin.z / cell_size) as float)
 		)
 		print("Closing room at: ", test_door_pos)
-		add_child(instance)
+		add_child(instance, true)
 		instance.global_transform = doors[door]
 		doors.remove_at(door)
 	
 	print("All rooms placed")
-		
+
+
+
 		# OLD DO NOT USE
 		#while !fits:
 			#fits = true
