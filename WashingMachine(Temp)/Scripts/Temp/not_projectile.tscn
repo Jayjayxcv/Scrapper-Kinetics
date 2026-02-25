@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://baifwufxkwdas"]
+
+[ext_resource type="Script" uid="uid://c4xwaasqvw8bf" path="res://WashingMachine(Temp)/Scripts/ClothingProjectile.gd" id="1_wer3s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4epo7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_c3sdi"]
+
+[node name="NotProjectile" type="RigidBody3D" unique_id=1628874943]
+collision_layer = 32768
+script = ExtResource("1_wer3s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1699396648]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+shape = SubResource("BoxShape3D_4epo7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1461448729]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+mesh = SubResource("BoxMesh_c3sdi")

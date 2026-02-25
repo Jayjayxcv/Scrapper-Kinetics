@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dx3rb8swtw6ot"]
+
+[ext_resource type="Script" uid="uid://dky4yge5edjfp" path="res://WashingMachine(Temp)/Scripts/BehaviorTree/Decorators/RetryUntilSuccess.gd" id="1_m6cuf"]
+
+[node name="RetryUntilSuccess" type="Node" unique_id=973707716]
+script = ExtResource("1_m6cuf")
+LIMIT = 0

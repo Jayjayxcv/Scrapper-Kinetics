@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://b1pe82ni6o681"]
+
+[ext_resource type="PackedScene" uid="uid://b06eke05e08rx" path="res://WashingMachine(Temp)/Model_WashingMachine.tscn" id="2_dijgh"]
+[ext_resource type="PackedScene" uid="uid://dx3rb8swtw6ot" path="res://WashingMachine(Temp)/Behavior Tree Nodes/retry_until_success.tscn" id="4_i2gg8"]
+[ext_resource type="Script" uid="uid://bljc7mmtl6vw0" path="res://WashingMachine(Temp)/Scripts/BehaviorTree/WashingMachineRoot.gd" id="4_rwc2b"]
+[ext_resource type="Script" uid="uid://b6huxklfqvgsi" path="res://WashingMachine(Temp)/Scripts/BehaviorTree/Composites/Sequence.gd" id="5_0n3q0"]
+[ext_resource type="PackedScene" uid="uid://dri8oqkqdxtge" path="res://WashingMachine(Temp)/Behavior Tree Nodes/sequence.tscn" id="5_mpjoh"]
+[ext_resource type="Script" uid="uid://cte5u3j6awo6v" path="res://WashingMachine(Temp)/Scripts/BehaviorTree/Leaves/Wander.gd" id="7_0n3q0"]
+[ext_resource type="Script" uid="uid://uevrkm47natj" path="res://WashingMachine(Temp)/Scripts/BehaviorTree/Leaves/CheckSight.gd" id="7_02em0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jv3sa"]
+size = Vector3(2.1218262, 2.6311035, 2.1626282)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i2gg8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0n3q0"]
+
+[node name="Enemy_WashingMachine" type="CharacterBody3D" unique_id=1184844013]
+
+[node name="pivot" type="Node3D" parent="." unique_id=657951652]
+
+[node name="Enemy_WashingMachine" parent="pivot" unique_id=828374269 instance=ExtResource("2_dijgh")]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1275082215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03137207, 0.014038086, -0.05970764)
+shape = SubResource("BoxShape3D_jv3sa")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=746347074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3867111)
+collision_mask = 32768
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=238797000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.77829, 1.2613034, -13.197746)
+shape = SubResource("BoxShape3D_i2gg8")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=123750723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.712826, -1.143362, -0.94997406)
+shape = SubResource("BoxShape3D_0n3q0")
+
+[node name="BT Root" type="Node" parent="." unique_id=387685050]
+script = ExtResource("4_rwc2b")
+
+[node name="Sequence1" parent="BT Root" unique_id=1198295203 instance=ExtResource("5_mpjoh")]
+
+[node name="RetryUntilSuccess" parent="BT Root/Sequence1" unique_id=973707716 instance=ExtResource("4_i2gg8")]
+
+[node name="Sequence2" type="Node" parent="BT Root/Sequence1/RetryUntilSuccess" unique_id=920514999]
+script = ExtResource("5_0n3q0")
+
+[node name="Wander" type="Node" parent="BT Root/Sequence1/RetryUntilSuccess/Sequence2" unique_id=689822468]
+script = ExtResource("7_0n3q0")
+
+[node name="CheckSight" type="Node" parent="BT Root/Sequence1/RetryUntilSuccess/Sequence2" unique_id=341495008 node_paths=PackedStringArray("sight")]
+script = ExtResource("7_02em0")
+sight = NodePath("../../../../../Area3D")
+
+[editable path="pivot/Enemy_WashingMachine"]

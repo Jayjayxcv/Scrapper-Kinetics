@@ -32,6 +32,10 @@ gdscript/warnings/unsafe_call_argument=2
 
 enabled=PackedStringArray("res://addons/nodetunnel/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
 
+[global_group]
+
+Animators=""
+
 [input]
 
 move_left={

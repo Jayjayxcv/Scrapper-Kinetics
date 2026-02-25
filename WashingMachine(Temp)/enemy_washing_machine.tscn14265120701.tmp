@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b1pe82ni6o681"]
+
+[ext_resource type="Script" uid="uid://dsoptx5lenayx" path="res://WashingMachine(Temp)/Scripts/Enemy_WashingMachine.gd" id="1_1p5qd"]
+[ext_resource type="PackedScene" uid="uid://b06eke05e08rx" path="res://WashingMachine(Temp)/Model_WashingMachine.tscn" id="2_dijgh"]
+[ext_resource type="PackedScene" uid="uid://bjxsa3li4j4xv" path="res://WashingMachine(Temp)/ProjectileTest.tscn" id="2_rwc2b"]
+[ext_resource type="Script" uid="uid://bljc7mmtl6vw0" path="res://WashingMachine(Temp)/Scripts/BehaviorTree/WashingMachineRoot.gd" id="4_rwc2b"]
+[ext_resource type="PackedScene" uid="uid://dri8oqkqdxtge" path="res://WashingMachine(Temp)/Behavior Tree Nodes/sequence.tscn" id="5_mpjoh"]
+[ext_resource type="Script" uid="uid://dky4yge5edjfp" path="res://WashingMachine(Temp)/Scripts/BehaviorTree/Decorators/RetryUntilSuccess.gd" id="6_0n3q0"]
+[ext_resource type="Script" uid="uid://cte5u3j6awo6v" path="res://WashingMachine(Temp)/Scripts/BehaviorTree/Leaves/Wander.gd" id="7_0n3q0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jv3sa"]
+size = Vector3(1.5922852, 2.6311035, 2.1626282)
+
+[node name="Enemy_WashingMachine" type="CharacterBody3D" unique_id=1184844013]
+script = ExtResource("1_1p5qd")
+projectile = ExtResource("2_rwc2b")
+
+[node name="pivot" type="Node3D" parent="." unique_id=657951652]
+
+[node name="Enemy_WashineMachine" parent="pivot" unique_id=828374269 instance=ExtResource("2_dijgh")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1275082215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29614258, 0.014038086, -0.05970764)
+shape = SubResource("BoxShape3D_jv3sa")
+
+[node name="BT Root" type="Node" parent="." unique_id=387685050]
+script = ExtResource("4_rwc2b")
+
+[node name="Sequence" parent="BT Root" unique_id=1198295203 instance=ExtResource("5_mpjoh")]
+
+[node name="RetryUntilSuccess" type="Node" parent="BT Root/Sequence" unique_id=401691678]
+script = ExtResource("6_0n3q0")
+LIMIT = 0
+
+[node name="Wander" type="Node" parent="BT Root/Sequence/RetryUntilSuccess" unique_id=1284152883]
+script = ExtResource("7_0n3q0")
