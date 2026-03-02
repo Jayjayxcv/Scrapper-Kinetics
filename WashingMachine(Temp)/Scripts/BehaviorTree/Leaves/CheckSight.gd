@@ -1,6 +1,6 @@
 extends Task
 
-class_name CheckSight
+class_name old_CheckSight
 
 @export var sight: Area3D
 
@@ -12,7 +12,9 @@ func _ready() -> void:
 func run() -> void:
 	if sight.has_overlapping_bodies():
 		if (animator != null):
-			animator.playAnim("WashingMachine/WasherWalk")
-		success()
+			animator.playAnim("WashingMachine/WasherAttack")
 	else:
 		fail()
+		
+func finishAnim() -> void:
+	success()

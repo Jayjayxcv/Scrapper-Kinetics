@@ -7,8 +7,6 @@
 [ext_resource type="ArrayMesh" uid="uid://cex54qf02idt8" path="res://WashingMachine(Temp)/Meshes/MachineKnob.res" id="4_nd4ld"]
 [ext_resource type="ArrayMesh" uid="uid://bnjumxso1oqng" path="res://WashingMachine(Temp)/Meshes/MachineFrame.res" id="5_dl3hm"]
 [ext_resource type="AnimationLibrary" uid="uid://cul4tyux8jtym" path="res://WashingMachine(Temp)/Animations/WashingMachineLibrary.res" id="8_rl68e"]
-[ext_resource type="Script" uid="uid://dv2l7h2bvitcv" path="res://WashingMachine(Temp)/Scripts/BehaviorTree/Leaves/Attack.gd" id="8_wrvu8"]
-[ext_resource type="PackedScene" uid="uid://bjxsa3li4j4xv" path="res://WashingMachine(Temp)/ProjectileTest.tscn" id="9_1tg3j"]
 
 [sub_resource type="Animation" id="Animation_0qkgo"]
 length = 0.001
@@ -106,7 +104,3 @@ mesh = ExtResource("5_dl3hm")
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_pmuv5")
 libraries/WashingMachine = ExtResource("8_rl68e")
-
-[node name="Attack" type="Node" parent="WashingMachineAnimator" unique_id=1647857578]
-script = ExtResource("8_wrvu8")
-projectile = ExtResource("9_1tg3j")

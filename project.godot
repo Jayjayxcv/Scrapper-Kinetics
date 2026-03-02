@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Scrapper-Kinetics-LLC"
-run/main_scene="uid://jyxaqp2eiogp"
+run/main_scene="uid://c3e8swqgidhkr"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 PhantomCameraManager="*uid://duq6jhf6unyis"
 GameManager="*uid://b4ckmn18gqql0"
+BeehaveGlobalMetrics="*uid://c3ktl6ontsdt7"
+BeehaveGlobalDebugger="*uid://bl3ma400hpvsh"
 
 [debug]
 
@@ -30,7 +32,7 @@ gdscript/warnings/unsafe_call_argument=2
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/nodetunnel/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
+enabled=PackedStringArray("res://addons/beehave/plugin.cfg", "res://addons/nodetunnel/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
 
 [global_group]
 

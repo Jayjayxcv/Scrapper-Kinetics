@@ -17,7 +17,7 @@ size = Vector3(60, 2, 60)
 shape = SubResource("BoxShape3D_qvaj4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=838946419]
-transform = Transform3D(60, 0, 0, 0, 2, 0, 0, 0, 60, 0, 0, 0)
+transform = Transform3D(60, 0, 0, 0, 2, 0, 0, 0, 60, 0.0005982518, 0, -0.00040960312)
 mesh = SubResource("BoxMesh_qvaj4")
 
 [node name="Enemy_WashingMachine" parent="." unique_id=1184844013 instance=ExtResource("1_8fyjr")]
@@ -27,7 +27,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.278, 8.917)
 transform = Transform3D(-0.99893767, 0.02242565, -0.040258806, -0.008451329, 0.7696412, 0.63842076, 0.045301832, 0.63808274, -0.768634, 0, 7.293549, -1.6470089)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2100646765]
-transform = Transform3D(0.59005624, -0.5417891, -0.5985802, 0, -0.74140227, 0.67106086, -0.80736214, -0.3959636, -0.4374691, -4.797627, 4.6383767, 9.128744)
+transform = Transform3D(0.59060556, -0.79518527, -0.13735233, -1.4880188e-08, -0.17020953, 0.9854079, -0.8069604, -0.58198744, -0.10052669, -5.666252, 4.6383767, 9.128744)
 
 [node name="SpawnCube" type="Node" parent="." unique_id=765668797]
 script = ExtResource("2_mt5ov")
