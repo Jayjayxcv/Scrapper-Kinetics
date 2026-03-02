@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://b06eke05e08rx"]
+
+[ext_resource type="ArrayMesh" uid="uid://cm2sfgkvpdwdq" path="res://WashingMachine(Temp)/Meshes/MachineDoorFrame.res" id="1_p6nhr"]
+[ext_resource type="Script" uid="uid://dxkw5jw4540w" path="res://WashingMachine(Temp)/Scripts/WMAnimatorManager.gd" id="1_pmuv5"]
+[ext_resource type="ArrayMesh" uid="uid://bq37k52q5vq2r" path="res://WashingMachine(Temp)/Meshes/MachineDoorGlass.res" id="2_o2fod"]
+[ext_resource type="ArrayMesh" uid="uid://jug0pn1c2n5s" path="res://WashingMachine(Temp)/Meshes/MachineDoorHinge.res" id="3_4rs3m"]
+[ext_resource type="ArrayMesh" uid="uid://cex54qf02idt8" path="res://WashingMachine(Temp)/Meshes/MachineKnob.res" id="4_nd4ld"]
+[ext_resource type="ArrayMesh" uid="uid://bnjumxso1oqng" path="res://WashingMachine(Temp)/Meshes/MachineFrame.res" id="5_dl3hm"]
+[ext_resource type="AnimationLibrary" uid="uid://cul4tyux8jtym" path="res://WashingMachine(Temp)/Animations/WashingMachineLibrary.res" id="8_rl68e"]
+
+[sub_resource type="Animation" id="Animation_0qkgo"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WashingMachine:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WashingMachine:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WashingMachine:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WashingMachine/Door:rotation:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WashingMachine:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pmuv5"]
+_data = {
+&"RESET": SubResource("Animation_0qkgo")
+}
+
+[node name="Enemy_WashineMachine" type="Node3D" unique_id=828374269]
+script = ExtResource("1_pmuv5")
+
+[node name="WashingMachine" type="Node3D" parent="." unique_id=1271602066]
+
+[node name="Door" type="Node3D" parent="WashingMachine" unique_id=498267341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6964585, 0, -1.0581757)
+
+[node name="DoorFrame" type="MeshInstance3D" parent="WashingMachine/Door" unique_id=1987547654]
+transform = Transform3D(67.1186, 0, 0, 0, 67.1186, 3.1416442e-07, 0, -5.0673134e-06, 4.161234, 0.6964585, 0, 0.026252389)
+mesh = ExtResource("1_p6nhr")
+
+[node name="DoorGlass" type="MeshInstance3D" parent="WashingMachine/Door" unique_id=590342345]
+transform = Transform3D(58.112206, 0, 0, 0, 58.112206, 3.1416442e-07, 0, -4.3873497e-06, 4.161234, 0.6964585, 0, 0.05122435)
+mesh = ExtResource("2_o2fod")
+
+[node name="DoorHinge" type="MeshInstance3D" parent="WashingMachine/Door" unique_id=1851898769]
+transform = Transform3D(3.578425, 0, 0, 0, 0.0026305078, 7.932667, 0, -7.62221, 0.00273765, 0, 0, 0)
+mesh = ExtResource("3_4rs3m")
+
+[node name="Knob" type="MeshInstance3D" parent="WashingMachine" unique_id=225568205]
+transform = Transform3D(12.518363, -1.5330069e-15, -3.7560398e-16, -1.5330067e-15, -12.518362, 4.631396e-07, -1.533007e-15, -1.8902783e-06, -3.0671406, 0, 0.9905515, -1.0140166)
+mesh = ExtResource("4_nd4ld")
+
+[node name="Machine" type="MeshInstance3D" parent="WashingMachine" unique_id=354079490]
+transform = Transform3D(100, 2.8811328e-08, 0, 0, 0, 127.7747, 2.8811328e-08, -100, 0, 0, 0, 0)
+mesh = ExtResource("5_dl3hm")
+
+[node name="WashingMachineAnimator" type="AnimationPlayer" parent="." unique_id=260795 groups=["Animators"]]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_pmuv5")
+libraries/WashingMachine = ExtResource("8_rl68e")

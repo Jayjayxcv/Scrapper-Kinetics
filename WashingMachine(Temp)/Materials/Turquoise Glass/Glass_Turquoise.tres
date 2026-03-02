@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b2mnvjrm2fy5s"]
+
+[ext_resource type="Texture2D" uid="uid://4lpfrsxarxrr" path="res://WashingMachine(Temp)/Materials/Turquoise Glass/GlassTurquoise_BaseColor.jpg" id="1_n21rm"]
+[ext_resource type="Texture2D" uid="uid://m7ymbci055x7" path="res://WashingMachine(Temp)/Materials/Turquoise Glass/GlassTurquoise_AmbientOcclusion.jpg" id="2_hk5il"]
+[ext_resource type="Texture2D" uid="uid://vn2pxt3r0e4d" path="res://WashingMachine(Temp)/Materials/Turquoise Glass/GlassTurquoise_Metallic.jpg" id="3_1gjax"]
+[ext_resource type="Texture2D" uid="uid://b0owdknf8imn4" path="res://WashingMachine(Temp)/Materials/Turquoise Glass/GlassTurquoise_Normal.png" id="4_awbc7"]
+[ext_resource type="Texture2D" uid="uid://7o8tk3kjen0r" path="res://WashingMachine(Temp)/Materials/Turquoise Glass/GlassTurquoise_Roughness.jpg" id="5_bxqtm"]
+
+[resource]
+resource_name = "Glass_Turquoise"
+blend_mode = 3
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.52156866, 0.7176471, 0.654902, 1)
+albedo_texture = ExtResource("1_n21rm")
+metallic_specular = 1.0
+metallic_texture = ExtResource("3_1gjax")
+roughness = 0.1
+roughness_texture = ExtResource("5_bxqtm")
+emission_enabled = true
+normal_enabled = true
+normal_scale = 5.0
+normal_texture = ExtResource("4_awbc7")
+ao_enabled = true
+ao_texture = ExtResource("2_hk5il")

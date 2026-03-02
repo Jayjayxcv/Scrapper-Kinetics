@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dgbwyd8lonrr7"]
+
+[ext_resource type="Texture2D" uid="uid://demcke7dxjku6" path="res://WashingMachine(Temp)/Materials/Grey Plastic/PlasticGrey_BaseColor.jpg" id="1_by35b"]
+[ext_resource type="Texture2D" uid="uid://b2a080fwvq3d1" path="res://WashingMachine(Temp)/Materials/Grey Plastic/PlasticGrey_AmbientOcclusion.jpg" id="2_b8sru"]
+[ext_resource type="Texture2D" uid="uid://c44hq12dih1t7" path="res://WashingMachine(Temp)/Materials/Grey Plastic/PlasticGrey_Metallic.jpg" id="3_r1fvy"]
+[ext_resource type="Texture2D" uid="uid://d31734x5vr0pv" path="res://WashingMachine(Temp)/Materials/Grey Plastic/PlasticGrey_Normal.png" id="4_wo0nn"]
+[ext_resource type="Texture2D" uid="uid://dxivjiffgq1di" path="res://WashingMachine(Temp)/Materials/Grey Plastic/PlasticGrey_Roughness.jpg" id="5_dqr3b"]
+
+[resource]
+resource_name = "Plastic_Grey"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.45882353, 0.45882353, 0.45882353, 1)
+albedo_texture = ExtResource("1_by35b")
+metallic_texture = ExtResource("3_r1fvy")
+roughness_texture = ExtResource("5_dqr3b")
+normal_enabled = true
+normal_scale = 4.28
+normal_texture = ExtResource("4_wo0nn")
+ao_enabled = true
+ao_texture = ExtResource("2_b8sru")

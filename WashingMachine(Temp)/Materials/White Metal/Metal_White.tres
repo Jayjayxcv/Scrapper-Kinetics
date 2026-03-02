@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c72alacr8e7b8"]
+
+[ext_resource type="Texture2D" uid="uid://dec702so3bv80" path="res://WashingMachine(Temp)/Materials/White Metal/MetalWhite_BaseColor.jpg" id="1_io0hr"]
+[ext_resource type="Texture2D" uid="uid://c88eu108gjgko" path="res://WashingMachine(Temp)/Materials/White Metal/MetalWhite_AmbientOcclusion.jpg" id="2_jhwos"]
+[ext_resource type="Texture2D" uid="uid://cr185c7get60y" path="res://WashingMachine(Temp)/Materials/White Metal/MetalWhite_Metallic.jpg" id="3_uhfr5"]
+[ext_resource type="Texture2D" uid="uid://cdbv3fldib3vj" path="res://WashingMachine(Temp)/Materials/White Metal/MetalWhite_Normal.png" id="4_gt5a6"]
+[ext_resource type="Texture2D" uid="uid://b0pa4a3a6b3u2" path="res://WashingMachine(Temp)/Materials/White Metal/MetalWhite_Roughness.jpg" id="5_b2sns"]
+
+[resource]
+resource_name = "Metal_White"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_io0hr")
+albedo_texture_force_srgb = true
+metallic = 1.0
+metallic_texture = ExtResource("3_uhfr5")
+roughness_texture = ExtResource("5_b2sns")
+normal_enabled = true
+normal_texture = ExtResource("4_gt5a6")
+ao_enabled = true
+ao_texture = ExtResource("2_jhwos")
