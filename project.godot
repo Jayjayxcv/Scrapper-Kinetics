@@ -36,7 +36,7 @@ enabled=PackedStringArray("res://addons/beehave/plugin.cfg", "res://addons/nodet
 
 [global_group]
 
-Animators=""
+RoomNodeManagers="Every Room prefab must have a RoomNodeManager and it must be in this group"
 
 [input]
 

@@ -1,5 +1,7 @@
 extends Node3D
 
+@export var pathManager: AStarManager
+
 @export var random_seed: int = 0   # 0 = random each run
 
 @export var prefabs: Array[PackedScene] = [] # add room options to this
@@ -222,6 +224,10 @@ func _ready() -> void:
 		doors.remove_at(door)
 	
 	print("All rooms placed")
+	
+	for r in get_tree().get_nodes_in_group("RoomNodeManagers"):
+		if r is RoomNodeManager:
+			pathManager.NewRoom(r as RoomNodeManager)
 		
 		# OLD DO NOT USE
 		#while !fits:
