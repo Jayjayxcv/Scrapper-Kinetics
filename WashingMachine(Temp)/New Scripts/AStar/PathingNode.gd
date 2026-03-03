@@ -1,6 +1,6 @@
 class_name PathingNode extends Marker3D
 
-@onready var location: Vector3 = self.global_position
+@onready var location: Vector3 = self.position
 
 @export var connections: Array[PathingNode]
 

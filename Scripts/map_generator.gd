@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var pathManager: AStarManager
+var oldDoors: Array[PathingNode]
 
 @export var random_seed: int = 0   # 0 = random each run
 
@@ -9,7 +10,7 @@ extends Node3D
 @export var first_door: Marker3D
 @export var start_walls: Array[Marker3D]
 #var doors: Array[Vector3i] = [] # not all doors, just unconneced ones
-var doors: Array[PathingNode] = []
+var doors: Array[Marker3D] = []
 var walls: Array[Vector3i] = [] # not all walls, just exposed ones
 
 @export var goal_rooms: int = 10 # how many rooms the map should have
@@ -35,7 +36,7 @@ func _ready() -> void:
 		randomize()
 		
 	if first_door:
-		doors.append(first_door.global_transform)
+		doors.append(first_door)
 		print("First door added at: ", first_door.global_transform.origin)
 	else:
 		push_error("Missing start 'ExitDoor'")
@@ -74,7 +75,10 @@ func _ready() -> void:
 		var instance: RoomSegment # instance of the room from the prefab
 		#var solid_walls: Array[Vector3i] = [] # should hold the global locations of the solid walls placed rooms
 		var door: int = randi() % doors.size() # picks a random door to try and place a room at
-		print("Next door position: ", doors[door].transform.origin)
+		print("Next door position: ", doors[door].global_transform.origin)
+		
+		if doors[door] is PathingNode:
+			oldDoors.append(doors[door])
 		
 		#var rooms_to_try: Array[PackedScene] = prefabs # makes rooms_to_try and prefabs shared ... BAD dont do this in the future
 		var rooms_to_try: Array[PackedScene] = prefabs.duplicate() # makes rooms_to_try a copy of prefabs ... the right way to do this
@@ -87,7 +91,7 @@ func _ready() -> void:
 			prefab = rooms_to_try[prefab_pick]
 			instance = prefab.instantiate() as RoomSegment
 			add_child(instance) # line 70, getting an error
-			instance.global_transform = doors[door].transform
+			instance.global_transform = doors[door].global_transform
 			print("Room placed at: ", instance.global_transform.origin)
 			
 			var needed_cells: Array[Vector3i] = [] # should hold the global locations of the cells from the room from the prefab
@@ -117,9 +121,9 @@ func _ready() -> void:
 				test_walls.append(grid_pos)
 			for test_door in doors:
 				var test_door_pos: Vector3i = Vector3i(
-					int(round(test_door.transform.origin.x / cell_size) as float), # test_door from doors is a transform3d
-					int(round(test_door.transform.origin.y / cell_size) as float),
-					int(round(test_door.transform.origin.z / cell_size) as float)
+					int(round(test_door.global_transform.origin.x / cell_size) as float), # test_door from doors is a transform3d
+					int(round(test_door.global_transform.origin.y / cell_size) as float),
+					int(round(test_door.global_transform.origin.z / cell_size) as float)
 				)
 				if test_walls.has(test_door_pos):
 					print("Wall covers door at: ", test_door_pos)
@@ -145,6 +149,8 @@ func _ready() -> void:
 				doors.remove_at(door)
 				print("Becomes door count: ", doors.size())
 				
+				
+				
 				# add new room cells to permanent cells
 				for cell in instance.get_cells():
 					grid_pos = Vector3i(
@@ -167,9 +173,9 @@ func _ready() -> void:
 					var i: int = 0
 					while i < doors.size(): # for each old exit
 						var test_door_pos: Vector3i = Vector3i(
-							int(round(doors[i].transform.origin.x / cell_size) as float), # doors[i] from doors is a transform3d
-							int(round(doors[i].transform.origin.y / cell_size) as float),
-							int(round(doors[i].transform.origin.z / cell_size) as float)
+							int(round(doors[i].global_transform.origin.x / cell_size) as float), # doors[i] from doors is a transform3d
+							int(round(doors[i].global_transform.origin.y / cell_size) as float),
+							int(round(doors[i].global_transform.origin.z / cell_size) as float)
 						)
 						if test_door_pos == new_exit_pos: # if new exit lines up with old exit
 							doors.remove_at(i)
@@ -180,7 +186,7 @@ func _ready() -> void:
 						else:
 							i += 1
 					if is_new:
-						doors.append(x.global_transform)
+						doors.append(x)
 						rooms = rooms + 1
 						print("New door at: ", new_exit_pos, ", Expected room count: ", rooms)
 				
@@ -214,13 +220,13 @@ func _ready() -> void:
 		var instance: RoomSegment = prefab.instantiate() as RoomSegment 
 		var door: int = randi() % doors.size() # random door
 		var test_door_pos: Vector3i = Vector3i(
-			int(round(doors[door].transform.origin.x / cell_size) as float), # doors[door] from doors is a transform3d
-			int(round(doors[door].transform.origin.y / cell_size) as float),
-			int(round(doors[door].transform.origin.z / cell_size) as float)
+			int(round(doors[door].global_transform.origin.x / cell_size) as float), # doors[door] from doors is a transform3d
+			int(round(doors[door].global_transform.origin.y / cell_size) as float),
+			int(round(doors[door].global_transform.origin.z / cell_size) as float)
 		)
 		print("Closing room at: ", test_door_pos)
 		add_child(instance)
-		instance.global_transform = doors[door].transform
+		instance.global_transform = doors[door].global_transform
 		doors.remove_at(door)
 	
 	print("All rooms placed")

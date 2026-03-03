@@ -1,7 +1,5 @@
 class_name RoomNodeManager extends Node
 
-@export var NodeConnections: Array[NodeAdjacency]
-
 var RoomNodes: Array[PathingNode]
 var roomPathID: int = 0
 

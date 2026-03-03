@@ -17,7 +17,6 @@
 [ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="14_jtra8"]
 [ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="16_8yocm"]
 [ext_resource type="Script" uid="uid://bpxf84tn8ulas" path="res://WashingMachine(Temp)/New Scripts/AStar/AStarManager.gd" id="17_fl23d"]
-[ext_resource type="PackedScene" uid="uid://b1pe82ni6o681" path="res://WashingMachine(Temp)/enemy_washing_machine.tscn" id="18_fs8kd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rromn"]
 size = Vector3(10, 1, 10)
@@ -42,6 +41,8 @@ size = Vector3(8, 2, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_myco0"]
 size = Vector3(8, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fl23d"]
 
 [node name="MapGenerationScene" type="Node3D" unique_id=2004740745]
 
@@ -166,6 +167,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
 script = ExtResource("16_8yocm")
 connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode")]
 
-[node name="Enemy_WashingMachine" parent="." unique_id=1184844013 instance=ExtResource("18_fs8kd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2689875, 0)
-visible = false
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2060040607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.146687, 0)
+mesh = SubResource("BoxMesh_fl23d")
