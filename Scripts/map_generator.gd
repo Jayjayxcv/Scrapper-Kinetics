@@ -1,7 +1,7 @@
 extends Node3D
 
 @export var pathManager: AStarManager
-var oldDoors: Array[PathingNode]
+var nextDoor: Marker3D
 
 @export var random_seed: int = 0   # 0 = random each run
 
@@ -77,8 +77,11 @@ func _ready() -> void:
 		var door: int = randi() % doors.size() # picks a random door to try and place a room at
 		print("Next door position: ", doors[door].global_transform.origin)
 		
-		if doors[door] is PathingNode:
-			oldDoors.append(doors[door])
+		
+		
+		nextDoor = doors[door]
+		pathManager.AStar.add_point(pathManager.AStar.get_available_point_id(), nextDoor.global_position)
+		
 		
 		#var rooms_to_try: Array[PackedScene] = prefabs # makes rooms_to_try and prefabs shared ... BAD dont do this in the future
 		var rooms_to_try: Array[PackedScene] = prefabs.duplicate() # makes rooms_to_try a copy of prefabs ... the right way to do this
@@ -149,8 +152,6 @@ func _ready() -> void:
 				doors.remove_at(door)
 				print("Becomes door count: ", doors.size())
 				
-				
-				
 				# add new room cells to permanent cells
 				for cell in instance.get_cells():
 					grid_pos = Vector3i(
@@ -182,6 +183,9 @@ func _ready() -> void:
 							rooms -= 1
 							is_new = false
 							print("Door pair at: ", new_exit_pos, ", Expected room count: ", rooms)
+							
+							pathManager.AStar.add_point(pathManager.AStar.get_available_point_id(), new_exit_pos)
+							
 							break
 						else:
 							i += 1
@@ -225,6 +229,9 @@ func _ready() -> void:
 			int(round(doors[door].global_transform.origin.z / cell_size) as float)
 		)
 		print("Closing room at: ", test_door_pos)
+		
+		pathManager.AStar.add_point(pathManager.AStar.get_available_point_id(), test_door_pos)
+		
 		add_child(instance)
 		instance.global_transform = doors[door].global_transform
 		doors.remove_at(door)

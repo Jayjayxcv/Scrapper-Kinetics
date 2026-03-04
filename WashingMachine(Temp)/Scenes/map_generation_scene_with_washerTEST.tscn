@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="14_jtra8"]
 [ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="16_8yocm"]
 [ext_resource type="Script" uid="uid://bpxf84tn8ulas" path="res://WashingMachine(Temp)/New Scripts/AStar/AStarManager.gd" id="17_fl23d"]
+[ext_resource type="Script" uid="uid://ltw2su1m6e7b" path="res://WashingMachine(Temp)/New Scripts/AStar/PathFinder.gd" id="18_fs8kd"]
+[ext_resource type="Script" uid="uid://dkreek4q7f637" path="res://WashingMachine(Temp)/New Scripts/AStar/LineRender.gd" id="19_0l2bb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rromn"]
 size = Vector3(10, 1, 10)
@@ -133,13 +135,12 @@ shape = SubResource("BoxShape3D_4y0j1")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D7" unique_id=1946192058]
 mesh = SubResource("BoxMesh_myco0")
 
-[node name="AStarManager" type="Node" parent="." unique_id=831549948 node_paths=PackedStringArray("room")]
+[node name="AStarManager" type="Node" parent="." unique_id=831549948]
 script = ExtResource("17_fl23d")
-room = NodePath("../PathfindingSetup/PathNodes")
 
-[node name="PathfindingSetup" type="Node" parent="." unique_id=1231491958]
+[node name="PathfindingSetup" type="Node3D" parent="." unique_id=1073002304]
 
-[node name="PathNodes" type="Node" parent="PathfindingSetup" unique_id=421906414 groups=["RoomNodeManagers"]]
+[node name="PathNodes" type="Node3D" parent="PathfindingSetup" unique_id=1594256832 groups=["RoomNodeManagers"]]
 script = ExtResource("14_jtra8")
 
 [node name="Exit_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=701502267 node_paths=PackedStringArray("connections")]
@@ -170,3 +171,21 @@ connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), No
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2060040607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.146687, 0)
 mesh = SubResource("BoxMesh_fl23d")
+
+[node name="PathFinder" type="Node" parent="." unique_id=677158796 node_paths=PackedStringArray("pathManager", "line")]
+script = ExtResource("18_fs8kd")
+pathManager = NodePath("../AStarManager")
+test1 = 1
+test2 = 3
+line = NodePath("Line")
+
+[node name="Line" type="Node" parent="PathFinder" unique_id=1339195765]
+script = ExtResource("19_0l2bb")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1429293141]
+offset_left = 19.0
+offset_top = 22.0
+offset_right = 370.0
+offset_bottom = 332.0
+text = "W - Show Nodes
+S - Generate Random Path"
