@@ -39,7 +39,7 @@ func updateDirection() -> Vector3:
 	
 	if Input.is_action_pressed("move_forward"):
 		dir += Vector3.FORWARD
-	if Input.is_action_pressed("move_backward"):
+	if Input.is_action_pressed("move_back"):
 		dir += Vector3.BACK
 	if Input.is_action_pressed("move_left"):
 		dir += Vector3.LEFT

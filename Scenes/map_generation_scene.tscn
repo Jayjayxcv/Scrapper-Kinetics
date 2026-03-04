@@ -16,7 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://c8ajx5mkk04og" path="res://Prefabs/room6_2.tscn" id="12_6v4kr"]
 [ext_resource type="PackedScene" uid="uid://b677nh7osft0" path="res://Prefabs/BlueVerticalRoom.tscn" id="13_6v4kr"]
 [ext_resource type="PackedScene" uid="uid://bgvcyvb324ukg" path="res://Prefabs/pairRoomBase.tscn" id="13_j3tsq"]
-[ext_resource type="PackedScene" uid="uid://ckce0ti76mot7" path="res://Prefabs/pairRoomEnd.tscn" id="14_fjjv2"]
 [ext_resource type="PackedScene" uid="uid://dfpbd48odkj31" path="res://Prefabs/RedRoom6.tscn" id="14_vqxoi"]
 [ext_resource type="PackedScene" uid="uid://bfgrwtgshv6bt" path="res://Prefabs/redroom6_2.tscn" id="15_6xpnq"]
 [ext_resource type="Script" uid="uid://dpk63fmakhhei" path="res://Scenes/camera_3d.gd" id="15_fwfiu"]
@@ -51,7 +50,7 @@ size = Vector3(8, 2, 1)
 
 [node name="Node3D" type="Node3D" parent="." unique_id=935342504 node_paths=PackedStringArray("first_door", "start_walls", "first_cell")]
 script = ExtResource("1_4y0j1")
-standardRooms = Array[PackedScene]([ExtResource("3_rromn"), ExtResource("4_uj64b"), ExtResource("5_ypi3x"), ExtResource("5_myco0"), ExtResource("6_mc03c"), ExtResource("7_vqxoi"), ExtResource("9_4y0j1"), ExtResource("9_uj64b"), ExtResource("10_uj64b"), ExtResource("12_6v4kr"), ExtResource("11_yuq7t"), ExtResource("13_j3tsq"), ExtResource("14_fjjv2"), ExtResource("19_6xpnq")])
+standardRooms = Array[PackedScene]([ExtResource("3_rromn"), ExtResource("4_uj64b"), ExtResource("5_ypi3x"), ExtResource("5_myco0"), ExtResource("6_mc03c"), ExtResource("7_vqxoi"), ExtResource("9_4y0j1"), ExtResource("9_uj64b"), ExtResource("10_uj64b"), ExtResource("12_6v4kr"), ExtResource("11_yuq7t"), ExtResource("13_j3tsq"), ExtResource("19_6xpnq")])
 redRooms = Array[PackedScene]([ExtResource("11_6v4kr"), ExtResource("14_vqxoi"), ExtResource("15_6xpnq"), ExtResource("16_j3tsq")])
 blueRooms = Array[PackedScene]([ExtResource("13_6v4kr")])
 dead_end = ExtResource("2_52vbe")
