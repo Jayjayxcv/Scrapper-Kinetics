@@ -172,3 +172,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -5, -5)
 
 [node name="Wall9" type="Marker3D" parent="EntranceDoor" unique_id=803222013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="." unique_id=1173634024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7572222, -5.211314, 0.81104016)
+use_collision = true
+polygon = PackedVector2Array(4.422881, -0.7821264, 3.8987823, 5.1978784, 11.297055, 0.09966278, 10.859498, 0.18186903)
