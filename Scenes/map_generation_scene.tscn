@@ -54,6 +54,7 @@ standardRooms = Array[PackedScene]([ExtResource("3_rromn"), ExtResource("4_uj64b
 redRooms = Array[PackedScene]([ExtResource("11_6v4kr"), ExtResource("14_vqxoi"), ExtResource("15_6xpnq"), ExtResource("16_j3tsq")])
 blueRooms = Array[PackedScene]([ExtResource("13_6v4kr")])
 dead_end = ExtResource("2_52vbe")
+closing_rooms = Array[PackedScene]([ExtResource("3_rromn"), ExtResource("4_uj64b"), ExtResource("5_ypi3x"), ExtResource("5_myco0"), ExtResource("6_mc03c"), ExtResource("7_vqxoi"), ExtResource("9_4y0j1")])
 first_door = NodePath("../StartRoomExitDoor")
 start_walls = [NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3")]
 goal_rooms = 50

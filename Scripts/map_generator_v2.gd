@@ -8,6 +8,7 @@ extends Node3D
 @export var blueRooms: Array[PackedScene] = []
 
 @export var dead_end: PackedScene # dead end, not permanent
+@export var closing_rooms: Array[PackedScene] = []
 @export var first_door: Marker3D
 @export var start_walls: Array[Marker3D]
 
@@ -93,6 +94,16 @@ func build_room_pool(door_type: String) -> Array[PackedScene]: # Standard doors 
 			filtered.append(p)
 	pool = filtered
 	pool.append_array(requiredRooms)
+	
+	if rooms > goal_rooms:
+		if dead_end_failed:
+			pool.clear()
+			pool.append_array(closing_rooms)
+			dead_end_failed = false
+		elif !dead_end_failed:
+			pool.clear()
+			pool.append(dead_end)
+		
 	
 	return pool
 	
@@ -278,127 +289,143 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 						i += 1
 				if is_new:
 					walls.append(new_wall_pos)
-			break
+			return
 		else:
 			instance.queue_free()
 			rooms_to_try.remove_at(prefab_pick)
+	dead_end_failed = true
+
+var dead_end_failed: bool
 
 func close_ends() -> void:
 	print("Intermediate rooms placed, doors remaining: ", doors.size(), ", Final expected room count: ", rooms)
 	# Add dead end rooms until all doors are connected.
 	# Dead ends ignore door type.
+	dead_end_failed = false
+	var iteration: int = 0
 	while doors.size() > 0:
-		var fits: bool = true
-		var prefab: PackedScene = dead_end
-		var instance: RoomSegment = prefab.instantiate() as RoomSegment
 		var door_idx: int = randi() % doors.size()
-		var door_pos: Vector3i = transform3d_to_vector3i(doors[door_idx]["transform"] as Transform3D)
-		print("Closing room at: ", door_pos)
-		add_child(instance)
+		room_check(doors[door_idx], door_idx)
+		iteration += 1
+		if iteration > max_iterations:
+			push_warning("Map generation hit max iterations! Required rooms placed: ", placed_required.size(), "/", requiredRooms.size())
+			break
 		
-		var needed_cells: Array[Vector3i] = []
-		var test_walls: Array[Vector3i] = []
-		var test_doors: Array[Vector3i] = []
 		
-		# Check if cells in the new room would overlap
-		for cell in instance.get_cells():
-			grid_pos = marker3d_to_vector3i(cell)
-			needed_cells.append(grid_pos)
-		for cell in needed_cells:
-			if grid_map.has(cell):
-				print("Room overlap at: ", cell)
-				fits = false
 		
-		# Check if walls in the new room would cover an existing door
-		for wall in instance.get_walls():
-			grid_pos = marker3d_to_vector3i(wall)
-			test_walls.append(grid_pos)
-		for existing_door in doors:
-			var existing_door_pos: Vector3i = transform3d_to_vector3i(existing_door["transform"] as Transform3D)
-			if test_walls.has(existing_door_pos):
-				print("Wall covers door at: ", existing_door_pos)
-				fits = false
 		
-		# Check if doors in the new room would be covered by an existing wall
-		for exit_data: Dictionary in instance.get_exits():
-			var exit_marker: Marker3D = get_exit_marker(exit_data)
-			grid_pos = marker3d_to_vector3i(exit_marker)
-			test_doors.append(grid_pos)
-		for test_door_pos in test_doors:
-			if walls.has(test_door_pos):
-				print("Door blocked by wall at: ", test_door_pos)
-				fits = false
 		
-		# Place the room in the scene
-		if fits:
-			print("Room fits")
-			var room_type: String = get_room_type(prefab)
-			mark_color_placed(room_type)
-			if uniqueRooms.has(prefab):
-				placed_unique.append(prefab)
-			#if requiredRooms.has(prefab) and not placed_required.has(prefab):
-				#placed_required.append(prefab)
-			if requiredRooms.has(prefab):
-				requiredRooms.erase(prefab)
-				
-			var pair: PackedScene = instance.get_pair()
-			#if pair != null and not requiredRooms.has(pair):
-			if pair != null:
-				requiredRooms.append(pair)
-			
-			print("Door count: ", doors.size())
-			doors.remove_at(door_idx)
-			print("Becomes door count: ", doors.size())
-			
-			# Add new room cells to permanent cells
-			for cell in instance.get_cells():
-				grid_pos = marker3d_to_vector3i(cell)
-				grid_map.append(grid_pos)
-				print("New cell at: ", grid_pos)
-			print("Added ", instance.get_cells().size(), " cells. Total cells: ", grid_map.size())
-			
-			# Add new exit doors to, and remove paired exit doors from, doors list
-			for exit_data: Dictionary in instance.get_exits():
-				var exit_marker: Marker3D = get_exit_marker(exit_data)
-				var exit_type: String = get_exit_type(exit_data)
-				var is_new: bool = true
-				var new_exit_pos: Vector3i = marker3d_to_vector3i(exit_marker)
-				
-				var i: int = 0
-				while i < doors.size():
-					var existing_door_pos: Vector3i = transform3d_to_vector3i(doors[i]["transform"] as Transform3D)
-					if existing_door_pos == new_exit_pos:
-						doors.remove_at(i)
-						rooms -= 1
-						is_new = false
-						print("Door pair at: ", new_exit_pos, ", Expected room count: ", rooms)
-						break
-					else:
-						i += 1
-				
-				if is_new:
-					doors.append({ "transform": exit_marker.global_transform, "type": exit_type })
-					rooms += 1
-					print("New door at: ", new_exit_pos, " type: ", exit_type, ", Expected room count: ", rooms)
-			
-			# Add new exposed walls, remove covered walls
-			for x in instance.get_walls():
-				var is_new: bool = true
-				var new_wall_pos: Vector3i = marker3d_to_vector3i(x)
-				var i: int = 0
-				while i < walls.size():
-					if new_wall_pos == walls[i]:
-						walls.remove_at(i)
-						is_new = false
-						break
-					else:
-						i += 1
-				if is_new:
-					walls.append(new_wall_pos)
-			instance.global_transform = doors[door_idx]["transform"] as Transform3D
-		else:
-			instance.queue_free()
-			room_check(doors[door_idx], door_idx)
+		#var fits: bool = true
+		#var prefab: PackedScene = dead_end
+		#var instance: RoomSegment = prefab.instantiate() as RoomSegment
+		#var door_idx: int = randi() % doors.size()
+		#var door_pos: Vector3i = transform3d_to_vector3i(doors[door_idx]["transform"] as Transform3D)
+		#print("Closing room at: ", door_pos)
+		#add_child(instance)
+		#
+		#var needed_cells: Array[Vector3i] = []
+		#var test_walls: Array[Vector3i] = []
+		#var test_doors: Array[Vector3i] = []
+		#
+		## Check if cells in the new room would overlap
+		#for cell in instance.get_cells():
+			#grid_pos = marker3d_to_vector3i(cell)
+			#needed_cells.append(grid_pos)
+		#for cell in needed_cells:
+			#if grid_map.has(cell):
+				#print("Room overlap at: ", cell)
+				#fits = false
+		#
+		## Check if walls in the new room would cover an existing door
+		#for wall in instance.get_walls():
+			#grid_pos = marker3d_to_vector3i(wall)
+			#test_walls.append(grid_pos)
+		#for existing_door in doors:
+			#var existing_door_pos: Vector3i = transform3d_to_vector3i(existing_door["transform"] as Transform3D)
+			#if test_walls.has(existing_door_pos):
+				#print("Wall covers door at: ", existing_door_pos)
+				#fits = false
+		#
+		## Check if doors in the new room would be covered by an existing wall
+		#for exit_data: Dictionary in instance.get_exits():
+			#var exit_marker: Marker3D = get_exit_marker(exit_data)
+			#grid_pos = marker3d_to_vector3i(exit_marker)
+			#test_doors.append(grid_pos)
+		#for test_door_pos in test_doors:
+			#if walls.has(test_door_pos):
+				#print("Door blocked by wall at: ", test_door_pos)
+				#fits = false
+		#
+		## Place the room in the scene
+		#if fits:
+			#print("Room fits")
+			#var room_type: String = get_room_type(prefab)
+			#mark_color_placed(room_type)
+			#if uniqueRooms.has(prefab):
+				#placed_unique.append(prefab)
+			##if requiredRooms.has(prefab) and not placed_required.has(prefab):
+				##placed_required.append(prefab)
+			#if requiredRooms.has(prefab):
+				#requiredRooms.erase(prefab)
+				#
+			#var pair: PackedScene = instance.get_pair()
+			##if pair != null and not requiredRooms.has(pair):
+			#if pair != null:
+				#requiredRooms.append(pair)
+			#
+			#print("Door count: ", doors.size())
+			#doors.remove_at(door_idx)
+			#print("Becomes door count: ", doors.size())
+			#
+			## Add new room cells to permanent cells
+			#for cell in instance.get_cells():
+				#grid_pos = marker3d_to_vector3i(cell)
+				#grid_map.append(grid_pos)
+				#print("New cell at: ", grid_pos)
+			#print("Added ", instance.get_cells().size(), " cells. Total cells: ", grid_map.size())
+			#
+			## Add new exit doors to, and remove paired exit doors from, doors list
+			#for exit_data: Dictionary in instance.get_exits():
+				#var exit_marker: Marker3D = get_exit_marker(exit_data)
+				#var exit_type: String = get_exit_type(exit_data)
+				#var is_new: bool = true
+				#var new_exit_pos: Vector3i = marker3d_to_vector3i(exit_marker)
+				#
+				#var i: int = 0
+				#while i < doors.size():
+					#var existing_door_pos: Vector3i = transform3d_to_vector3i(doors[i]["transform"] as Transform3D)
+					#if existing_door_pos == new_exit_pos:
+						#doors.remove_at(i)
+						#rooms -= 1
+						#is_new = false
+						#print("Door pair at: ", new_exit_pos, ", Expected room count: ", rooms)
+						#break
+					#else:
+						#i += 1
+				#
+				#if is_new:
+					#doors.append({ "transform": exit_marker.global_transform, "type": exit_type })
+					#rooms += 1
+					#print("New door at: ", new_exit_pos, " type: ", exit_type, ", Expected room count: ", rooms)
+			#
+			## Add new exposed walls, remove covered walls
+			#for x in instance.get_walls():
+				#var is_new: bool = true
+				#var new_wall_pos: Vector3i = marker3d_to_vector3i(x)
+				#var i: int = 0
+				#while i < walls.size():
+					#if new_wall_pos == walls[i]:
+						#walls.remove_at(i)
+						#is_new = false
+						#break
+					#else:
+						#i += 1
+				#if is_new:
+					#walls.append(new_wall_pos)
+			#instance.global_transform = doors[door_idx]["transform"] as Transform3D
+		#else:
+			#instance.queue_free()
+			#room_check(doors[door_idx], door_idx)
 	
 	print("All rooms placed")
 
