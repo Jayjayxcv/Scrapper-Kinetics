@@ -44,18 +44,15 @@ size = Vector3(8, 2, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_myco0"]
 size = Vector3(8, 2, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_fl23d"]
-
 [node name="MapGenerationScene" type="Node3D" unique_id=2004740745]
 
-[node name="Node3D" type="Node3D" parent="." unique_id=935342504 node_paths=PackedStringArray("pathManager", "first_door", "start_walls", "first_cell")]
+[node name="Node3D" type="Node3D" parent="." unique_id=935342504 node_paths=PackedStringArray("pathManager", "first_door", "first_cell")]
 script = ExtResource("1_wqequ")
-pathManager = NodePath("../AStarManager")
 prefabs = Array[PackedScene]([ExtResource("2_5jx7k"), ExtResource("3_44lui"), ExtResource("4_irxkw"), ExtResource("5_6mosh"), ExtResource("6_3a1yl"), ExtResource("7_275gg"), ExtResource("8_one7v"), ExtResource("9_tlien"), ExtResource("10_u7evr"), ExtResource("11_jo7fx"), ExtResource("12_f58e1")])
 dead_end = ExtResource("13_fbo5m")
-first_door = NodePath("../StartRoomExitDoor")
-start_walls = [NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3")]
 goal_rooms = 50
+pathManager = NodePath("../AStarManager")
+first_door = NodePath("../StartRoomExitDoor")
 first_cell = NodePath("../Tile1")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=959536550]
@@ -168,10 +165,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
 script = ExtResource("16_8yocm")
 connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode")]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2060040607]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.146687, 0)
-mesh = SubResource("BoxMesh_fl23d")
-
 [node name="PathFinder" type="Node" parent="." unique_id=677158796 node_paths=PackedStringArray("pathManager", "line")]
 script = ExtResource("18_fs8kd")
 pathManager = NodePath("../AStarManager")
@@ -187,5 +180,5 @@ offset_left = 19.0
 offset_top = 22.0
 offset_right = 370.0
 offset_bottom = 332.0
-text = "W - Show Nodes
-S - Generate Random Path"
+text = "M1 - Show Nodes
+M2 - Generate Random Path"

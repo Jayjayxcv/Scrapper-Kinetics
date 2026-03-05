@@ -21,6 +21,11 @@
 [ext_resource type="Script" uid="uid://dpk63fmakhhei" path="res://Scenes/camera_3d.gd" id="15_fwfiu"]
 [ext_resource type="PackedScene" uid="uid://kaq777gqfydp" path="res://Prefabs/redroom6_3.tscn" id="16_j3tsq"]
 [ext_resource type="PackedScene" uid="uid://8cwckvdxivgb" path="res://Prefabs/uniqueRoom.tscn" id="19_6xpnq"]
+[ext_resource type="Script" uid="uid://bpxf84tn8ulas" path="res://WashingMachine(Temp)/New Scripts/AStar/AStarManager.gd" id="22_wync5"]
+[ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="23_r5tua"]
+[ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="24_ljbai"]
+[ext_resource type="Script" uid="uid://ltw2su1m6e7b" path="res://WashingMachine(Temp)/New Scripts/AStar/PathFinder.gd" id="25_ojnh1"]
+[ext_resource type="Script" uid="uid://dkreek4q7f637" path="res://WashingMachine(Temp)/New Scripts/AStar/LineRender.gd" id="26_57ttx"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rromn"]
 size = Vector3(10, 1, 10)
@@ -48,8 +53,9 @@ size = Vector3(8, 2, 1)
 
 [node name="MapGenerationScene" type="Node3D" unique_id=2004740745]
 
-[node name="Node3D" type="Node3D" parent="." unique_id=935342504 node_paths=PackedStringArray("first_door", "start_walls", "first_cell")]
+[node name="Node3D" type="Node3D" parent="." unique_id=935342504 node_paths=PackedStringArray("pathManager", "first_door", "start_walls", "first_cell")]
 script = ExtResource("1_4y0j1")
+pathManager = NodePath("../AStarManager")
 standardRooms = Array[PackedScene]([ExtResource("3_rromn"), ExtResource("4_uj64b"), ExtResource("5_ypi3x"), ExtResource("5_myco0"), ExtResource("6_mc03c"), ExtResource("7_vqxoi"), ExtResource("9_4y0j1"), ExtResource("9_uj64b"), ExtResource("10_uj64b"), ExtResource("12_6v4kr"), ExtResource("11_yuq7t"), ExtResource("13_j3tsq"), ExtResource("19_6xpnq")])
 redRooms = Array[PackedScene]([ExtResource("11_6v4kr"), ExtResource("14_vqxoi"), ExtResource("15_6xpnq"), ExtResource("16_j3tsq")])
 blueRooms = Array[PackedScene]([ExtResource("13_6v4kr")])
@@ -137,3 +143,52 @@ shape = SubResource("BoxShape3D_4y0j1")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D7" unique_id=1946192058]
 mesh = SubResource("BoxMesh_myco0")
+
+[node name="AStarManager" type="Node" parent="." unique_id=1072233753]
+script = ExtResource("22_wync5")
+
+[node name="PathfindingSetup" type="Node3D" parent="." unique_id=894754455]
+
+[node name="PathNodes" type="Node3D" parent="PathfindingSetup" unique_id=1783405271 groups=["RoomNodeManagers"]]
+script = ExtResource("23_r5tua")
+
+[node name="Exit_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=2124152502 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+script = ExtResource("24_ljbai")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), null]
+
+[node name="1_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=298666430 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+script = ExtResource("24_ljbai")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode")]
+
+[node name="2_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1851863508 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+script = ExtResource("24_ljbai")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode")]
+
+[node name="3_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1191739864 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+script = ExtResource("24_ljbai")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../4_PathingNode")]
+
+[node name="4_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=2125477383 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+script = ExtResource("24_ljbai")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode")]
+
+[node name="PathFinder" type="Node" parent="." unique_id=1301669722 node_paths=PackedStringArray("pathManager", "line")]
+script = ExtResource("25_ojnh1")
+pathManager = NodePath("../AStarManager")
+line = NodePath("Line")
+
+[node name="Line" type="Node" parent="PathFinder" unique_id=1688956593]
+script = ExtResource("26_57ttx")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=781268947]
+offset_left = 19.0
+offset_top = 22.0
+offset_right = 370.0
+offset_bottom = 332.0
+text = "LMB - Show Nodes
+RMB - Generate Random Path"

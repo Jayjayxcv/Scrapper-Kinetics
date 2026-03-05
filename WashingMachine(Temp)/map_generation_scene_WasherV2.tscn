@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://doggya0lrr231"]
+
+[ext_resource type="Script" uid="uid://d2hudarerla0q" path="res://Scripts/map_generator_v2.gd" id="1_xwlq0"]
+[ext_resource type="PackedScene" uid="uid://k6sve8rxn5ni" path="res://Prefabs/room1.tscn" id="2_sy5n5"]
+[ext_resource type="PackedScene" uid="uid://csgttcfgk4mn5" path="res://Prefabs/room2_1.tscn" id="3_0tqj1"]
+[ext_resource type="PackedScene" uid="uid://bf6k3enm2j6aq" path="res://Prefabs/room2_2.tscn" id="4_uqapn"]
+[ext_resource type="PackedScene" uid="uid://cvigrniabifsi" path="res://Prefabs/room3_1.tscn" id="5_effcv"]
+[ext_resource type="PackedScene" uid="uid://cvkl7vh7efgdn" path="res://Prefabs/room3_2.tscn" id="6_ip6we"]
+[ext_resource type="PackedScene" uid="uid://dbep7iyqvfk4f" path="res://Prefabs/room3_3.tscn" id="7_va0ob"]
+[ext_resource type="PackedScene" uid="uid://blxqcn7wq2w7f" path="res://Prefabs/room4.tscn" id="8_udo1y"]
+[ext_resource type="PackedScene" uid="uid://3cgcnyloln6d" path="res://Prefabs/room5.tscn" id="9_sxafy"]
+[ext_resource type="PackedScene" uid="uid://c3ab6drsejtck" path="res://Prefabs/room6.tscn" id="10_ppexc"]
+[ext_resource type="PackedScene" uid="uid://c8ajx5mkk04og" path="res://Prefabs/room6_2.tscn" id="11_2e1ou"]
+[ext_resource type="PackedScene" uid="uid://c0pg25uql833d" path="res://Prefabs/room6_3.tscn" id="12_njysw"]
+[ext_resource type="PackedScene" uid="uid://bgvcyvb324ukg" path="res://Prefabs/pairRoomBase.tscn" id="13_wk7cv"]
+[ext_resource type="PackedScene" uid="uid://8cwckvdxivgb" path="res://Prefabs/uniqueRoom.tscn" id="14_wrufq"]
+[ext_resource type="PackedScene" uid="uid://b4rrlpfm5pquh" path="res://Prefabs/RedVerticalRoom.tscn" id="15_4on0p"]
+[ext_resource type="PackedScene" uid="uid://dfpbd48odkj31" path="res://Prefabs/RedRoom6.tscn" id="16_pwxye"]
+[ext_resource type="PackedScene" uid="uid://bfgrwtgshv6bt" path="res://Prefabs/redroom6_2.tscn" id="17_l4274"]
+[ext_resource type="PackedScene" uid="uid://kaq777gqfydp" path="res://Prefabs/redroom6_3.tscn" id="18_gl6ub"]
+[ext_resource type="PackedScene" uid="uid://b677nh7osft0" path="res://Prefabs/BlueVerticalRoom.tscn" id="19_a3mhn"]
+[ext_resource type="PackedScene" uid="uid://bn2a41b876nmr" path="res://Prefabs/dead_end_room.tscn" id="20_oe6i8"]
+[ext_resource type="Script" uid="uid://dpk63fmakhhei" path="res://Scenes/camera_3d.gd" id="21_5mwjw"]
+[ext_resource type="Script" uid="uid://bpxf84tn8ulas" path="res://WashingMachine(Temp)/New Scripts/AStar/AStarManager.gd" id="22_p0gc5"]
+[ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="23_llgwy"]
+[ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="24_u31ya"]
+[ext_resource type="Script" uid="uid://ltw2su1m6e7b" path="res://WashingMachine(Temp)/New Scripts/AStar/PathFinder.gd" id="25_328m5"]
+[ext_resource type="Script" uid="uid://dkreek4q7f637" path="res://WashingMachine(Temp)/New Scripts/AStar/LineRender.gd" id="26_bvkqk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rromn"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uj64b"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ypi3x"]
+size = Vector3(1, 2, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yuq7t"]
+size = Vector3(1, 2, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6v4kr"]
+size = Vector3(1, 2, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fwfiu"]
+size = Vector3(1, 2, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4y0j1"]
+size = Vector3(8, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_myco0"]
+size = Vector3(8, 2, 1)
+
+[node name="MapGenerationScene" type="Node3D" unique_id=2004740745]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=935342504 node_paths=PackedStringArray("pathManager", "first_door", "start_walls", "first_cell")]
+script = ExtResource("1_xwlq0")
+pathManager = NodePath("../AStarManager")
+standardRooms = Array[PackedScene]([ExtResource("2_sy5n5"), ExtResource("3_0tqj1"), ExtResource("4_uqapn"), ExtResource("5_effcv"), ExtResource("6_ip6we"), ExtResource("7_va0ob"), ExtResource("8_udo1y"), ExtResource("9_sxafy"), ExtResource("10_ppexc"), ExtResource("11_2e1ou"), ExtResource("12_njysw"), ExtResource("13_wk7cv"), ExtResource("14_wrufq")])
+redRooms = Array[PackedScene]([ExtResource("15_4on0p"), ExtResource("16_pwxye"), ExtResource("17_l4274"), ExtResource("18_gl6ub")])
+blueRooms = Array[PackedScene]([ExtResource("19_a3mhn")])
+dead_end = ExtResource("20_oe6i8")
+closing_rooms = Array[PackedScene]([null, ExtResource("2_sy5n5"), ExtResource("3_0tqj1"), ExtResource("4_uqapn"), ExtResource("5_effcv"), ExtResource("6_ip6we"), ExtResource("7_va0ob"), ExtResource("8_udo1y")])
+first_door = NodePath("../StartRoomExitDoor")
+start_walls = [NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3")]
+goal_rooms = 50
+first_cell = NodePath("../Tile1")
+uniqueRooms = Array[PackedScene]([ExtResource("14_wrufq")])
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=959536550]
+transform = Transform3D(0.7071068, 0.5, -0.5, 0, 0.7071068, 0.70710677, 0.7071068, -0.5, 0.5, -40.17114, 46.452988, 34.280197)
+script = ExtResource("21_5mwjw")
+moveSpeed = 20.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1665765705]
+transform = Transform3D(1, 0, 0, 0, 0.07887669, 0.9968844, 0, -0.9968844, 0.07887669, 0, 6.392145, 0)
+
+[node name="StartRoomExitDoor" type="Marker3D" parent="." unique_id=720945846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="Tile1" type="Marker3D" parent="." unique_id=942443810]
+
+[node name="Wall" type="Marker3D" parent="." unique_id=1147079681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="Wall2" type="Marker3D" parent="." unique_id=360312871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+
+[node name="Wall3" type="Marker3D" parent="." unique_id=1612925738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2059527098]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1734999593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_rromn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=793818168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_uj64b")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1515503490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1, 3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1119603614]
+shape = SubResource("BoxShape3D_ypi3x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=2039148236]
+mesh = SubResource("BoxMesh_yuq7t")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=946299728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1, -3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=458484501]
+shape = SubResource("BoxShape3D_ypi3x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3" unique_id=646962304]
+mesh = SubResource("BoxMesh_yuq7t")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="." unique_id=1159567456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D4" unique_id=1865685521]
+shape = SubResource("BoxShape3D_6v4kr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D4" unique_id=602080300]
+mesh = SubResource("BoxMesh_fwfiu")
+
+[node name="StaticBody3D6" type="StaticBody3D" parent="." unique_id=440109049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 4.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D6" unique_id=583642901]
+shape = SubResource("BoxShape3D_4y0j1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D6" unique_id=96237686]
+mesh = SubResource("BoxMesh_myco0")
+
+[node name="StaticBody3D7" type="StaticBody3D" parent="." unique_id=1570692678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -4.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D7" unique_id=1194755730]
+shape = SubResource("BoxShape3D_4y0j1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D7" unique_id=1946192058]
+mesh = SubResource("BoxMesh_myco0")
+
+[node name="AStarManager" type="Node" parent="." unique_id=436166125]
+script = ExtResource("22_p0gc5")
+
+[node name="PathfindingSetup" type="Node3D" parent="." unique_id=1082746832]
+
+[node name="PathNodes" type="Node3D" parent="PathfindingSetup" unique_id=1895238314 groups=["RoomNodeManagers"]]
+script = ExtResource("23_llgwy")
+
+[node name="Exit_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1820549186 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+script = ExtResource("24_u31ya")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), null]
+
+[node name="1_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1887308117 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+script = ExtResource("24_u31ya")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode")]
+
+[node name="2_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1302281727 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+script = ExtResource("24_u31ya")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode")]
+
+[node name="3_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=359934134 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+script = ExtResource("24_u31ya")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../4_PathingNode")]
+
+[node name="4_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1706698243 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+script = ExtResource("24_u31ya")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode")]
+
+[node name="PathFinder" type="Node" parent="." unique_id=2035331967 node_paths=PackedStringArray("pathManager", "line")]
+script = ExtResource("25_328m5")
+pathManager = NodePath("../AStarManager")
+test1 = 1
+test2 = 3
+line = NodePath("Line")
+
+[node name="Line" type="Node" parent="PathFinder" unique_id=300711334]
+script = ExtResource("26_bvkqk")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2108401338]
+offset_left = 19.0
+offset_top = 22.0
+offset_right = 370.0
+offset_bottom = 332.0
+text = "LMB - Show Nodes
+RMB - Generate Random Path"

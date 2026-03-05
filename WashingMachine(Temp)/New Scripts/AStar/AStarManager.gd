@@ -51,7 +51,8 @@ var marker: PackedScene = load("res://WashingMachine(Temp)/Scenes/node_markers.t
 var instance: Node3D
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("move_forward"):
+	if Input.is_action_just_pressed("primary_interact"):
+		print ("show markers")
 		markNodes()
 
 func markNodes() -> void:

@@ -2,13 +2,14 @@ class_name PathFinder extends Node
 
 @export var pathManager: AStarManager
 
-@export var test1: int
-@export var test2: int
+@export var SearchStart: int
+@export var SearchEnd: int
 
 @export var line: LineRender
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("move_back"):
+	if Input.is_action_just_pressed("secondary_interact"):
+		print("show line")
 		var max: int = pathManager.AStar.get_point_count()
 		var rand1: int = randi_range(1, max)
 		var rand2: int = randi_range(1, max)

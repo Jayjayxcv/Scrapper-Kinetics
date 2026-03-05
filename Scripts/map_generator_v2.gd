@@ -1,5 +1,8 @@
 extends Node3D
 
+@export var pathManager: AStarManager
+var nextDoorPos: Vector3
+
 @export var random_seed: int = 0   # 0 = random each run
 
 @export var standardRooms: Array[PackedScene] = [] # Standard rooms can connect to any cluster type until that cluster is "started".
@@ -176,6 +179,11 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 	var door_type: String = door_entry["type"]
 	print("Next door position: ", door_transform.origin, " type: ", door_type)
 	
+	
+	nextDoorPos = transform3d_to_vector3i(doors[door_idx]["transform"] as Transform3D)
+	pathManager.AStar.add_point(pathManager.AStar.get_available_point_id(), nextDoorPos)
+	
+	
 	var rooms_to_try: Array[PackedScene] = build_room_pool(door_type).duplicate()
 	
 	while rooms_to_try.size() > 0:
@@ -266,6 +274,9 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 						rooms -= 1
 						is_new = false
 						print("Door pair at: ", new_exit_pos, ", Expected room count: ", rooms)
+						
+						pathManager.AStar.add_point(pathManager.AStar.get_available_point_id(), new_exit_pos)
+						
 						break
 					else:
 						i += 1
@@ -314,7 +325,9 @@ func close_ends() -> void:
 		
 		
 		
-		
+	for r in get_tree().get_nodes_in_group("RoomNodeManagers"):
+		if r is RoomNodeManager:
+			pathManager.NewRoom(r as RoomNodeManager)
 		#var fits: bool = true
 		#var prefab: PackedScene = dead_end
 		#var instance: RoomSegment = prefab.instantiate() as RoomSegment
