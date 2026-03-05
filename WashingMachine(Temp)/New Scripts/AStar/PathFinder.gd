@@ -7,6 +7,10 @@ class_name PathFinder extends Node
 
 @export var line: LineRender
 
+func _ready() -> void:
+	var base_scene: MapGeneratorManager = $"../MapGenerationScene"
+	pathManager = base_scene.map_generator.pathManager
+
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("secondary_interact"):
 		print("show line")
