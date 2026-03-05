@@ -1,4 +1,5 @@
 extends Node3D
+class_name MapGenerator
 
 @export var pathManager: AStarManager
 var nextDoorPos: Vector3
@@ -39,7 +40,8 @@ var placed_unique: Array[PackedScene] = []
 var placed_required: Array[PackedScene] = []
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func spawn_rooms(seed: int) -> void:
+	random_seed = seed
 	initialize_generator()
 	main_generation()
 	close_ends()

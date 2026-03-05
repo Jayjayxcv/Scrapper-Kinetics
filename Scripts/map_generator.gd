@@ -133,7 +133,7 @@ func _ready() -> void:
 					fits = false
 			
 			# check if doors in the new room would be covered by an existing wall
-			for test_door in instance.get_exits():
+			for test_door: Marker3D in instance.get_exits():
 				grid_pos = Vector3i(
 					int(round(test_door.global_transform.origin.x / cell_size) as float), # test_door from get_exits is a marker3d
 					int(round(test_door.global_transform.origin.y / cell_size) as float),

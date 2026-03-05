@@ -18,7 +18,10 @@ func NewRoom(r: RoomNodeManager) -> void:
 		MapNodes.append(node)
 		#print("Appending node with globalID: ", node.globalPathID, " localID: ", node.localPathID, " and location: ", node.global_position)
 	for node in r.RoomNodes:
-		for connection in node.connections:
+		for connection: PathingNode in node.connections:
+			#I beleive that the door duplicate code is adding in null items to arrays this is a nice fix for now 
+			if connection == null:
+				break
 			if (!AStar.are_points_connected(node.globalPathID, connection.globalPathID)):
 				AStar.connect_points(node.globalPathID, connection.globalPathID)
 				#print ("Connecting nodes with globalIDs: ", node.globalPathID, " and: ", connection.globalPathID)
