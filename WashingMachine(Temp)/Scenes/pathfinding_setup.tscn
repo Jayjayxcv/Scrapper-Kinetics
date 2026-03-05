@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ci5cucmudnvvw"]
+
+[ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="1_fag5v"]
+[ext_resource type="Script" uid="uid://bpxf84tn8ulas" path="res://WashingMachine(Temp)/New Scripts/AStar/AStarManager.gd" id="2_bkvx7"]
+
+[node name="PathfindingSetup" type="Node" unique_id=354963879]
+
+[node name="PathNodes" type="Node" parent="." unique_id=1303678604]
+script = ExtResource("1_fag5v")
+
+[node name="AStarManager" type="Node" parent="." unique_id=837890177 node_paths=PackedStringArray("room")]
+script = ExtResource("2_bkvx7")
+room = NodePath("../PathNodes")

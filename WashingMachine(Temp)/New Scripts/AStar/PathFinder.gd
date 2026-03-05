@@ -1,0 +1,29 @@
+class_name PathFinder extends Node
+
+@export var pathManager: AStarManager
+
+@export var SearchStart: int
+@export var SearchEnd: int
+
+@export var line: LineRender
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("secondary_interact"):
+		print("show line")
+		var max: int = pathManager.AStar.get_point_count()
+		var rand1: int = randi_range(1, max)
+		var rand2: int = randi_range(1, max)
+
+		
+		findPath(rand1, rand2)
+
+func findPath(id1: int, id2: int) -> void:
+	var path: PackedVector3Array = pathManager.AStar.get_point_path(id1, id2)
+	var lastV: Vector3
+	for v in path:
+		if lastV != null:
+			line.line(lastV,v)
+		lastV = v
+	
+	
+	

@@ -24,7 +24,7 @@ size = Vector3(8, 2, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_5mx31"]
 size = Vector3(8, 2, 1)
 
-[node name="StartRoom" type="Node3D" unique_id=1071853269]
+[node name="StartRoom" type="Node3D" unique_id=1071853269 groups=["Rooms"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1179812598]
 
