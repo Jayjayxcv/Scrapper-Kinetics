@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bdpxgeibimxx2" path="res://Scenes/multi_game_world.gd" id="1_ppy86"]
 [ext_resource type="PackedScene" uid="uid://lnp1o3ihto5o" path="res://Scenes/Entities/player.tscn" id="2_hbhao"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_ebjqc"]
+[ext_resource type="PackedScene" uid="uid://iw4ks8imav11" path="res://Scenes/Entities/vr_player.tscn" id="3_ladv5"]
 [ext_resource type="PackedScene" uid="uid://bobxhvdbpgen0" path="res://Scenes/Entities/Objects/Scrap/scrap.tscn" id="4_7ogij"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_ajpd7"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_5dxw8"]
@@ -14,6 +15,7 @@ script = ExtResource("5_5dxw8")
 [node name="GameWorld" type="Node3D" unique_id=1446482818 node_paths=PackedStringArray("player_spawner", "main_cam")]
 script = ExtResource("1_ppy86")
 player_scene = ExtResource("2_hbhao")
+player_vr_scene = ExtResource("3_ladv5")
 player_spawner = NodePath("OnlineEntities/PlayerSpawner")
 main_cam = NodePath("MainPCam")
 

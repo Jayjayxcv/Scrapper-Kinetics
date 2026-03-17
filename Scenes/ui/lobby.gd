@@ -1,5 +1,5 @@
 extends Control
-
+class_name Lobby
 signal started_game
 signal quit_game
 
@@ -45,6 +45,7 @@ func _on_visibility_changed() -> void:
 
 
 func _on_start_pressed() -> void:
+	print("starting game")
 	started_game.emit()
 
 

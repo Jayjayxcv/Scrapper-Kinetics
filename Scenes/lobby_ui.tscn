@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://yhds1tlu64fa"]
+
+[ext_resource type="Script" uid="uid://cekoyutl5fu87" path="res://Scenes/ui.gd" id="1_1ccrq"]
+[ext_resource type="PackedScene" uid="uid://bnj7t2o87d5tm" path="res://Scenes/ui/connection_manager.tscn" id="2_cpaor"]
+[ext_resource type="PackedScene" uid="uid://ct7dmftfiohku" path="res://Scenes/ui/lobby.tscn" id="3_nvaub"]
+
+[node name="Ui" type="CanvasLayer" unique_id=1666421763]
+script = ExtResource("1_1ccrq")
+
+[node name="ConnectionManager" parent="." unique_id=450805025 instance=ExtResource("2_cpaor")]
+
+[node name="Lobby" parent="." unique_id=1737114126 instance=ExtResource("3_nvaub")]
+visible = false
+
+[connection signal="hosting" from="ConnectionManager" to="." method="_on_connection_manager_hosting"]
+[connection signal="joining" from="ConnectionManager" to="." method="_on_connection_manager_joining"]
+[connection signal="quit_game" from="Lobby" to="." method="_on_lobby_quit_game"]
+[connection signal="started_game" from="Lobby" to="." method="_on_lobby_started_game"]

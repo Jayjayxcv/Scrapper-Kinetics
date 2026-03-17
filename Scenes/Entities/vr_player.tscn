@@ -4,13 +4,22 @@
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="2_qi4eq"]
 [ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="2_tlslu"]
 [ext_resource type="PackedScene" uid="uid://fiul51tsyoop" path="res://addons/godot-xr-tools/functions/function_teleport.tscn" id="3_sd7f7"]
-[ext_resource type="Script" uid="uid://ck4yn3hxuobj7" path="res://addons/godot-xr-tools/player/player_body.gd" id="5_4cgrc"]
+[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="5_bdivt"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="5_sd7f7"]
+[ext_resource type="PackedScene" uid="uid://bc7pjw4bcmijy" path="res://Models/Player.fbx" id="6_4cgrc"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4cgrc"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("RightHand:position")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("LeftHand:position")
+properties/2/spawn = true
+properties/2/replication_mode = 1
 
 [node name="XROrigin3D" type="XROrigin3D" unique_id=1358931505]
-
-[node name="XRToolsPlayerBody" type="CharacterBody3D" parent="." unique_id=515567367]
-script = ExtResource("5_4cgrc")
-metadata/_custom_type_script = "uid://ck4yn3hxuobj7"
 
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=1786394034]
 
@@ -25,9 +34,27 @@ tracker = &"left_hand"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
 player_radius = 0.25
 
+[node name="FunctionPointer" parent="LeftHand/LeftHand" unique_id=551833892 instance=ExtResource("5_bdivt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.05, -0.1)
+show_laser = 2
+laser_length = 1
+
 [node name="RightHand" type="XRController3D" parent="." unique_id=708689519]
 tracker = &"right_hand"
 
 [node name="RightHand" parent="RightHand" unique_id=2047535270 instance=ExtResource("2_tlslu")]
 
 [node name="FunctionPickup" parent="RightHand/RightHand" unique_id=783202162 instance=ExtResource("2_qi4eq")]
+
+[node name="FunctionPointer" parent="RightHand/RightHand" unique_id=676014373 instance=ExtResource("5_bdivt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
+show_laser = 2
+laser_length = 1
+
+[node name="PlayerBody" parent="." unique_id=1226751868 instance=ExtResource("5_sd7f7")]
+
+[node name="Player" parent="PlayerBody" unique_id=442495559 instance=ExtResource("6_4cgrc")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=444058311]
+replication_config = SubResource("SceneReplicationConfig_4cgrc")

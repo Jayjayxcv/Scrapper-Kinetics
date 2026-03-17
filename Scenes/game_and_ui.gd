@@ -1,4 +1,5 @@
 extends Node
+class_name GameAndUi
 
 @onready var world: World = %GameWorld
 
