@@ -1,0 +1,10 @@
+extends Node
+
+@export var is_vr : bool = false
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var args: Array = Array(OS.get_cmdline_args())
+	
+	if !is_vr and args.has("-vr"):
+		get_tree().change_scene_to_file("res://Scenes/Entities/game_and_ui_vr.tscn")

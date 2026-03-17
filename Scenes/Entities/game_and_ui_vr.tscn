@@ -6,8 +6,8 @@
 
 [node name="GameAndUi" unique_id=1019102727 instance=ExtResource("1_rwfmr")]
 
-[node name="Ui" parent="." index="0" unique_id=824518283]
-visible = false
+[node name="VrCheaker" parent="." index="0" unique_id=1827057816]
+is_vr = true
 
 [node name="VrStuff" type="Node3D" parent="GameWorld" parent_id_path=PackedInt32Array(1446482818) index="5" unique_id=1491229058]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1266699, 0)
@@ -15,4 +15,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1266699, 0)
 [node name="StartXR" parent="GameWorld/VrStuff" index="0" unique_id=1650837935 instance=ExtResource("2_x1t1p")]
 
 [node name="XROrigin3D" parent="GameWorld/VrStuff" index="1" unique_id=1358931505 instance=ExtResource("3_x1t1p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0904346, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5352671, -1.0904346, 2.6192868)
