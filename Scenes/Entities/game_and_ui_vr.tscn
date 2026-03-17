@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bi6y0tbv3k4kk"]
+
+[ext_resource type="PackedScene" uid="uid://jyxaqp2eiogp" path="res://Scenes/game_and_ui_final.tscn" id="1_rwfmr"]
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="2_x1t1p"]
+[ext_resource type="PackedScene" uid="uid://iw4ks8imav11" path="res://Scenes/Entities/vr_player.tscn" id="3_x1t1p"]
+
+[node name="GameAndUi" unique_id=1019102727 instance=ExtResource("1_rwfmr")]
+
+[node name="Ui" parent="." index="0" unique_id=824518283]
+visible = false
+
+[node name="VrStuff" type="Node3D" parent="GameWorld" parent_id_path=PackedInt32Array(1446482818) index="5" unique_id=1491229058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1266699, 0)
+
+[node name="StartXR" parent="GameWorld/VrStuff" index="0" unique_id=1650837935 instance=ExtResource("2_x1t1p")]
+
+[node name="XROrigin3D" parent="GameWorld/VrStuff" index="1" unique_id=1358931505 instance=ExtResource("3_x1t1p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0904346, 0)
