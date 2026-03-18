@@ -57,6 +57,8 @@ func _physics_process(delta: float) -> void:
 				target_velocity.x = direction.x * speed
 				target_velocity.y = direction.y * speed
 				target_velocity.z = direction.z * speed
+				var pivot: Node3D = $Model_WashingMachine
+				pivot.look_at(global_position + direction, Vector3.UP)
 			else:
 				print("next point")
 				#print(pathID)
