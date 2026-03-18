@@ -2,9 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dcc3kawhl13u5" path="res://Scenes/map_generation_scene_test.gd" id="1_d7tf4"]
 [ext_resource type="PackedScene" uid="uid://15clcyvyd5id" path="res://Scenes/map_generation_base.tscn" id="4_03q88"]
+[ext_resource type="PackedScene" uid="uid://b1pe82ni6o681" path="res://WashingMachine(Temp)/enemy_washing_machine.tscn" id="6_gdkrm"]
 [ext_resource type="Script" uid="uid://dpk63fmakhhei" path="res://Scenes/camera_3d.gd" id="15_fwfiu"]
 [ext_resource type="Script" uid="uid://ltw2su1m6e7b" path="res://WashingMachine(Temp)/New Scripts/AStar/PathFinder.gd" id="25_ojnh1"]
 [ext_resource type="Script" uid="uid://dkreek4q7f637" path="res://WashingMachine(Temp)/New Scripts/AStar/LineRender.gd" id="26_57ttx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d7tf4"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_gdkrm"]
 
 [node name="MapGenerationScene" type="Node3D" unique_id=2004740745]
 script = ExtResource("1_d7tf4")
@@ -30,6 +35,25 @@ offset_top = 22.0
 offset_right = 370.0
 offset_bottom = 332.0
 text = "LMB - Show Nodes
-RMB - Generate Random Path"
+RMB - Generate Random Path
+Space - Start Enemy Search"
 
 [node name="MapGenerationScene" parent="." unique_id=477443612 instance=ExtResource("4_03q88")]
+
+[node name="Enemy_WashingMachine" parent="." unique_id=1184844013 node_paths=PackedStringArray("pathf") instance=ExtResource("6_gdkrm")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 2.9285524, 0)
+pathf = NodePath("../PathFinder")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1333774241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9285524, 0)
+visible = false
+axis_lock_linear_x = true
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=853630586]
+shape = SubResource("CapsuleShape3D_d7tf4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=900369111]
+mesh = SubResource("CapsuleMesh_gdkrm")
