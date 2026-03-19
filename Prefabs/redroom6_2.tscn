@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ctpbsmjpnuyg1" path="res://Scripts/room_manager.gd" id="1_i36gb"]
 [ext_resource type="Material" uid="uid://cjwanix863swf" path="res://Mats/Red.tres" id="2_iqjx2"]
+[ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="3_c57jw"]
+[ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="4_rdc7c"]
+[ext_resource type="Script" uid="uid://dl5n6pkqsstlk" path="res://WashingMachine(Temp)/New Scripts/AStar/ExitNode.gd" id="5_lvdhq"]
+[ext_resource type="Script" uid="uid://p8d5aa2dfpfo" path="res://WashingMachine(Temp)/New Scripts/AStar/EntranceNode.gd" id="6_y5lu6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o4ttr"]
 size = Vector3(30, 1, 10)
@@ -216,3 +220,104 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 10)
 
 [node name="Wall5" type="Marker3D" parent="EntranceDoor" unique_id=494981440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 10)
+
+[node name="PathNodes" type="Node3D" parent="." unique_id=1178650410 groups=["RoomNodeManagers"]]
+script = ExtResource("3_c57jw")
+
+[node name="1_PathingNode" type="Marker3D" parent="PathNodes" unique_id=1344989630 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -2)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../Entrance_PathingNode")]
+
+[node name="2_PathingNode" type="Marker3D" parent="PathNodes" unique_id=1285634664 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -2)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../1_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../14_PathingNode"), NodePath("../Entrance_PathingNode")]
+
+[node name="3_PathingNode" type="Marker3D" parent="PathNodes" unique_id=654048332 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 2)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../4_PathingNode"), NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../Entrance_PathingNode")]
+
+[node name="4_PathingNode" type="Marker3D" parent="PathNodes" unique_id=1261565322 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 2)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../12_PathingNode"), NodePath("../Entrance_PathingNode")]
+
+[node name="5_PathingNode" type="Marker3D" parent="PathNodes" unique_id=1600270194 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -2)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2"), NodePath("../Entrance_PathingNode")]
+
+[node name="6_PathingNode" type="Marker3D" parent="PathNodes" unique_id=549071572 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -2)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), NodePath("../5_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2"), NodePath("../Entrance_PathingNode")]
+
+[node name="7_PathingNode" type="Marker3D" parent="PathNodes" unique_id=1461926875 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 2)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2"), NodePath("../Entrance_PathingNode")]
+
+[node name="8_PathingNode" type="Marker3D" parent="PathNodes" unique_id=673605597 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 2)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2"), NodePath("../Entrance_PathingNode")]
+
+[node name="9_PathingNode" type="Marker3D" parent="PathNodes" unique_id=575056328 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -11)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2")]
+
+[node name="10_PathingNode" type="Marker3D" parent="PathNodes" unique_id=406229865 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -11)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2")]
+
+[node name="11_PathingNode" type="Marker3D" parent="PathNodes" unique_id=1528062515 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -7)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2")]
+
+[node name="12_PathingNode" type="Marker3D" parent="PathNodes" unique_id=722966449 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -7)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../4_PathingNode"), NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2")]
+
+[node name="13_PathingNode" type="Marker3D" parent="PathNodes" unique_id=903281786 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 7)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2")]
+
+[node name="14_PathingNode" type="Marker3D" parent="PathNodes" unique_id=1548814169 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 7)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../2_PathingNode"), NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2")]
+
+[node name="15_PathingNode" type="Marker3D" parent="PathNodes" unique_id=1731557876 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 11)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2")]
+
+[node name="16_PathingNode" type="Marker3D" parent="PathNodes" unique_id=1244849351 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 11)
+script = ExtResource("4_rdc7c")
+connections = [NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2")]
+
+[node name="Exit_PathingNode" type="Marker3D" parent="PathNodes" unique_id=794363895 node_paths=PackedStringArray("ExitDoorPath", "connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -13)
+script = ExtResource("5_lvdhq")
+ExitDoorPath = NodePath("../../EntranceDoor/ExitDoor")
+connections = [NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode2")]
+
+[node name="Exit_PathingNode2" type="Marker3D" parent="PathNodes" unique_id=1470900889 node_paths=PackedStringArray("ExitDoorPath", "connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 13)
+script = ExtResource("5_lvdhq")
+ExitDoorPath = NodePath("../../EntranceDoor/ExitDoor2")
+connections = [NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../13_PathingNode"), NodePath("../14_PathingNode"), NodePath("../15_PathingNode"), NodePath("../16_PathingNode"), NodePath("../Exit_PathingNode")]
+
+[node name="Entrance_PathingNode" type="Marker3D" parent="PathNodes" unique_id=675381698 node_paths=PackedStringArray("EnterDoorPath", "connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+script = ExtResource("6_y5lu6")
+EnterDoorPath = NodePath("../../EntranceDoor")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode")]

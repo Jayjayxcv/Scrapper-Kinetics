@@ -219,7 +219,7 @@ connections = [NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodeP
 [node name="2_PathingNode" type="Marker3D" parent="PathNodes" unique_id=427074940 node_paths=PackedStringArray("connections")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -2)
 script = ExtResource("3_fsm5s")
-connections = [NodePath("../1_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../9_PathingNode"), NodePath("../10_PathingNode"), NodePath("../11_PathingNode"), NodePath("../12_PathingNode"), NodePath("../14_PathingNode"), NodePath("../Entrance_PathingNode")]
+connections = [NodePath("../1_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), NodePath("../5_PathingNode"), NodePath("../6_PathingNode"), NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../14_PathingNode"), NodePath("../Entrance_PathingNode")]
 
 [node name="3_PathingNode" type="Marker3D" parent="PathNodes" unique_id=93319791 node_paths=PackedStringArray("connections")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 2)

@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://b677nh7osft0" path="res://Prefabs/BlueVerticalRoom.tscn" id="20_xmuml"]
 [ext_resource type="Script" uid="uid://bpxf84tn8ulas" path="res://WashingMachine(Temp)/New Scripts/AStar/AStarManager.gd" id="22_102yg"]
 [ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="23_1o1ft"]
+[ext_resource type="Script" uid="uid://dl5n6pkqsstlk" path="res://WashingMachine(Temp)/New Scripts/AStar/ExitNode.gd" id="24_du44r"]
 [ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="24_otsus"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ftrpn"]
@@ -144,10 +145,11 @@ script = ExtResource("22_102yg")
 [node name="PathNodes" type="Node3D" parent="PathfindingSetup" unique_id=342223918 groups=["RoomNodeManagers"]]
 script = ExtResource("23_1o1ft")
 
-[node name="Exit_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=571799820 node_paths=PackedStringArray("connections")]
+[node name="Exit_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=571799820 node_paths=PackedStringArray("ExitDoorPath", "connections")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
-script = ExtResource("24_otsus")
-connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), null]
+script = ExtResource("24_du44r")
+ExitDoorPath = NodePath("../../../StartRoomExitDoor")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode")]
 
 [node name="1_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=534055751 node_paths=PackedStringArray("connections")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
