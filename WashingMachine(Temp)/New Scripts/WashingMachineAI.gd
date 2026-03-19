@@ -33,9 +33,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("jump"):
-		start = true
-		print("Start pathing")
+	#if Input.is_action_just_pressed("jump"):
+	#	start = true
+	#	print("Start pathing")
 	
 	#Roams the map via the given path with nodes
 	if (start):
@@ -93,3 +93,6 @@ func newRoamPath() -> void:
 	path = AStar.get_point_path(startID, destinationID, true)
 	pathID = 0
 	#print(path)
+
+func start_pathing() -> void:
+	start = true

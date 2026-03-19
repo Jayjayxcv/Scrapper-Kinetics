@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_ajpd7"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_5dxw8"]
 [ext_resource type="PackedScene" uid="uid://15clcyvyd5id" path="res://Scenes/map_generation_base.tscn" id="7_j7rg4"]
+[ext_resource type="PackedScene" uid="uid://b1pe82ni6o681" path="res://WashingMachine(Temp)/enemy_washing_machine.tscn" id="8_ladv5"]
+[ext_resource type="Script" uid="uid://ltw2su1m6e7b" path="res://WashingMachine(Temp)/New Scripts/AStar/PathFinder.gd" id="9_7v11r"]
+[ext_resource type="Script" uid="uid://dkreek4q7f637" path="res://WashingMachine(Temp)/New Scripts/AStar/LineRender.gd" id="10_h68m6"]
 
 [sub_resource type="Resource" id="Resource_ppy86"]
 script = ExtResource("5_5dxw8")
@@ -15,6 +18,7 @@ script = ExtResource("5_5dxw8")
 script = ExtResource("1_ppy86")
 player_scene = ExtResource("2_hbhao")
 player_spawner = NodePath("OnlineEntities/PlayerSpawner")
+enemy_scene = ExtResource("8_ladv5")
 main_cam = NodePath("MainPCam")
 
 [node name="OnlineEntities" type="Node3D" parent="." unique_id=629921224]
@@ -57,3 +61,16 @@ script = ExtResource("3_ebjqc")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="MapGenerationScene" parent="." unique_id=2004740745 instance=ExtResource("7_j7rg4")]
+
+[node name="PathFinder" type="Node" parent="." unique_id=1946237315 node_paths=PackedStringArray("line")]
+script = ExtResource("9_7v11r")
+line = NodePath("Line")
+
+[node name="Line" type="Node" parent="PathFinder" unique_id=396752565]
+script = ExtResource("10_h68m6")
+
+[node name="EnemySpawn" type="Marker3D" parent="." unique_id=737100592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3279035, 0)
+
+[node name="Enemy_WashingMachine" parent="." unique_id=1184844013 instance=ExtResource("8_ladv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3912663, 0)

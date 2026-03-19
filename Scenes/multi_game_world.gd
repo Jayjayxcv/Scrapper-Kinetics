@@ -5,6 +5,8 @@ class_name World
 @export var player_scene: PackedScene
 @export var player_spawner: MultiplayerSpawner
 
+@export var enemy_scene: PackedScene
+
 @export var main_cam: PhantomCamera3D
 
 func _ready() -> void:
@@ -36,3 +38,6 @@ func _ms_player(authority_pid: int) -> Player:
 func spawn_rooms(new_seed: int) -> void:
 	var map_generation_manager: MapGeneratorManager = $MapGenerationScene as MapGeneratorManager
 	map_generation_manager.generate_map(new_seed)
+	var washing_machine: WashingMachineAI = $Enemy_WashingMachine
+	washing_machine.pathf = $PathFinder
+	washing_machine.start_pathing()
