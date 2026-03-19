@@ -19,6 +19,7 @@ size = Vector3(3, 2, 1)
 [node name="StartRoom" type="Node3D" unique_id=1071853269 node_paths=PackedStringArray("exit_points", "cells")]
 script = ExtResource("1_3rcj8")
 exit_points = [NodePath("EntranceDoor/ExitDoor"), NodePath("EntranceDoor/ExitDoor2"), NodePath("EntranceDoor/ExitDoor3")]
+exit_types = Array[String](["green", "green", "green"])
 cells = [NodePath("EntranceDoor/Tile1")]
 
 [node name="EntranceDoor" type="Marker3D" parent="." unique_id=1182069541]

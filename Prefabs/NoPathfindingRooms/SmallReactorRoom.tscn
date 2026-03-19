@@ -53,6 +53,7 @@ radius = 2.0
 [node name="StartRoom" type="Node3D" unique_id=1071853269 node_paths=PackedStringArray("exit_points", "cells", "walls")]
 script = ExtResource("1_bbuta")
 exit_points = [NodePath("EntranceDoor/ExitDoor"), NodePath("EntranceDoor/ExitDoor2")]
+exit_types = Array[String](["green", "green"])
 cells = [NodePath("EntranceDoor/Tile1"), NodePath("EntranceDoor/Tile2"), NodePath("EntranceDoor/Tile3"), NodePath("EntranceDoor/Tile4"), NodePath("EntranceDoor/Tile5"), NodePath("EntranceDoor/Tile6"), NodePath("EntranceDoor/Tile7"), NodePath("EntranceDoor/Tile8")]
 walls = [NodePath("EntranceDoor/Wall"), NodePath("EntranceDoor/Wall10"), NodePath("EntranceDoor/Wall11"), NodePath("EntranceDoor/Wall2"), NodePath("EntranceDoor/Wall3"), NodePath("EntranceDoor/Wall4"), NodePath("EntranceDoor/Wall5"), NodePath("EntranceDoor/Wall6"), NodePath("EntranceDoor/Wall7"), NodePath("EntranceDoor/Wall12"), NodePath("EntranceDoor/Wall13"), NodePath("EntranceDoor/Wall14"), NodePath("EntranceDoor/Wall9")]
 
@@ -179,7 +180,7 @@ shape = SubResource("CylinderShape3D_dltue")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15, 5, -15)
 
 [node name="ExitDoor2" type="Marker3D" parent="EntranceDoor" unique_id=709656870]
-transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0, 5, -10)
+transform = Transform3D(-1, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -1, 0, 5, -10)
 
 [node name="Tile1" type="Marker3D" parent="EntranceDoor" unique_id=579930301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
