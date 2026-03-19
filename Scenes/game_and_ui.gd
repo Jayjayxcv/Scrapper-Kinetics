@@ -3,6 +3,8 @@ extends Node
 @onready var world: World = %GameWorld
 
 func _on_lobby_started_game() -> void:
+	var new_seed: int = randi()
+	_spawn_world.rpc(new_seed)
 	_spawn_players()
 
 func _spawn_players() -> void:
@@ -11,3 +13,8 @@ func _spawn_players() -> void:
 	for peer: int in multiplayer.get_peers():
 		world.spawn_player(peer)
 	
+	
+
+@rpc("any_peer","call_local")
+func _spawn_world(seed: int) -> void:
+	world.spawn_rooms(seed)

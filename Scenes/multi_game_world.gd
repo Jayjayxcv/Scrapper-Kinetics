@@ -32,3 +32,7 @@ func _ms_player(authority_pid: int) -> Player:
 	player.name = str(authority_pid)
 	
 	return player
+
+func spawn_rooms(new_seed: int) -> void:
+	var map_generation_manager: MapGeneratorManager = $MapGenerationScene as MapGeneratorManager
+	map_generation_manager.generate_map(new_seed)
