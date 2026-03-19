@@ -25,12 +25,13 @@ sky_material = SubResource("PanoramaSkyMaterial_wvfaa")
 background_mode = 2
 sky = SubResource("Sky_hm4tt")
 
-[node name="GameWorld" type="Node3D" unique_id=1446482818 node_paths=PackedStringArray("player_spawner", "main_cam")]
+[node name="GameWorld" type="Node3D" unique_id=1446482818 node_paths=PackedStringArray("player_spawner", "main_cam", "spawns")]
 script = ExtResource("1_ppy86")
 player_scene = ExtResource("2_hbhao")
 player_spawner = NodePath("OnlineEntities/PlayerSpawner")
 enemy_scene = ExtResource("8_ladv5")
 main_cam = NodePath("MainPCam")
+spawns = [NodePath("SpawnLocations/Marker3D"), NodePath("SpawnLocations/Marker3D2"), NodePath("SpawnLocations/Marker3D3"), NodePath("SpawnLocations/Marker3D4"), NodePath("SpawnLocations/Marker3D5"), NodePath("SpawnLocations/Marker3D6"), NodePath("SpawnLocations/Marker3D7")]
 
 [node name="OnlineEntities" type="Node3D" parent="." unique_id=629921224]
 
@@ -44,6 +45,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4054308, 0.0639309, -1.4261
 
 [node name="Marker3D2" type="Marker3D" parent="SpawnLocations" unique_id=1144398853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0828905, 0.08046583, -1.0412455)
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnLocations" unique_id=294068417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0828905, 0.08046583, 0.51879907)
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnLocations" unique_id=197252440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0828905, 0.08046583, 1.8309879)
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnLocations" unique_id=1172404204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32062864, 0.08046583, 1.8309879)
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnLocations" unique_id=2007521968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8977052, 0.08046583, 1.8309879)
+
+[node name="Marker3D7" type="Marker3D" parent="SpawnLocations" unique_id=152539420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8977052, 0.08046583, 0.05333996)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2121642309]
 transform = Transform3D(1, 0, 0, 0, -0.612907, 0.79015505, 0, -0.79015505, -0.612907, 0, 0, 0)

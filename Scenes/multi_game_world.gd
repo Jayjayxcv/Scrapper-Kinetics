@@ -9,6 +9,9 @@ class_name World
 
 @export var main_cam: PhantomCamera3D
 
+@export var spawns: Array[Marker3D]
+var player_spawn_num: int = 0
+
 func _ready() -> void:
 	player_spawner.spawn_function = _ms_player
 
@@ -18,12 +21,8 @@ func spawn_player(authority_pid: int) -> void:
 func _ms_player(authority_pid: int) -> Player:
 	var player: Player = player_scene.instantiate()
 	player.add_to_group("Player")
-	if authority_pid == 1:
-		var spawn: Marker3D = $SpawnLocations/Marker3D
-		player.position = spawn.position
-	else :
-		var spawn: Marker3D = $SpawnLocations/Marker3D2
-		player.position = spawn.position
+	var spawn: Marker3D = spawns[player_spawn_num % spawns.size()]
+	player.position = spawn.position
 	
 	if authority_pid == multiplayer.get_unique_id():
 		main_cam.follow_target = player.get_cam_spot()
