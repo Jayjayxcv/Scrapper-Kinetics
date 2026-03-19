@@ -10,9 +10,20 @@
 [ext_resource type="PackedScene" uid="uid://b1pe82ni6o681" path="res://WashingMachine(Temp)/enemy_washing_machine.tscn" id="8_ladv5"]
 [ext_resource type="Script" uid="uid://ltw2su1m6e7b" path="res://WashingMachine(Temp)/New Scripts/AStar/PathFinder.gd" id="9_7v11r"]
 [ext_resource type="Script" uid="uid://dkreek4q7f637" path="res://WashingMachine(Temp)/New Scripts/AStar/LineRender.gd" id="10_h68m6"]
+[ext_resource type="Texture2D" uid="uid://r7i1cyqqyldh" path="res://Models/ringed_gas_giant_planet.png" id="11_h68m6"]
 
 [sub_resource type="Resource" id="Resource_ppy86"]
 script = ExtResource("5_5dxw8")
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_wvfaa"]
+panorama = ExtResource("11_h68m6")
+
+[sub_resource type="Sky" id="Sky_hm4tt"]
+sky_material = SubResource("PanoramaSkyMaterial_wvfaa")
+
+[sub_resource type="Environment" id="Environment_m2fjf"]
+background_mode = 2
+sky = SubResource("Sky_hm4tt")
 
 [node name="GameWorld" type="Node3D" unique_id=1446482818 node_paths=PackedStringArray("player_spawner", "main_cam")]
 script = ExtResource("1_ppy86")
@@ -75,6 +86,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3279035, 0)
 [node name="Enemy_WashingMachine" parent="." unique_id=1184844013 node_paths=PackedStringArray("pathf") instance=ExtResource("8_ladv5")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.91602826, 0)
 pathf = NodePath("../PathFinder")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1384652335]
+environment = SubResource("Environment_m2fjf")
 
 [connection signal="generated" from="MapGenerationScene" to="Enemy_WashingMachine" method="_on_map_generation_scene_generated"]
 [connection signal="generatedRooms" from="Enemy_WashingMachine" to="MapGenerationScene" method="_on_enemy_washing_machine_generated_rooms"]
