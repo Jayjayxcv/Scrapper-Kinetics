@@ -144,6 +144,7 @@ shape = SubResource("BoxShape3D_jv3sa")
 [node name="Sight" type="Area3D" parent="." unique_id=746347074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3867111)
 collision_mask = 32768
+monitoring = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sight" unique_id=238797000]
@@ -152,7 +153,7 @@ shape = SubResource("BoxShape3D_i2gg8")
 
 [node name="BeehaveTree" type="Node" parent="." unique_id=1516861614 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("8_i6n22")
-blackboard = NodePath("@Node@18604")
+blackboard = NodePath("@Node@18608")
 actor = NodePath("..")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 

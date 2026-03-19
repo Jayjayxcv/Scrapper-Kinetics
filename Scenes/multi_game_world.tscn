@@ -72,5 +72,9 @@ script = ExtResource("10_h68m6")
 [node name="EnemySpawn" type="Marker3D" parent="." unique_id=737100592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3279035, 0)
 
-[node name="Enemy_WashingMachine" parent="." unique_id=1184844013 instance=ExtResource("8_ladv5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3912663, 0)
+[node name="Enemy_WashingMachine" parent="." unique_id=1184844013 node_paths=PackedStringArray("pathf") instance=ExtResource("8_ladv5")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.91602826, 0)
+pathf = NodePath("../PathFinder")
+
+[connection signal="generated" from="MapGenerationScene" to="Enemy_WashingMachine" method="_on_map_generation_scene_generated"]
+[connection signal="generatedRooms" from="Enemy_WashingMachine" to="MapGenerationScene" method="_on_enemy_washing_machine_generated_rooms"]

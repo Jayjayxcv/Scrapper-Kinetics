@@ -10,10 +10,10 @@ class_name WashingMachineAI extends CharacterBody3D
 
 @onready var roamNodes: AStar3D = AStar3D.new()
 
+signal generatedRooms
+
 var path: PackedVector3Array
 var pathID: int = 0
-
-var roam: bool = false
 
 var startID: int
 var destinationID: int
@@ -25,11 +25,14 @@ var direction: Vector3
 var start: bool = false
 
 # Called when the node enters the scene tree for the first time.
+"""
 func _ready() -> void:
 	await get_tree().process_frame
 	for i in AStar.get_point_ids():
 		roamNodes.add_point(i, AStar.get_point_position(i))
-	roam = true
+	print("ready")
+	#start = true
+"""
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -77,7 +80,7 @@ func nextPathPoint() -> void:
 	
 # Finds a new destination for roaming, based off the closest unvisited node (ignoring walls)
 func newRoamPath() -> void:
-	print("Finding nearest node path")
+	#print("Finding nearest node path")
 	startID = AStar.get_closest_point(transform.origin)
 	#print(AStar.get_point_position(startID))
 	destinationID = roamNodes.get_closest_point(transform.origin)
@@ -85,7 +88,7 @@ func newRoamPath() -> void:
 	
 	# If all nodes have been visited, resets the list of visited nodes
 	if (destinationID == -1):
-		print("All nodes visited, resetting")
+		#print("All nodes visited, resetting")
 		for n in roamNodes.get_point_count():
 			roamNodes.set_point_disabled(n, false)
 		destinationID = roamNodes.get_closest_point(transform.origin)
@@ -95,4 +98,12 @@ func newRoamPath() -> void:
 	#print(path)
 
 func start_pathing() -> void:
+	#start = true
+	pass
+
+func _on_map_generation_scene_generated() -> void:
+	await get_tree().process_frame
+	for i in AStar.get_point_ids():
+		roamNodes.add_point(i, AStar.get_point_position(i))
+	print("ready")
 	start = true
