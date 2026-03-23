@@ -7,6 +7,8 @@
 [sub_resource type="BoxMesh" id="BoxMesh_c3sdi"]
 
 [node name="ProjectileTest" type="RigidBody3D" unique_id=1765221785]
+collision_layer = 8
+collision_mask = 0
 script = ExtResource("1_c3sdi")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=349558049]

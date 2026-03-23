@@ -10,7 +10,7 @@ class_name WashingMachineAI extends CharacterBody3D
 
 @onready var roamNodes: AStar3D = AStar3D.new()
 
-signal generatedRooms
+#signal generatedRooms
 
 var path: PackedVector3Array
 var pathID: int = 0

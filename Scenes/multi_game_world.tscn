@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://ltw2su1m6e7b" path="res://WashingMachine(Temp)/New Scripts/AStar/PathFinder.gd" id="9_7v11r"]
 [ext_resource type="Script" uid="uid://dkreek4q7f637" path="res://WashingMachine(Temp)/New Scripts/AStar/LineRender.gd" id="10_h68m6"]
 [ext_resource type="Texture2D" uid="uid://r7i1cyqqyldh" path="res://Models/ringed_gas_giant_planet.png" id="11_h68m6"]
+[ext_resource type="Script" uid="uid://bsrxr2bohng8c" path="res://WashingMachine(Temp)/New Scripts/SpawnEnemy.gd" id="12_wvfaa"]
 
 [sub_resource type="Resource" id="Resource_ppy86"]
 script = ExtResource("5_5dxw8")
@@ -99,12 +100,9 @@ script = ExtResource("10_h68m6")
 [node name="EnemySpawn" type="Marker3D" parent="." unique_id=737100592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3279035, 0)
 
-[node name="Enemy_WashingMachine" parent="." unique_id=1184844013 node_paths=PackedStringArray("pathf") instance=ExtResource("8_ladv5")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.91602826, 0)
-pathf = NodePath("../PathFinder")
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1384652335]
 environment = SubResource("Environment_m2fjf")
 
-[connection signal="generated" from="MapGenerationScene" to="Enemy_WashingMachine" method="_on_map_generation_scene_generated"]
-[connection signal="generatedRooms" from="Enemy_WashingMachine" to="MapGenerationScene" method="_on_enemy_washing_machine_generated_rooms"]
+[node name="EnemySpawnButton" type="Node" parent="." unique_id=898466685]
+script = ExtResource("12_wvfaa")
+prefab = ExtResource("8_ladv5")
