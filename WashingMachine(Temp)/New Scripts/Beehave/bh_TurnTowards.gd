@@ -7,41 +7,30 @@ var shortest: Vector3
 
 var canReset: bool = true
 
-var attackTurning: bool = false
-
-
 func tick(actor: Node, blackboard: Blackboard) -> int:
+	#print("TurnTowards ticked")
 	
-	shortest = Vector3.INF
-	#findClosest()
 	if (attack.has_overlapping_bodies()):
 		var n: Node3D = attack.get_overlapping_bodies()[0]
 			#print(n.name)
-		"""
-		var distance: float = stats.transform.origin.distance_to(shortest)
-		var tempDistance: float = stats.transform.origin.distance_to(n.global_position)
-
-		if (tempDistance < distance):
-			shortest = n.global_position
-			print(shortest)
-		stats.look = shortest"""
 			
-		if (attackTurning):
-			stats.look = n.global_position
-			print(stats.look)
+		if (stats.attackTurning):
+			var l: Vector3 = n.global_position
+			#print(l)
+			
+			stats.pivot.look_at(Vector3(l.x, stats.pivot.global_position.y, l.z))
+			#print(stats.pivot.rotation)
 
-	if (canReset):
+
+	if (canReset && !stats.attackTurning):
 		canReset = false
-		attackTurning = true
+		stats.attackTurning = true
 
-	"""if (stats.attackTurning):
-		if (shortest != Vector3.INF):
-			stats.look = shortest"""
 	return RUNNING
 
 func stopTurn() -> void:
 	print("Stop Looking")
-	attackTurning = false
+	stats.attackTurning = false
 
 func reset() -> void:
 	canReset = true

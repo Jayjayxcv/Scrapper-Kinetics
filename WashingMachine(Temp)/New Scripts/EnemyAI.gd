@@ -37,6 +37,8 @@ var begin: bool = false
 
 var isSearching: bool = false
 
+var attackTurning: bool = false
+
 func _ready() -> void:
 	for i in AStar.get_point_ids():
 		roamNodes.add_point(i, AStar.get_point_position(i))
@@ -50,16 +52,17 @@ func _process(delta: float) -> void:
 	velocity = target_velocity
 	
 	#Turns the model towards the direction of movement
-	if (velocity != Vector3.ZERO):
+	if (!attackTurning && velocity != Vector3.ZERO):
 		#print("No attack")
-		look = (velocity - Vector3(0, target_velocity.y, 0)).normalized()
+		look = (velocity - Vector3(0, target_velocity.y, 0))
+		pivot.look_at(global_position + look, Vector3.UP)
 	
 	#This does smooth rotations but I can't get it to always point in the right direction
 	#I tried abs() then *-1 but that doesnt work either
 	#var target_angle: float = atan2(look.x, look.z)
 	#pivot.rotation.y = rotate_toward(pivot.rotation.y, target_angle, rotation_speed * delta)
 	
-	pivot.look_at(global_position + look, Vector3.UP)
+
 	
 	move_and_slide()
 
