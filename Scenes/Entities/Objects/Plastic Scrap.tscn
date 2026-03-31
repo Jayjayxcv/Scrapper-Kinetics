@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dke1nhnalrxhe"]
+
+[ext_resource type="Script" uid="uid://dx6fkpt2ycnlo" path="res://Systems/Interaction/interaction_component.gd" id="1_lurjv"]
+[ext_resource type="Texture2D" uid="uid://gkmwjmn1tn0p" path="res://Mats/download.png" id="2_ddoxx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jdvd6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w2dcv"]
+albedo_color = Color(0.5019608, 0.7137255, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8bndo"]
+size = Vector3(1.0010986, 1, 1)
+
+[node name="Plastic Scrap" type="RigidBody3D" unique_id=2030041047 groups=["plastic"]]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=731989981]
+transform = Transform3D(0.545, 0, 0, 0, 0.545, 0, 0, 0, 0.545, 0, 0, 0)
+mesh = SubResource("BoxMesh_jdvd6")
+surface_material_override/0 = SubResource("StandardMaterial3D_w2dcv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=426419726]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0.0005493164, 0, 0)
+shape = SubResource("BoxShape3D_8bndo")
+
+[node name="InteractionComponent" type="Node" parent="." unique_id=2146024503]
+script = ExtResource("1_lurjv")
+metadata/_custom_type_script = "uid://dx6fkpt2ycnlo"
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=2008405113]
+transform = Transform3D(-0.1, 0, -1.509958e-08, 0, 0.1, 0, 1.509958e-08, 0, -0.1, 0, 0.018664926, -0.29358315)
+texture = ExtResource("2_ddoxx")
