@@ -4,6 +4,10 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if is_vr:
+		GameManager.is_vr = true
+	
+	
 	var args: Array = Array(OS.get_cmdline_args())
 	
 	if !is_vr and args.has("-vr"):

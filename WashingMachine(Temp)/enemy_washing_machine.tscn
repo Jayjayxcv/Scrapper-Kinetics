@@ -134,6 +134,11 @@ _data = {
 &"RESET": SubResource("Animation_0qkgo")
 }
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0vclg"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
 [node name="Enemy_WashingMachine" type="CharacterBody3D" unique_id=1184844013]
 script = ExtResource("1_0vclg")
 
@@ -153,7 +158,7 @@ shape = SubResource("BoxShape3D_i2gg8")
 
 [node name="BeehaveTree" type="Node" parent="." unique_id=1516861614 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("8_i6n22")
-blackboard = NodePath("@Node@18608")
+blackboard = NodePath("@Node@54422")
 actor = NodePath("..")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 
@@ -227,3 +232,6 @@ mesh = ExtResource("20_y5f8n")
 [node name="WashingMachineAnimator" type="AnimationPlayer" parent="Model_WashingMachine" unique_id=260795 groups=["Animators"]]
 libraries/ = SubResource("AnimationLibrary_pmuv5")
 libraries/WashingMachine = ExtResource("21_nuwau")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=975189804]
+replication_config = SubResource("SceneReplicationConfig_0vclg")

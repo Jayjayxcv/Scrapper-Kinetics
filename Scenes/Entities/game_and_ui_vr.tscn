@@ -8,20 +8,20 @@
 [ext_resource type="Script" uid="uid://dfe8dndet1tr1" path="res://Scenes/Entities/node_that_kills_fake_player.gd" id="5_wgin2"]
 [ext_resource type="PackedScene" uid="uid://yhds1tlu64fa" path="res://Scenes/lobby_ui.tscn" id="6_kl882"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_o45yi"]
+[sub_resource type="QuadMesh" id="QuadMesh_wgin2"]
 resource_local_to_scene = true
 size = Vector2(3, 2)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_sle5k"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_o45yi"]
 viewport_path = NodePath("GameWorld/VrStuff/Viewport2Din3D/Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vnqqg"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sle5k"]
 transparency = 1
 cull_mode = 2
-albedo_texture = SubResource("ViewportTexture_sle5k")
+albedo_texture = SubResource("ViewportTexture_o45yi")
 texture_filter = 1
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_jnpim"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_vnqqg"]
 resource_local_to_scene = true
 size = Vector3(3, 2, 0.02)
 
@@ -43,7 +43,7 @@ script = ExtResource("4_32com")
 script = ExtResource("5_wgin2")
 
 [node name="Viewport2Din3D" parent="GameWorld/VrStuff" index="2" unique_id=1928465277 instance=ExtResource("5_2r035")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3172259)
+transform = Transform3D(-0.99985844, 0, 0.01682408, 0, 1, 0, -0.01682408, 0, -0.99985844, 0, 0, 3.046661)
 scene = ExtResource("6_kl882")
 viewport_size = Vector2(1920, 1080)
 transparent = 1
@@ -53,8 +53,8 @@ scene_properties_keys = PackedStringArray("ui.gd")
 size = Vector2i(1920, 1080)
 
 [node name="Screen" parent="GameWorld/VrStuff/Viewport2Din3D" index="1"]
-mesh = SubResource("QuadMesh_o45yi")
-surface_material_override/0 = SubResource("StandardMaterial3D_vnqqg")
+mesh = SubResource("QuadMesh_wgin2")
+surface_material_override/0 = SubResource("StandardMaterial3D_sle5k")
 
 [node name="Ui" parent="GameWorld/VrStuff/Viewport2Din3D/Screen" index="0" unique_id=1666421763 instance=ExtResource("6_kl882")]
 
@@ -62,7 +62,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_vnqqg")
 viewport_size = Vector2(1920, 1080)
 
 [node name="CollisionShape3D" parent="GameWorld/VrStuff/Viewport2Din3D/StaticBody3D" index="0"]
-shape = SubResource("BoxShape3D_jnpim")
+shape = SubResource("BoxShape3D_vnqqg")
 
 [connection signal="child_entered_tree" from="GameWorld/VrStuff/Viewport2Din3D" to="." method="_on_viewport_2_din_3d_child_entered_tree"]
 
