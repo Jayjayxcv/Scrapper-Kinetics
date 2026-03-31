@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://e170bj6ievmt"]
+
+[ext_resource type="Script" uid="uid://ctpbsmjpnuyg1" path="res://Scripts/room_manager.gd" id="1_cs8fm"]
+[ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="2_ghvsj"]
+[ext_resource type="PackedScene" uid="uid://bxerbo772j5l8" path="res://Prefabs/NoPathfindingRooms/3WayTunnel.blend" id="2_tcudd"]
+[ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="3_63try"]
+[ext_resource type="Script" uid="uid://dl5n6pkqsstlk" path="res://WashingMachine(Temp)/New Scripts/AStar/ExitNode.gd" id="4_ynfby"]
+[ext_resource type="Script" uid="uid://p8d5aa2dfpfo" path="res://WashingMachine(Temp)/New Scripts/AStar/EntranceNode.gd" id="5_k573y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hgtqc"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_evwqt"]
+size = Vector3(1, 2, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p0at6"]
+size = Vector3(3, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ktpre"]
+size = Vector3(10, 2, 1)
+
+[node name="StartRoom" type="Node3D" unique_id=1071853269 node_paths=PackedStringArray("exit_points", "cells", "walls")]
+script = ExtResource("1_cs8fm")
+exit_points = [NodePath("EntranceDoor/ExitDoor"), NodePath("EntranceDoor/ExitDoor2")]
+exit_types = Array[String](["green", "green"])
+cells = [NodePath("EntranceDoor/Tile1")]
+walls = [NodePath("EntranceDoor/Wall")]
+
+[node name="EntranceDoor" type="Marker3D" parent="." unique_id=750337298]
+
+[node name="3WayTunnel" parent="EntranceDoor" unique_id=1474477697 instance=ExtResource("2_tcudd")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="EntranceDoor/3WayTunnel" unique_id=754342502]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.1855695e-07, 0, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceDoor/3WayTunnel/StaticBody3D" unique_id=1138679252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_hgtqc")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="EntranceDoor/3WayTunnel" unique_id=746867625]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 3, 1, 3.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceDoor/3WayTunnel/StaticBody3D2" unique_id=1435561642]
+shape = SubResource("BoxShape3D_evwqt")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="EntranceDoor/3WayTunnel" unique_id=1049775553]
+transform = Transform3D(-4.371138e-08, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -4.371138e-08, 3, 1, 6.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceDoor/3WayTunnel/StaticBody3D4" unique_id=2146494876]
+shape = SubResource("BoxShape3D_evwqt")
+
+[node name="StaticBody3D6" type="StaticBody3D" parent="EntranceDoor/3WayTunnel" unique_id=1666185883]
+transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, 1.5, 1, 1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceDoor/3WayTunnel/StaticBody3D6" unique_id=740200906]
+shape = SubResource("BoxShape3D_p0at6")
+
+[node name="StaticBody3D8" type="StaticBody3D" parent="EntranceDoor/3WayTunnel" unique_id=567457946]
+transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, 1.5, 1, 8.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceDoor/3WayTunnel/StaticBody3D8" unique_id=1326106393]
+shape = SubResource("BoxShape3D_p0at6")
+
+[node name="StaticBody3D7" type="StaticBody3D" parent="EntranceDoor/3WayTunnel" unique_id=1018343066]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -1.5, 1, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceDoor/3WayTunnel/StaticBody3D7" unique_id=1672116610]
+shape = SubResource("BoxShape3D_ktpre")
+
+[node name="ExitDoor" type="Marker3D" parent="EntranceDoor" unique_id=1722497980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="ExitDoor2" type="Marker3D" parent="EntranceDoor" unique_id=777792342]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 0, -5)
+
+[node name="Tile1" type="Marker3D" parent="EntranceDoor" unique_id=328057110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="Wall" type="Marker3D" parent="EntranceDoor" unique_id=932877501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+
+[node name="PathfindingSetup" type="Node3D" parent="." unique_id=1274576020]
+
+[node name="PathNodes" type="Node3D" parent="PathfindingSetup" unique_id=962279335 groups=["RoomNodeManagers"]]
+script = ExtResource("2_ghvsj")
+
+[node name="Entrance_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=923291186 node_paths=PackedStringArray("EnterDoorPath", "connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+script = ExtResource("5_k573y")
+EnterDoorPath = NodePath("../../../EntranceDoor")
+connections = [NodePath("../1_PathingNode")]
+
+[node name="Exit_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1698646140 node_paths=PackedStringArray("ExitDoorPath", "connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+script = ExtResource("4_ynfby")
+ExitDoorPath = NodePath("../../../EntranceDoor/ExitDoor")
+connections = [NodePath("../1_PathingNode")]
+
+[node name="Exit_PathingNode2" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=835578910 node_paths=PackedStringArray("ExitDoorPath", "connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -3)
+script = ExtResource("4_ynfby")
+ExitDoorPath = NodePath("../../../EntranceDoor/ExitDoor2")
+connections = [NodePath("../1_PathingNode")]
+
+[node name="1_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1693282186 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+script = ExtResource("3_63try")
+connections = [NodePath("../Entrance_PathingNode"), NodePath("../Exit_PathingNode"), NodePath("../Exit_PathingNode2")]

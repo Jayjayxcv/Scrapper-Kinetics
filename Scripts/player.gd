@@ -7,6 +7,8 @@ class_name Player extends CharacterBody3D
 
 @export var mouse_sensitivity: float = 0.002
 
+@export var jump_impulse : float = 12.0
+
 @onready var cam_spot: Marker3D = $Pivot/CamSpot
 @onready var name_tag: Label3D = $Pivot/NameTag
 
@@ -58,9 +60,14 @@ func _physics_process(delta: float) -> void:
 	
 	if !is_on_floor():
 		target_velocity.y = target_velocity.y - (fall_acceleration * delta)
+		
+	if Input.is_action_just_pressed("jump") && is_on_floor():
+		target_velocity.y += jump_impulse
 	
 	velocity = target_velocity
 	move_and_slide()
+	
+
 
 # this is used just for instensting them 
 func get_name_tag() -> Label3D :

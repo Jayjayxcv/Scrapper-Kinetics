@@ -20,10 +20,18 @@
 [ext_resource type="PackedScene" uid="uid://dfpbd48odkj31" path="res://Prefabs/RedRoom6.tscn" id="17_ic5h3"]
 [ext_resource type="PackedScene" uid="uid://bfgrwtgshv6bt" path="res://Prefabs/redroom6_2.tscn" id="18_yektu"]
 [ext_resource type="PackedScene" uid="uid://kaq777gqfydp" path="res://Prefabs/redroom6_3.tscn" id="19_75h8b"]
-[ext_resource type="PackedScene" uid="uid://b677nh7osft0" path="res://Prefabs/BlueVerticalRoom.tscn" id="20_xmuml"]
+[ext_resource type="PackedScene" uid="uid://wwrh3wjag0m1" path="res://Prefabs/NoPathfindingRooms/SmallReactorRoom.tscn" id="20_1o1ft"]
+[ext_resource type="PackedScene" uid="uid://v6dsccln507i" path="res://Prefabs/NoPathfindingRooms/TunnelCorner.tscn" id="21_otsus"]
 [ext_resource type="Script" uid="uid://bpxf84tn8ulas" path="res://WashingMachine(Temp)/New Scripts/AStar/AStarManager.gd" id="22_102yg"]
+[ext_resource type="PackedScene" uid="uid://cjur4rnlm36g0" path="res://Prefabs/NoPathfindingRooms/TunnelCorner_2.tscn" id="22_ftrpn"]
 [ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="23_1o1ft"]
+[ext_resource type="PackedScene" uid="uid://c63qcdav6m1gn" path="res://Prefabs/NoPathfindingRooms/TunnelCross.tscn" id="23_c600a"]
+[ext_resource type="Script" uid="uid://dl5n6pkqsstlk" path="res://WashingMachine(Temp)/New Scripts/AStar/ExitNode.gd" id="24_du44r"]
 [ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="24_otsus"]
+[ext_resource type="PackedScene" uid="uid://j6jqsjmlk6ng" path="res://Prefabs/NoPathfindingRooms/TunnelStraight.tscn" id="24_vfxdk"]
+[ext_resource type="PackedScene" uid="uid://cfhe1hrtf7hev" path="res://Prefabs/NoPathfindingRooms/TunnelT.tscn" id="25_eaoyf"]
+[ext_resource type="PackedScene" uid="uid://e170bj6ievmt" path="res://Prefabs/NoPathfindingRooms/TunnelT_2.tscn" id="26_sw5h2"]
+[ext_resource type="PackedScene" uid="uid://cayx2pdw66xj1" path="res://Prefabs/NoPathfindingRooms/TunnelT_3.tscn" id="27_tj2d4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ftrpn"]
 size = Vector3(10, 1, 10)
@@ -56,9 +64,9 @@ map_generator = NodePath("Rooms")
 [node name="Rooms" type="Node3D" parent="." unique_id=148810009 node_paths=PackedStringArray("pathManager", "first_door", "start_walls", "first_cell")]
 script = ExtResource("2_3ayd1")
 pathManager = NodePath("../AStarManager")
-standardRooms = Array[PackedScene]([ExtResource("3_1is3q"), ExtResource("4_6wqa4"), ExtResource("5_n5rj2"), ExtResource("6_k2voo"), ExtResource("7_ve4mt"), ExtResource("8_1cw0n"), ExtResource("9_u1fqi"), ExtResource("2_1e7nr"), ExtResource("10_7pevy"), ExtResource("12_3ayd1"), ExtResource("11_kbvvn"), ExtResource("14_du44r"), ExtResource("15_h5co7")])
+standardRooms = Array[PackedScene]([ExtResource("14_du44r"), ExtResource("15_h5co7"), ExtResource("20_1o1ft"), ExtResource("21_otsus"), ExtResource("22_ftrpn"), ExtResource("23_c600a"), ExtResource("24_vfxdk"), ExtResource("25_eaoyf"), ExtResource("26_sw5h2"), ExtResource("27_tj2d4")])
 redRooms = Array[PackedScene]([ExtResource("16_4wn4d"), ExtResource("17_ic5h3"), ExtResource("18_yektu"), ExtResource("19_75h8b")])
-blueRooms = Array[PackedScene]([ExtResource("20_xmuml")])
+greenRooms = Array[PackedScene]([ExtResource("3_1is3q"), ExtResource("4_6wqa4"), ExtResource("5_n5rj2"), ExtResource("6_k2voo"), ExtResource("7_ve4mt"), ExtResource("8_1cw0n"), ExtResource("9_u1fqi"), ExtResource("2_1e7nr"), ExtResource("10_7pevy"), ExtResource("12_3ayd1"), ExtResource("11_kbvvn")])
 dead_end = ExtResource("13_du44r")
 closing_rooms = Array[PackedScene]([ExtResource("3_1is3q"), ExtResource("4_6wqa4"), ExtResource("5_n5rj2"), ExtResource("6_k2voo"), ExtResource("7_ve4mt"), ExtResource("8_1cw0n"), ExtResource("9_u1fqi")])
 first_door = NodePath("../StartRoomExitDoor")
@@ -144,10 +152,11 @@ script = ExtResource("22_102yg")
 [node name="PathNodes" type="Node3D" parent="PathfindingSetup" unique_id=342223918 groups=["RoomNodeManagers"]]
 script = ExtResource("23_1o1ft")
 
-[node name="Exit_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=571799820 node_paths=PackedStringArray("connections")]
+[node name="Exit_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=571799820 node_paths=PackedStringArray("ExitDoorPath", "connections")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
-script = ExtResource("24_otsus")
-connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode"), null]
+script = ExtResource("24_du44r")
+ExitDoorPath = NodePath("../../../StartRoomExitDoor")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode")]
 
 [node name="1_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=534055751 node_paths=PackedStringArray("connections")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)

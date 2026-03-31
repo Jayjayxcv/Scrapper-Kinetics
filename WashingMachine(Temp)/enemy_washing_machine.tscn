@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b1pe82ni6o681"]
 
+[ext_resource type="Script" uid="uid://b1sl5yvfpalx8" path="res://WashingMachine(Temp)/New Scripts/WashingMachineAI.gd" id="1_0vclg"]
 [ext_resource type="PackedScene" uid="uid://bjxsa3li4j4xv" path="res://WashingMachine(Temp)/ProjectileTest.tscn" id="2_rwc2b"]
 [ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="8_i6n22"]
 [ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="9_0jbrb"]
@@ -60,7 +61,7 @@ states/WashingMachine_WalkEnd/position = Vector2(377.99997, 184.8)
 states/WashingMachine_WasherAttack/node = SubResource("AnimationNodeAnimation_oshet")
 states/WashingMachine_WasherAttack/position = Vector2(658, 66.4)
 transitions = ["Start", "WashingMachine_Test", SubResource("AnimationNodeStateMachineTransition_8ou6v"), "WashingMachine_WasherAttack", "RESET", SubResource("AnimationNodeStateMachineTransition_esah8"), "RESET", "WashingMachine_Test", SubResource("AnimationNodeStateMachineTransition_04na0"), "WashingMachine_Test", "WashingMachine_WasherAttack", SubResource("AnimationNodeStateMachineTransition_orhkd")]
-graph_offset = Vector2(154.06755, 0)
+graph_offset = Vector2(90.06755, 17)
 
 [sub_resource type="Animation" id="Animation_0qkgo"]
 length = 0.001
@@ -134,6 +135,7 @@ _data = {
 }
 
 [node name="Enemy_WashingMachine" type="CharacterBody3D" unique_id=1184844013]
+script = ExtResource("1_0vclg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1275082215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03137207, 0.014038086, -0.05970764)
@@ -142,6 +144,7 @@ shape = SubResource("BoxShape3D_jv3sa")
 [node name="Sight" type="Area3D" parent="." unique_id=746347074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3867111)
 collision_mask = 32768
+monitoring = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sight" unique_id=238797000]
@@ -150,7 +153,7 @@ shape = SubResource("BoxShape3D_i2gg8")
 
 [node name="BeehaveTree" type="Node" parent="." unique_id=1516861614 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("8_i6n22")
-blackboard = NodePath("@Node@18767")
+blackboard = NodePath("@Node@18608")
 actor = NodePath("..")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 

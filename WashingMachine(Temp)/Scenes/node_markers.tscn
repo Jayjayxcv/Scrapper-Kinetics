@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://cbm4iwd7dte4w"]
 
+[ext_resource type="Script" uid="uid://cq8o4lt1h5b6k" path="res://WashingMachine(Temp)/New Scripts/MarkerNode.gd" id="1_ntmx2"]
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_fs8kd"]
 
 [node name="NodeMarkers" type="MeshInstance3D" unique_id=1094754358]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_fs8kd")
+script = ExtResource("1_ntmx2")
