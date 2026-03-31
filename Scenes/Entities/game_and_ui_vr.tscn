@@ -5,27 +5,27 @@
 [ext_resource type="PackedScene" uid="uid://iw4ks8imav11" path="res://Scenes/Entities/vr_player.tscn" id="3_x1t1p"]
 [ext_resource type="Script" uid="uid://f34cnurmlelg" path="res://Scenes/Entities/vr_player.gd" id="4_32com"]
 [ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="5_2r035"]
+[ext_resource type="Script" uid="uid://dfe8dndet1tr1" path="res://Scenes/Entities/node_that_kills_fake_player.gd" id="5_wgin2"]
 [ext_resource type="PackedScene" uid="uid://yhds1tlu64fa" path="res://Scenes/lobby_ui.tscn" id="6_kl882"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_kl882"]
+[sub_resource type="QuadMesh" id="QuadMesh_o45yi"]
 resource_local_to_scene = true
 size = Vector2(3, 2)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_wgin2"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_sle5k"]
 viewport_path = NodePath("GameWorld/VrStuff/Viewport2Din3D/Viewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o45yi"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vnqqg"]
 transparency = 1
 cull_mode = 2
-albedo_texture = SubResource("ViewportTexture_wgin2")
+albedo_texture = SubResource("ViewportTexture_sle5k")
 texture_filter = 1
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_sle5k"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_jnpim"]
 resource_local_to_scene = true
 size = Vector3(3, 2, 0.02)
 
-[node name="GameAndUi" unique_id=1019102727 node_paths=PackedStringArray("world") instance=ExtResource("1_rwfmr")]
-world = NodePath("GameWorld")
+[node name="GameAndUi" unique_id=1019102727 instance=ExtResource("1_rwfmr")]
 
 [node name="VrCheaker" parent="." index="0" unique_id=1827057816]
 is_vr = true
@@ -39,6 +39,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1266699, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06539464, -1.0904346, 0.12932897)
 script = ExtResource("4_32com")
 
+[node name="NodeThatKillsFakePlayer" type="Node" parent="GameWorld/VrStuff/XROrigin3D" index="5" unique_id=94732554]
+script = ExtResource("5_wgin2")
+
 [node name="Viewport2Din3D" parent="GameWorld/VrStuff" index="2" unique_id=1928465277 instance=ExtResource("5_2r035")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3172259)
 scene = ExtResource("6_kl882")
@@ -50,8 +53,8 @@ scene_properties_keys = PackedStringArray("ui.gd")
 size = Vector2i(1920, 1080)
 
 [node name="Screen" parent="GameWorld/VrStuff/Viewport2Din3D" index="1"]
-mesh = SubResource("QuadMesh_kl882")
-surface_material_override/0 = SubResource("StandardMaterial3D_o45yi")
+mesh = SubResource("QuadMesh_o45yi")
+surface_material_override/0 = SubResource("StandardMaterial3D_vnqqg")
 
 [node name="Ui" parent="GameWorld/VrStuff/Viewport2Din3D/Screen" index="0" unique_id=1666421763 instance=ExtResource("6_kl882")]
 
@@ -59,11 +62,9 @@ surface_material_override/0 = SubResource("StandardMaterial3D_o45yi")
 viewport_size = Vector2(1920, 1080)
 
 [node name="CollisionShape3D" parent="GameWorld/VrStuff/Viewport2Din3D/StaticBody3D" index="0"]
-shape = SubResource("BoxShape3D_sle5k")
+shape = SubResource("BoxShape3D_jnpim")
 
 [connection signal="child_entered_tree" from="GameWorld/VrStuff/Viewport2Din3D" to="." method="_on_viewport_2_din_3d_child_entered_tree"]
-[connection signal="started_game" from="GameWorld/VrStuff/Viewport2Din3D/Screen/Ui/Lobby" to="." method="_on_lobby_started_game"]
-[connection signal="started_game" from="GameWorld/VrStuff/Viewport2Din3D/Screen/Ui/Lobby" to="GameWorld/VrStuff/XROrigin3D" method="_on_lobby_started_game"]
 
 [editable path="Ui"]
 [editable path="GameWorld/VrStuff/Viewport2Din3D"]

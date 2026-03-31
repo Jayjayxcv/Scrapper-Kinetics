@@ -1,7 +1,5 @@
 extends Control
-class_name Lobby
-signal started_game
-signal quit_game
+class_name LobbyReal
 
 @export var host_controls: Array[Control] = []
 
@@ -46,9 +44,9 @@ func _on_visibility_changed() -> void:
 
 func _on_start_pressed() -> void:
 	print("starting game")
-	started_game.emit()
+	GameManager.game_started.emit()
 
 
 func _on_quit_pressed() -> void:
 	multiplayer.multiplayer_peer.close()
-	quit_game.emit()
+	GameManager.quit_game.emit()

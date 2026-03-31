@@ -3,6 +3,9 @@ class_name GameAndUi
 
 @onready var world: World = %GameWorld
 
+func _ready() -> void:
+	GameManager.game_started.connect(_on_lobby_started_game)
+
 func _on_lobby_started_game() -> void:
 	var new_seed: int = randi()
 	_spawn_world.rpc(new_seed)

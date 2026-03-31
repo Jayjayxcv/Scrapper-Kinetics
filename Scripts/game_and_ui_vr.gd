@@ -24,10 +24,3 @@ func _spawn_players() -> void:
 @rpc("any_peer","call_local")
 func _spawn_world(seed: int) -> void:
 	world.spawn_rooms(seed)
-
-
-func _process(delta: float) -> void:
-	print("help me")
-	vr_lobby = $"GameWorld/VrStuff/Viewport2Din3D/Viewport/Ui/Lobby"
-	
-	vr_lobby.started_game.connect(_on_lobby_started_game)

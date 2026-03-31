@@ -13,9 +13,10 @@ script = ExtResource("2_mijwv")
 
 [node name="Ui" parent="." unique_id=1666421763 instance=ExtResource("3_n56fl")]
 
+[node name="Lobby" parent="Ui" index="1" unique_id=1737114126 node_paths=PackedStringArray("host_controls")]
+host_controls = []
+
 [node name="GameWorld" parent="." unique_id=1446482818 instance=ExtResource("5_u3701")]
 unique_name_in_owner = true
-
-[connection signal="started_game" from="Ui/Lobby" to="." method="_on_lobby_started_game"]
 
 [editable path="Ui"]
