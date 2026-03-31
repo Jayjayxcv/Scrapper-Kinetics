@@ -9,5 +9,5 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _on_area_3d_body_entered(body: Node3D) -> void:
 		if body.is_in_group("plastic"):
-			checkRoom.electricSort = true;
+			checkRoom.plasticSort = true;
 			

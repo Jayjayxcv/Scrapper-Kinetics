@@ -23,8 +23,9 @@ var bioSort: bool = false:
 		#door2.open = true;
 
 func _is_sorting_done() -> void:
-		print("plastic sort = " + str(electricSort) + " electricSort = " + str(electricSort) + "bio sort = " + str(bioSort));;
+		print("plastic sort = " + str(plasticSort) + " electricSort = " + str(electricSort) + " bio sort = " + str(bioSort));;
 		correctSort = plasticSort and electricSort and bioSort;
+		print(str(correctSort))
 		if(correctSort):
 			door1.open = true;
 			door2.open = true;
