@@ -17,12 +17,16 @@ func _ready() -> void:
 	player_spawner.spawn_function = _ms_player
 
 func spawn_player(authority_pid: int) -> void:
-	player_spawner.spawn(authority_pid)
+		player_spawner.spawn([authority_pid, GameManager.is_vr])
 
-func _ms_player(authority_pid: int) -> Node3D:
+# data wants (authority_pid and is_vr)
+func _ms_player(data: Array) -> Node3D:
+	var authority_pid: int = data[0]
+	var is_vr: bool = data[1]
+	
 	var spawn: Marker3D = spawns[player_spawn_num % spawns.size()]
 	
-	if authority_pid == 1 && GameManager.is_vr:
+	if authority_pid == 1 && is_vr:
 		var player: Node3D = player_vr_scene.instantiate()
 		player.add_to_group("Player")
 		player.position = spawn.position
