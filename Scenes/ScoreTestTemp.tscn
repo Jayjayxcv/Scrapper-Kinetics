@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b68vv7el342lf"]
+
+[ext_resource type="Script" uid="uid://c5vj8xhkhdvup" path="res://Scripts/ScoreManager.gd" id="1_41n3t"]
+[ext_resource type="PackedScene" uid="uid://bobxhvdbpgen0" path="res://Scenes/Entities/Objects/Scrap/scrap.tscn" id="2_nurir"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ue1q"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1s532"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kmgng"]
+size = Vector3(5, 4, 10)
+
+[node name="ScoreTest" type="Node3D" unique_id=1970394935]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=915864021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=360631519]
+shape = SubResource("BoxShape3D_8ue1q")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1727475821]
+mesh = SubResource("BoxMesh_1s532")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=736461322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2, 0)
+script = ExtResource("1_41n3t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1903149248]
+shape = SubResource("BoxShape3D_kmgng")
+
+[node name="Scrap" parent="Area3D" unique_id=1842436542 instance=ExtResource("2_nurir")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7109094, -1.5, 0.53434515)
+
+[node name="Scrap2" parent="Area3D" unique_id=951633612 instance=ExtResource("2_nurir")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.071658134, -1.5, 0.6844225)
