@@ -34,6 +34,8 @@ func _ms_player(data: Array) -> Node3D:
 		player.position = spawn.position
 		player.name = str(authority_pid)
 
+		var nameTag: Label3D = player.get_child(3).get_child(1)
+		nameTag.text = lable_name
 		
 		return player
 		

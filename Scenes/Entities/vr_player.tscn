@@ -46,7 +46,6 @@ tracker = &"left_hand"
 [node name="FunctionPickup" parent="LeftHand/LeftHand" unique_id=789519911 instance=ExtResource("2_qi4eq")]
 
 [node name="FunctionTeleport" parent="LeftHand/LeftHand" unique_id=1989889890 instance=ExtResource("3_sd7f7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
 player_radius = 0.25
 
 [node name="FunctionPointer" parent="LeftHand/LeftHand" unique_id=551833892 instance=ExtResource("5_bdivt")]
@@ -70,6 +69,10 @@ laser_length = 1
 
 [node name="Player" parent="PlayerBody" unique_id=442495559 instance=ExtResource("6_4cgrc")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Label3D" type="Label3D" parent="PlayerBody" unique_id=456442534]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.5887544, 0)
+text = "Player"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=444058311]
 replication_config = SubResource("SceneReplicationConfig_4cgrc")

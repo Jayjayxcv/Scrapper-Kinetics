@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" uid="uid://bcd4eyo70akl0" path="res://Scenes/game_and_ui.gd" id="1_xuljn"]
 [ext_resource type="Script" uid="uid://c1uwrr2p6od7" path="res://Scenes/vr_cheaker.gd" id="2_mijwv"]
+[ext_resource type="Script" uid="uid://dfe8dndet1tr1" path="res://Scenes/Entities/node_that_kills_fake_player.gd" id="2_u3701"]
 [ext_resource type="PackedScene" uid="uid://yhds1tlu64fa" path="res://Scenes/lobby_ui.tscn" id="3_n56fl"]
 [ext_resource type="PackedScene" uid="uid://cga4k3ntnmxxy" path="res://Scenes/multi_game_world.tscn" id="5_u3701"]
 
 [node name="GameAndUi" type="Node" unique_id=1019102727]
 script = ExtResource("1_xuljn")
+
+[node name="NodeThatKillsFakePlayer" type="Node" parent="." unique_id=925708749]
+script = ExtResource("2_u3701")
 
 [node name="VrCheaker" type="Node" parent="." unique_id=1827057816]
 script = ExtResource("2_mijwv")
