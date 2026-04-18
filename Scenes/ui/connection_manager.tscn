@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bbn5df1w8n3og" path="res://Scenes/ui/connection_manager.gd" id="1_l3p56"]
 [ext_resource type="Script" uid="uid://drcd30rkoh4iy" path="res://Scenes/ui/enet_connection_manager.gd" id="1_uubqg"]
+[ext_resource type="Script" uid="uid://csp3c00gf7kq8" path="res://Scenes/ui/name_input.gd" id="2_mvtre"]
 [ext_resource type="Script" uid="uid://rphxbrfmsxnt" path="res://Scenes/ui/relay_connection_manager.gd" id="3_08bll"]
 
 [node name="ConnectionManager" type="Control" unique_id=450805025 node_paths=PackedStringArray("enet", "relay")]
@@ -46,6 +47,22 @@ theme_override_constants/margin_right = 250
 
 [node name="ConnectionMethods" type="VBoxContainer" parent="MarginContainer" unique_id=1128687920]
 layout_mode = 2
+
+[node name="NameInput" type="PanelContainer" parent="MarginContainer/ConnectionMethods" unique_id=1494556199]
+layout_mode = 2
+script = ExtResource("2_mvtre")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/ConnectionMethods/NameInput" unique_id=2004050555]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/ConnectionMethods/NameInput/HBoxContainer" unique_id=321984456]
+layout_mode = 2
+text = "Name:"
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/ConnectionMethods/NameInput/HBoxContainer" unique_id=1793484535]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Player"
 
 [node name="Relay" type="PanelContainer" parent="MarginContainer/ConnectionMethods" unique_id=154961951]
 layout_mode = 2
@@ -108,6 +125,7 @@ text = "25565"
 layout_mode = 2
 text = "Join"
 
+[connection signal="text_changed" from="MarginContainer/ConnectionMethods/NameInput/HBoxContainer/LineEdit" to="MarginContainer/ConnectionMethods/NameInput" method="_on_line_edit_text_changed"]
 [connection signal="pressed" from="MarginContainer/ConnectionMethods/Relay/VBoxContainer/HostRelay" to="MarginContainer/ConnectionMethods/Relay" method="_on_host_relay_pressed"]
 [connection signal="pressed" from="MarginContainer/ConnectionMethods/Relay/VBoxContainer/JoinMenu/Join" to="MarginContainer/ConnectionMethods/Relay" method="_on_join_pressed"]
 [connection signal="pressed" from="MarginContainer/ConnectionMethods/Enet/VBoxContainer/HostEnet" to="MarginContainer/ConnectionMethods/Enet" method="_on_host_enet_pressed"]

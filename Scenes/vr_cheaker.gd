@@ -6,6 +6,7 @@ extends Node
 func _ready() -> void:
 	if is_vr:
 		GameManager.is_vr = true
+		GameManager.client_player_info[1] = true
 	
 	
 	var args: Array = Array(OS.get_cmdline_args())

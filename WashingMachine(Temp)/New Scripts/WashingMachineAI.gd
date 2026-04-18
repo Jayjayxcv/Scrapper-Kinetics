@@ -70,7 +70,8 @@ func _physics_process(delta: float) -> void:
 	#Turns the model towards the direction of movement
 	var pivot: Node3D = $Model_WashingMachine
 	var look: Vector3 = direction - Vector3(0, direction.y, 0)
-	pivot.look_at(global_position + look, Vector3.UP)
+	if global_position != global_position + look: 
+		pivot.look_at(global_position + look, Vector3.UP)
 	
 	move_and_slide()
 
