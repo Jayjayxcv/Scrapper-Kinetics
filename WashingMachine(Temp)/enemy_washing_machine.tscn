@@ -152,7 +152,7 @@ size = Vector3(7.555603, 3, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_gc41p"]
 size = Vector3(0.9473877, 3, 10)
 
-[node name="Enemy_WashingMachine" type="CharacterBody3D" unique_id=1184844013 node_paths=PackedStringArray("pathf", "sight", "attack", "Animation_Controller")]
+[node name="Enemy_WashingMachine" type="CharacterBody3D" unique_id=1184844013 node_paths=PackedStringArray("pathf", "sight", "attack", "Animation_Controller", "collider")]
 script = ExtResource("1_0vclg")
 projectile = ExtResource("2_rwc2b")
 pathf = NodePath("PathFinder")
@@ -161,6 +161,7 @@ attack = NodePath("RotationPivot/AttackArea")
 Animation_Controller = NodePath("AnimationTree")
 arrivalMargin = 0.85
 speed = 2.0
+collider = NodePath("CollisionShape3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1275082215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03137207, 0.014038086, -0.05970764)

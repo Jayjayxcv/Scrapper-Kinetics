@@ -34,7 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://cayx2pdw66xj1" path="res://Prefabs/NoPathfindingRooms/TunnelT_3.tscn" id="27_tj2d4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ftrpn"]
-size = Vector3(10, 1, 10)
+size = Vector3(10, 1.015, 10)
 
 [sub_resource type="BoxMesh" id="BoxMesh_c600a"]
 size = Vector3(10, 1, 10)
@@ -92,7 +92,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=291182034]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=19286331]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48101807, 0)
 shape = SubResource("BoxShape3D_ftrpn")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=795728469]

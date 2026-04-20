@@ -7,7 +7,7 @@ class_name WashingMachineAttack extends EnemyAI_ActionLeaf
 
 var AnimationFinished: bool = false
 
-var instance: RigidBody3D
+var instance: ClothingProjectile
 
 func tick(actor: Node, blackboard: Blackboard) -> int:
 	stats.isSearching = false
@@ -23,14 +23,14 @@ func tick(actor: Node, blackboard: Blackboard) -> int:
 		return SUCCESS
 	
 func attack() -> void:
-	instance = stats.projectile.instantiate() as RigidBody3D
+	instance = stats.projectile.instantiate() as ClothingProjectile
 	add_child(instance)
-	instance.global_position = stats.pivot.global_position
-	instance.global_rotation = stats.pivot.global_rotation
-	#instance.global_position = ((self as Node) as RigidBody3D).global_position
-	#instance.global_rotation = ((self as Node) as RigidBody3D).global_rotation
-	instance.linear_velocity = instance.basis * Vector3.FORWARD * 50
+	instance.startPos = stats.pivot.global_transform
+	instance.add_collision_exception_with(stats)
+	#instance.global_rotation = stats.pivot.rotation
+	#instance.linear_velocity = instance.basis * Vector3.FORWARD * 50
 	print ("Attack")
+	instance.fire()
 	
 func finishAnim() -> void:
 	print("Finish Animation")

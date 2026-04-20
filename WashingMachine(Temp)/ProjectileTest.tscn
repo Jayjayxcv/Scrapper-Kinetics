@@ -1,20 +1,28 @@
 [gd_scene format=3 uid="uid://bjxsa3li4j4xv"]
 
 [ext_resource type="Script" uid="uid://c4xwaasqvw8bf" path="res://WashingMachine(Temp)/Scripts/ClothingProjectile.gd" id="1_c3sdi"]
+[ext_resource type="Material" uid="uid://c04tgnq0jgdnn" path="res://WashingMachine(Temp)/Materials/test.tres" id="1_u40nt"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4epo7"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_u40nt"]
+material = ExtResource("1_u40nt")
+size = Vector2(0.5, 0.5)
+subdivide_width = 5
+subdivide_depth = 5
 
-[sub_resource type="BoxMesh" id="BoxMesh_c3sdi"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_u40nt"]
+size = Vector3(1.1, 0.1, 1.1)
 
-[node name="ProjectileTest" type="RigidBody3D" unique_id=1765221785]
-collision_layer = 8
-collision_mask = 0
+[node name="SoftBody3D" type="SoftBody3D" unique_id=157845475 node_paths=PackedStringArray("collider")]
+mesh = SubResource("PlaneMesh_u40nt")
+collision_layer = 129
+collision_mask = 129
+total_mass = 0.25
 script = ExtResource("1_c3sdi")
+collider = NodePath("Area3D")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=349558049]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
-shape = SubResource("BoxShape3D_4epo7")
+[node name="Area3D" type="Area3D" parent="." unique_id=2021539243]
+collision_layer = 0
+collision_mask = 4
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=704851083]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
-mesh = SubResource("BoxMesh_c3sdi")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1860755694]
+shape = SubResource("BoxShape3D_u40nt")
