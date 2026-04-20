@@ -9,17 +9,21 @@ var peer: NodeTunnelPeer
 
 func _ready() -> void:
 	peer = NodeTunnelPeer.new()
-	peer.connect_to_relay("us_east.nodetunnel.io:8080", "ep6j93nndtu1l6h")
+	var err: Error = peer.initialize("us_east.nodetunnel.io:8080", "ep6j93nndtu1l6h")
+	
+	if err != Error.OK:
+		print("Encountered error: " + str(err))
+
 	multiplayer.multiplayer_peer = peer
 	print("Authenticating")
-	await peer.authenticated
+#	await peer.authenticated
 	print("Authenticated!")
 	print(multiplayer.is_server())
 	
-	peer.error.connect(
-	func(error_msg: String) -> void:
-		push_error("NodeTunnel Error: ", error_msg)
-	)
+#	peer.error.connect(
+#	func(error_msg: String) -> void:
+#		push_error("NodeTunnel Error: ", error_msg)
+#	)
 	
 	
 	
