@@ -48,11 +48,11 @@ size = Vector3(8, 2, 1)
 
 [node name="Node3D" type="Node3D" parent="." unique_id=935342504 node_paths=PackedStringArray("pathManager", "first_door", "first_cell")]
 script = ExtResource("1_wqequ")
+pathManager = NodePath("../AStarManager")
 prefabs = Array[PackedScene]([ExtResource("2_5jx7k"), ExtResource("3_44lui"), ExtResource("4_irxkw"), ExtResource("5_6mosh"), ExtResource("6_3a1yl"), ExtResource("7_275gg"), ExtResource("8_one7v"), ExtResource("9_tlien"), ExtResource("10_u7evr"), ExtResource("11_jo7fx"), ExtResource("12_f58e1")])
 dead_end = ExtResource("13_fbo5m")
-goal_rooms = 50
-pathManager = NodePath("../AStarManager")
 first_door = NodePath("../StartRoomExitDoor")
+goal_rooms = 50
 first_cell = NodePath("../Tile1")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=959536550]
