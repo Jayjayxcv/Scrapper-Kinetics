@@ -47,6 +47,7 @@ func _ms_player(data: Array) -> Node3D:
 		if authority_pid == multiplayer.get_unique_id():
 			main_cam.follow_target = player.get_cam_spot()
 			main_cam.look_at_target = player.get_cam_spot()
+			GameManager.client_hand = player.get_hand_spot()
 		
 		player.name = str(authority_pid)
 		
