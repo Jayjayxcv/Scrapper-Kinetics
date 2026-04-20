@@ -234,7 +234,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6518788, 0.26582524, 0.082
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0588853, 0.5783252, 0.30813622)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1637407599]
-transform = Transform3D(0.8493773, 0, 0.5277862, 0, 1, 0, -0.5277862, 0, 0.8493773, 0, 1.8564069, 0.6817584)
+transform = Transform3D(-0.99995, 0, -0.010000558, 0, 1, 0, 0.010000558, 0, -0.99995, -1.327266, 1.8564069, -3.0811386)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1242843942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0929527, -1.5894542)
 
 [connection signal="body_entered" from="Plastic Sorter/Area3D" to="Plastic Sorter" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="Electric Sorter/Area3D" to="Electric Sorter" method="_on_area_3d_body_entered"]

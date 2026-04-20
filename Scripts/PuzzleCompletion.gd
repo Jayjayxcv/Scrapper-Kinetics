@@ -11,16 +11,16 @@ var electricSort: bool = false:
 var bioSort: bool = false:
 	set(bio_sorted):
 		bioSort = bio_sorted
-		_is_sorting_done();
+		_is_sorting_done()
 @onready var door1: sliding_door = $SlidingDoor
 @onready var door2: sliding_door = $SlidingDoor2
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta: float) -> void:
-	#if plasticSort and electricSort and bioSort:
-		#door1.open = true;
-		#door2.open = true;
+func _process(delta: float) -> void:
+	if plasticSort and electricSort and bioSort:
+		door1.open = true;
+		door2.open = true;
 
 func _is_sorting_done() -> void:
 		print("plastic sort = " + str(plasticSort) + " electricSort = " + str(electricSort) + " bio sort = " + str(bioSort));;
