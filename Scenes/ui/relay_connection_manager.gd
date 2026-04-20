@@ -9,7 +9,7 @@ var peer: NodeTunnelPeer
 
 func _ready() -> void:
 	peer = NodeTunnelPeer.new()
-	var err: Error = peer.initialize("us_east.nodetunnel.io:8080", "ep6j93nndtu1l6h")
+	var err: Error = peer.initialize("us_east.nodetunnel.io:8080", "ep6j93nndtu1l6h") as Error
 	
 	if err != Error.OK:
 		print("Encountered error: " + str(err))
