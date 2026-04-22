@@ -332,7 +332,7 @@ script = ExtResource("6_7bg7y")
 connections = [NodePath("../7_PathingNode"), NodePath("../8_PathingNode"), NodePath("../1_PathingNode"), NodePath("../2_PathingNode")]
 
 [node name="RampStart_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=464657267 node_paths=PackedStringArray("connections")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 2)
 script = ExtResource("6_7bg7y")
 connections = [NodePath("../1_PathingNode"), NodePath("../RampMiddle_PathingNode")]
 

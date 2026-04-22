@@ -1,0 +1,310 @@
+[gd_scene format=3 uid="uid://b12p3801y0un0"]
+
+[ext_resource type="Script" uid="uid://cf1ylcsf8cexa" path="res://WashingMachine(Temp)/New Scripts/EnemyAI/EnemyAI_MotherAlien.gd" id="1_o848l"]
+[ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="2_bpkl6"]
+[ext_resource type="PackedScene" uid="uid://dkeupcn1bbgux" path="res://WashingMachine(Temp)/path_finder.tscn" id="2_sr6lt"]
+[ext_resource type="PackedScene" uid="uid://nu8bgjl0vjao" path="res://WashingMachine(Temp)/enemy_child_alien.tscn" id="2_tamyy"]
+[ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="3_yonje"]
+[ext_resource type="Script" uid="uid://bkr7qj44253ue" path="res://addons/beehave/nodes/composites/simple_parallel.gd" id="4_xwdd5"]
+[ext_resource type="Script" uid="uid://c84st521ytmk3" path="res://addons/beehave/nodes/decorators/until_fail.gd" id="5_dawwd"]
+[ext_resource type="Script" uid="uid://crkjak4kyv56m" path="res://addons/beehave/nodes/decorators/inverter.gd" id="6_ax0be"]
+[ext_resource type="Script" uid="uid://b67jxadjxeiup" path="res://WashingMachine(Temp)/New Scripts/Beehave/ConditionLeaf/bh_CheckSight.gd" id="7_rjyjn"]
+[ext_resource type="Script" uid="uid://cc5orwbbh7180" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_FindUnsearched.gd" id="8_gnexj"]
+[ext_resource type="Script" uid="uid://cjcymx7mbebb0" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_FindPath.gd" id="9_5ik1x"]
+[ext_resource type="Script" uid="uid://3sf3jogdleyq" path="res://WashingMachine(Temp)/New Scripts/Beehave/ConditionLeaf/bh_ifPathNotEnd.gd" id="10_j3uus"]
+[ext_resource type="Script" uid="uid://dwh4cy1bq6co4" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_NextNode.gd" id="11_c3b5i"]
+[ext_resource type="Script" uid="uid://drbyx4rgjq6af" path="res://WashingMachine(Temp)/New Scripts/Beehave/AlienMotherChild/bh_ifChildLost.gd" id="12_dawwd"]
+[ext_resource type="Script" uid="uid://bcw28wspbeyhl" path="res://WashingMachine(Temp)/New Scripts/Beehave/AlienMotherChild/bh_CheckChildSight.gd" id="13_ax0be"]
+[ext_resource type="Script" uid="uid://8clr3dv3cgoy" path="res://WashingMachine(Temp)/New Scripts/Beehave/ConditionLeaf/bh_CheckAttack.gd" id="14_rjyjn"]
+[ext_resource type="Script" uid="uid://cn6mrrj77djfw" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_FindSight.gd" id="15_gnexj"]
+[ext_resource type="Script" uid="uid://booe40vbpbgjq" path="res://WashingMachine(Temp)/New Scripts/Beehave/Search/bh_SearchStart.gd" id="15_n5eae"]
+[ext_resource type="Script" uid="uid://bqdbloq3y07uy" path="res://WashingMachine(Temp)/New Scripts/Beehave/AlienMotherChild/bh_AlienMother_Attack.gd" id="16_5ik1x"]
+[ext_resource type="Script" uid="uid://dcojdhvj8qcw0" path="res://addons/beehave/nodes/composites/sequence_reactive.gd" id="16_q1uwn"]
+[ext_resource type="Script" uid="uid://cautcjknwbrut" path="res://WashingMachine(Temp)/New Scripts/Beehave/AlienMotherChild/bh_CallChild.gd" id="16_siq65"]
+[ext_resource type="Script" uid="uid://b14r4rq5gx1jj" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_TurnTowards.gd" id="17_j3uus"]
+[ext_resource type="Script" uid="uid://bbb4i680mb8vv" path="res://WashingMachine(Temp)/New Scripts/Beehave/Search/bh_isSearching.gd" id="17_tamyy"]
+[ext_resource type="Script" uid="uid://bmpk5wfd600wg" path="res://WashingMachine(Temp)/New Scripts/Beehave/Search/bh_SearchEnd.gd" id="18_fvydc"]
+[ext_resource type="Script" uid="uid://c5nhyp0nt5hk3" path="res://WashingMachine(Temp)/New Scripts/Beehave/AlienMotherChild/bh_triggerAnger.gd" id="19_o848l"]
+[ext_resource type="Script" uid="uid://8hn4kne15ac5" path="res://addons/beehave/nodes/composites/selector.gd" id="25_siq65"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o848l"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_avyx5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sr6lt"]
+size = Vector3(7.555603, 3, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8wa1r"]
+size = Vector3(3.0954895, 3, 2.9385986)
+
+[node name="EnemyMotherAlien" type="CharacterBody3D" unique_id=1897680593 node_paths=PackedStringArray("childSight", "pathf", "sight", "attack", "collider")]
+script = ExtResource("1_o848l")
+childSight = NodePath("RotationPivot/ChildSight")
+child = ExtResource("2_tamyy")
+pathf = NodePath("PathFinder")
+sight = NodePath("RotationPivot/Sight")
+attack = NodePath("RotationPivot/AttackArea")
+speed = 6.0
+collider = NodePath("CollisionShape3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1296443201]
+shape = SubResource("CapsuleShape3D_o848l")
+
+[node name="RotationPivot" type="Node3D" parent="." unique_id=109132182]
+
+[node name="Model" type="Node3D" parent="RotationPivot" unique_id=1640406764]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RotationPivot/Model" unique_id=1920481827]
+mesh = SubResource("CapsuleMesh_avyx5")
+
+[node name="Label3D" type="Label3D" parent="RotationPivot/Model" unique_id=62662792]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.454, -0.528)
+text = "Mother Alien"
+
+[node name="Sight" type="Area3D" parent="RotationPivot" unique_id=242847333]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RotationPivot/Sight" unique_id=1999063218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+shape = SubResource("BoxShape3D_sr6lt")
+
+[node name="ChildSight" type="Area3D" parent="RotationPivot" unique_id=152066146]
+collision_layer = 0
+collision_mask = 64
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RotationPivot/ChildSight" unique_id=1895986305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+shape = SubResource("BoxShape3D_sr6lt")
+
+[node name="AttackArea" type="Area3D" parent="RotationPivot" unique_id=1386235092]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RotationPivot/AttackArea" unique_id=113911438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.558)
+shape = SubResource("BoxShape3D_8wa1r")
+
+[node name="PathFinder" parent="." unique_id=1754409220 instance=ExtResource("2_sr6lt")]
+
+[node name="Mother Alien Beehave" type="Node" parent="." unique_id=1661699231 node_paths=PackedStringArray("blackboard", "actor")]
+script = ExtResource("2_bpkl6")
+blackboard = NodePath("@Node@184690")
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
+
+[node name="SequenceComposite" type="Node" parent="Mother Alien Beehave" unique_id=124284532]
+script = ExtResource("3_yonje")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="SimpleParallelComposite" type="Node" parent="Mother Alien Beehave/SequenceComposite" unique_id=619951240]
+script = ExtResource("4_xwdd5")
+metadata/_custom_type_script = "uid://bkr7qj44253ue"
+
+[node name="Wander" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite" unique_id=174767410]
+script = ExtResource("4_xwdd5")
+metadata/_custom_type_script = "uid://bkr7qj44253ue"
+
+[node name="Check for Player" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Wander" unique_id=1776700375]
+script = ExtResource("5_dawwd")
+metadata/_custom_type_script = "uid://c84st521ytmk3"
+
+[node name="InverterDecorator" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Wander/Check for Player" unique_id=640362467]
+script = ExtResource("6_ax0be")
+metadata/_custom_type_script = "uid://crkjak4kyv56m"
+
+[node name="CheckSightArea" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Wander/Check for Player/InverterDecorator" unique_id=1020284443 node_paths=PackedStringArray("stats")]
+script = ExtResource("7_rjyjn")
+stats = NodePath("../../../../../../..")
+metadata/_custom_type_script = "uid://b67jxadjxeiup"
+
+[node name="SequenceComposite" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Wander" unique_id=2138281364]
+script = ExtResource("3_yonje")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="FindUnsearchedPathNode" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Wander/SequenceComposite" unique_id=1841887104 node_paths=PackedStringArray("stats")]
+script = ExtResource("8_gnexj")
+stats = NodePath("../../../../../..")
+metadata/_custom_type_script = "uid://cc5orwbbh7180"
+
+[node name="FindNodePath" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Wander/SequenceComposite" unique_id=1696468471 node_paths=PackedStringArray("stats")]
+script = ExtResource("9_5ik1x")
+stats = NodePath("../../../../../..")
+metadata/_custom_type_script = "uid://cjcymx7mbebb0"
+
+[node name="UntilFailDecorator" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Wander/SequenceComposite" unique_id=968883438]
+script = ExtResource("5_dawwd")
+metadata/_custom_type_script = "uid://c84st521ytmk3"
+
+[node name="SequenceComposite" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Wander/SequenceComposite/UntilFailDecorator" unique_id=1237596756]
+script = ExtResource("3_yonje")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ifNodePathContinues" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Wander/SequenceComposite/UntilFailDecorator/SequenceComposite" unique_id=933629694 node_paths=PackedStringArray("stats")]
+script = ExtResource("10_j3uus")
+stats = NodePath("../../../../../../../..")
+metadata/_custom_type_script = "uid://3sf3jogdleyq"
+
+[node name="MoveToNextPathNode" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Wander/SequenceComposite/UntilFailDecorator/SequenceComposite" unique_id=1358491124 node_paths=PackedStringArray("stats")]
+script = ExtResource("11_c3b5i")
+stats = NodePath("../../../../../../../..")
+metadata/_custom_type_script = "uid://dwh4cy1bq6co4"
+
+[node name="Check for Child" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite" unique_id=1027317534]
+script = ExtResource("3_yonje")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ifChildLost" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Check for Child" unique_id=896723027 node_paths=PackedStringArray("stats")]
+script = ExtResource("12_dawwd")
+stats = NodePath("../../../../..")
+metadata/_custom_type_script = "uid://drbyx4rgjq6af"
+
+[node name="UntilFailDecorator" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Check for Child" unique_id=587121033]
+script = ExtResource("5_dawwd")
+metadata/_custom_type_script = "uid://c84st521ytmk3"
+
+[node name="InverterDecorator" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Check for Child/UntilFailDecorator" unique_id=1502087880]
+script = ExtResource("6_ax0be")
+metadata/_custom_type_script = "uid://crkjak4kyv56m"
+
+[node name="CheckChildSight" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Check for Child/UntilFailDecorator/InverterDecorator" unique_id=672188714 node_paths=PackedStringArray("stats")]
+script = ExtResource("13_ax0be")
+stats = NodePath("../../../../../../..")
+metadata/_custom_type_script = "uid://bcw28wspbeyhl"
+
+[node name="MotherCallChild" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite/Check for Child" unique_id=1453636505 node_paths=PackedStringArray("stats")]
+script = ExtResource("16_siq65")
+stats = NodePath("../../../../..")
+metadata/_custom_type_script = "uid://cautcjknwbrut"
+
+[node name="SimpleParallelComposite2" type="Node" parent="Mother Alien Beehave/SequenceComposite" unique_id=408677827]
+script = ExtResource("4_xwdd5")
+metadata/_custom_type_script = "uid://bkr7qj44253ue"
+
+[node name="Search for player" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2" unique_id=575834639]
+script = ExtResource("3_yonje")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="StartSearch" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player" unique_id=773273552 node_paths=PackedStringArray("stats")]
+script = ExtResource("15_n5eae")
+stats = NodePath("../../../../..")
+metadata/_custom_type_script = "uid://booe40vbpbgjq"
+
+[node name="Inquisitive Search" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player" unique_id=1008406018]
+script = ExtResource("4_xwdd5")
+metadata/_custom_type_script = "uid://bkr7qj44253ue"
+
+[node name="SequenceReactiveComposite" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search" unique_id=24239806]
+script = ExtResource("16_q1uwn")
+metadata/_custom_type_script = "uid://dcojdhvj8qcw0"
+
+[node name="isSearching" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search/SequenceReactiveComposite" unique_id=662579110 node_paths=PackedStringArray("stats")]
+script = ExtResource("17_tamyy")
+stats = NodePath("../../../../../../..")
+metadata/_custom_type_script = "uid://bbb4i680mb8vv"
+
+[node name="UntilFailDecorator" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search/SequenceReactiveComposite" unique_id=1421859322]
+script = ExtResource("5_dawwd")
+metadata/_custom_type_script = "uid://c84st521ytmk3"
+
+[node name="InverterDecorator" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search/SequenceReactiveComposite/UntilFailDecorator" unique_id=1907879870]
+script = ExtResource("6_ax0be")
+metadata/_custom_type_script = "uid://crkjak4kyv56m"
+
+[node name="CheckAttackArea" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search/SequenceReactiveComposite/UntilFailDecorator/InverterDecorator" unique_id=2009980384 node_paths=PackedStringArray("stats")]
+script = ExtResource("14_rjyjn")
+stats = NodePath("../../../../../../../../..")
+metadata/_custom_type_script = "uid://8clr3dv3cgoy"
+
+[node name="SequenceComposite" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search" unique_id=1467651939]
+script = ExtResource("3_yonje")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="FindSightPathNode" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search/SequenceComposite" unique_id=1193399250 node_paths=PackedStringArray("stats")]
+script = ExtResource("15_gnexj")
+stats = NodePath("../../../../../../..")
+metadata/_custom_type_script = "uid://cn6mrrj77djfw"
+
+[node name="FindNodePath" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search/SequenceComposite" unique_id=1542891682 node_paths=PackedStringArray("stats")]
+script = ExtResource("9_5ik1x")
+stats = NodePath("../../../../../../..")
+metadata/_custom_type_script = "uid://cjcymx7mbebb0"
+
+[node name="UntilFailDecorator" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search/SequenceComposite" unique_id=334405073]
+script = ExtResource("5_dawwd")
+metadata/_custom_type_script = "uid://c84st521ytmk3"
+
+[node name="SequenceComposite" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search/SequenceComposite/UntilFailDecorator" unique_id=844364801]
+script = ExtResource("3_yonje")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ifNodePathContinues" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search/SequenceComposite/UntilFailDecorator/SequenceComposite" unique_id=1785844399 node_paths=PackedStringArray("stats")]
+script = ExtResource("10_j3uus")
+stats = NodePath("../../../../../../../../..")
+metadata/_custom_type_script = "uid://3sf3jogdleyq"
+
+[node name="MoveToNextPathNode" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search/SequenceComposite/UntilFailDecorator/SequenceComposite" unique_id=1148874929 node_paths=PackedStringArray("stats")]
+script = ExtResource("11_c3b5i")
+stats = NodePath("../../../../../../../../..")
+metadata/_custom_type_script = "uid://dwh4cy1bq6co4"
+
+[node name="EndSearch" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Inquisitive Search/SequenceComposite" unique_id=1444542807 node_paths=PackedStringArray("stats")]
+script = ExtResource("18_fvydc")
+stats = NodePath("../../../../../../..")
+metadata/_custom_type_script = "uid://bmpk5wfd600wg"
+
+[node name="EndSearch" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player" unique_id=88507668 node_paths=PackedStringArray("stats")]
+script = ExtResource("18_fvydc")
+stats = NodePath("../../../../..")
+metadata/_custom_type_script = "uid://bmpk5wfd600wg"
+
+[node name="Aggressive Chase" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player" unique_id=236211591]
+script = ExtResource("4_xwdd5")
+metadata/_custom_type_script = "uid://bkr7qj44253ue"
+
+[node name="AlienMotherAttack" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Aggressive Chase" unique_id=739186890]
+script = ExtResource("16_5ik1x")
+metadata/_custom_type_script = "uid://bqdbloq3y07uy"
+
+[node name="TurnTowardsTarget" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Aggressive Chase" unique_id=1861895405 node_paths=PackedStringArray("stats")]
+script = ExtResource("17_j3uus")
+stats = NodePath("../../../../../..")
+metadata/_custom_type_script = "uid://b14r4rq5gx1jj"
+
+[node name="Anger Management" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2" unique_id=2017438730]
+script = ExtResource("3_yonje")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="Anger Detector (OR gate)" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Anger Management" unique_id=808164880]
+script = ExtResource("25_siq65")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="Baby isnt Lost" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Anger Management/Anger Detector (OR gate)" unique_id=2017813200]
+script = ExtResource("6_ax0be")
+metadata/_custom_type_script = "uid://crkjak4kyv56m"
+
+[node name="ifChildLost" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Anger Management/Anger Detector (OR gate)/Baby isnt Lost" unique_id=1476676558 node_paths=PackedStringArray("stats")]
+script = ExtResource("12_dawwd")
+stats = NodePath("../../../../../../..")
+metadata/_custom_type_script = "uid://drbyx4rgjq6af"
+
+[node name="Baby is Lost AND Called" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Anger Management/Anger Detector (OR gate)" unique_id=231733512]
+script = ExtResource("3_yonje")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ifChildLost" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Anger Management/Anger Detector (OR gate)/Baby is Lost AND Called" unique_id=832355627 node_paths=PackedStringArray("stats")]
+script = ExtResource("12_dawwd")
+stats = NodePath("../../../../../../..")
+metadata/_custom_type_script = "uid://drbyx4rgjq6af"
+
+[node name="CheckChildSight" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Anger Management/Anger Detector (OR gate)/Baby is Lost AND Called" unique_id=1283803693 node_paths=PackedStringArray("stats")]
+script = ExtResource("13_ax0be")
+stats = NodePath("../../../../../../..")
+metadata/_custom_type_script = "uid://bcw28wspbeyhl"
+
+[node name="Activate Anger" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Anger Management" unique_id=1355307378 node_paths=PackedStringArray("stats")]
+script = ExtResource("19_o848l")
+stats = NodePath("../../../../..")
+metadata/_custom_type_script = "uid://c5nhyp0nt5hk3"

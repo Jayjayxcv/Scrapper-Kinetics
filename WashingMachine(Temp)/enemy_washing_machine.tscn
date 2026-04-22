@@ -1,27 +1,38 @@
 [gd_scene format=3 uid="uid://b1pe82ni6o681"]
 
-[ext_resource type="Script" uid="uid://b1sl5yvfpalx8" path="res://WashingMachine(Temp)/New Scripts/WashingMachineAI.gd" id="1_0vclg"]
+[ext_resource type="Script" uid="uid://cq80dpiuylo88" path="res://WashingMachine(Temp)/New Scripts/EnemyAI/EnemyAI_WashingMachine.gd" id="1_orhkd"]
 [ext_resource type="PackedScene" uid="uid://bjxsa3li4j4xv" path="res://WashingMachine(Temp)/ProjectileTest.tscn" id="2_rwc2b"]
+[ext_resource type="Script" uid="uid://bkr7qj44253ue" path="res://addons/beehave/nodes/composites/simple_parallel.gd" id="4_aq7gc"]
+[ext_resource type="Script" uid="uid://inqyqxdhgyy7" path="res://WashingMachine(Temp)/New Scripts/Beehave/ConditionLeaf/bh_start.gd" id="4_mvagm"]
 [ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="8_i6n22"]
+[ext_resource type="Script" uid="uid://cc5orwbbh7180" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_FindUnsearched.gd" id="8_mvagm"]
 [ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="9_0jbrb"]
+[ext_resource type="Script" uid="uid://cjcymx7mbebb0" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_FindPath.gd" id="9_pymbr"]
 [ext_resource type="Script" uid="uid://c84st521ytmk3" path="res://addons/beehave/nodes/decorators/until_fail.gd" id="10_dlv7j"]
+[ext_resource type="Script" uid="uid://3sf3jogdleyq" path="res://WashingMachine(Temp)/New Scripts/Beehave/ConditionLeaf/bh_ifPathNotEnd.gd" id="10_gc41p"]
+[ext_resource type="Script" uid="uid://dwh4cy1bq6co4" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_NextNode.gd" id="11_lpkes"]
 [ext_resource type="Script" uid="uid://crkjak4kyv56m" path="res://addons/beehave/nodes/decorators/inverter.gd" id="11_nprf8"]
-[ext_resource type="Script" uid="uid://b67jxadjxeiup" path="res://WashingMachine(Temp)/New Scripts/Beehave/bh_CheckSight.gd" id="12_0jbrb"]
-[ext_resource type="Script" uid="uid://bpmfpjb8mmh70" path="res://WashingMachine(Temp)/New Scripts/Beehave/bh_Wander.gd" id="13_mk66g"]
-[ext_resource type="Script" uid="uid://bj44pfvhcr4lc" path="res://WashingMachine(Temp)/New Scripts/Beehave/bh_Attack.gd" id="15_mk66g"]
+[ext_resource type="Script" uid="uid://b67jxadjxeiup" path="res://WashingMachine(Temp)/New Scripts/Beehave/ConditionLeaf/bh_CheckSight.gd" id="12_0jbrb"]
+[ext_resource type="Script" uid="uid://cn6mrrj77djfw" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_FindSight.gd" id="12_pwbyn"]
+[ext_resource type="Script" uid="uid://8clr3dv3cgoy" path="res://WashingMachine(Temp)/New Scripts/Beehave/ConditionLeaf/bh_CheckAttack.gd" id="13_lpkes"]
+[ext_resource type="Script" uid="uid://8hn4kne15ac5" path="res://addons/beehave/nodes/composites/selector.gd" id="13_oshet"]
+[ext_resource type="Script" uid="uid://bbb4i680mb8vv" path="res://WashingMachine(Temp)/New Scripts/Beehave/Search/bh_isSearching.gd" id="14_3loe7"]
+[ext_resource type="Script" uid="uid://d4cq6m1id5rr8" path="res://WashingMachine(Temp)/New Scripts/Beehave/WashingMachine/bh_WashingMachineAttack.gd" id="15_pwbyn"]
+[ext_resource type="Script" uid="uid://b14r4rq5gx1jj" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_TurnTowards.gd" id="15_y5f8n"]
 [ext_resource type="Script" uid="uid://cihgpwixrbgql" path="res://WashingMachine(Temp)/New Scripts/Washing_Machine_Animation.gd" id="16_gc41p"]
-[ext_resource type="ArrayMesh" uid="uid://cm2sfgkvpdwdq" path="res://WashingMachine(Temp)/Meshes/MachineDoorFrame.res" id="16_pymbr"]
-[ext_resource type="ArrayMesh" uid="uid://bq37k52q5vq2r" path="res://WashingMachine(Temp)/Meshes/MachineDoorGlass.res" id="17_gc41p"]
-[ext_resource type="ArrayMesh" uid="uid://jug0pn1c2n5s" path="res://WashingMachine(Temp)/Meshes/MachineDoorHinge.res" id="18_lpkes"]
-[ext_resource type="ArrayMesh" uid="uid://cex54qf02idt8" path="res://WashingMachine(Temp)/Meshes/MachineKnob.res" id="19_pwbyn"]
-[ext_resource type="ArrayMesh" uid="uid://bnjumxso1oqng" path="res://WashingMachine(Temp)/Meshes/MachineFrame.res" id="20_y5f8n"]
+[ext_resource type="ArrayMesh" uid="uid://dmqeqx7ug4a2s" path="res://WashingMachine(Temp)/Meshes/MachineDoorFrame.res" id="16_pymbr"]
+[ext_resource type="Script" uid="uid://bmpk5wfd600wg" path="res://WashingMachine(Temp)/New Scripts/Beehave/Search/bh_SearchEnd.gd" id="17_3loe7"]
+[ext_resource type="ArrayMesh" uid="uid://ceq5bjny1bqw4" path="res://WashingMachine(Temp)/Meshes/MachineDoorGlass.res" id="17_gc41p"]
+[ext_resource type="Script" uid="uid://dcojdhvj8qcw0" path="res://addons/beehave/nodes/composites/sequence_reactive.gd" id="17_orhkd"]
+[ext_resource type="Script" uid="uid://booe40vbpbgjq" path="res://WashingMachine(Temp)/New Scripts/Beehave/Search/bh_SearchStart.gd" id="18_8ou6v"]
+[ext_resource type="ArrayMesh" uid="uid://btkcitl81dh35" path="res://WashingMachine(Temp)/Meshes/MachineDoorHinge.res" id="18_lpkes"]
+[ext_resource type="ArrayMesh" uid="uid://cjxdgr4tq35j4" path="res://WashingMachine(Temp)/Meshes/MachineKnob.res" id="19_pwbyn"]
+[ext_resource type="ArrayMesh" uid="uid://bq82cctn634dr" path="res://WashingMachine(Temp)/Meshes/MachineFrame.res" id="20_y5f8n"]
 [ext_resource type="AnimationLibrary" uid="uid://cul4tyux8jtym" path="res://WashingMachine(Temp)/Animations/WashingMachineLibrary.res" id="21_nuwau"]
+[ext_resource type="PackedScene" uid="uid://dkeupcn1bbgux" path="res://WashingMachine(Temp)/path_finder.tscn" id="24_orhkd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jv3sa"]
 size = Vector3(2.1218262, 2.6311035, 2.1626282)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_i2gg8"]
-size = Vector3(15.8272705, 2.614685, 7.503784)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mk66g"]
 animation = &"RESET"
@@ -139,99 +150,259 @@ properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
-[node name="Enemy_WashingMachine" type="CharacterBody3D" unique_id=1184844013]
-script = ExtResource("1_0vclg")
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0vclg"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i2gg8"]
+size = Vector3(7.555603, 3, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gc41p"]
+size = Vector3(0.9473877, 3, 10)
+
+[node name="Enemy_WashingMachine" type="CharacterBody3D" unique_id=1184844013 node_paths=PackedStringArray("pathf", "sight", "attack", "Animation_Controller", "collider")]
+script = ExtResource("1_orhkd")
+projectile = ExtResource("2_rwc2b")
+speed = 4.0
+pathf = NodePath("PathFinder")
+sight = NodePath("RotationPivot/Sight")
+attack = NodePath("RotationPivot/AttackArea")
+Animation_Controller = NodePath("AnimationTree")
+collider = NodePath("CollisionShape3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1275082215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03137207, 0.014038086, -0.05970764)
 shape = SubResource("BoxShape3D_jv3sa")
 
-[node name="Sight" type="Area3D" parent="." unique_id=746347074]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3867111)
-collision_mask = 32768
-monitoring = false
-monitorable = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Sight" unique_id=238797000]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0021624565, 0.035870075, -3.6619344)
-shape = SubResource("BoxShape3D_i2gg8")
-
 [node name="BeehaveTree" type="Node" parent="." unique_id=1516861614 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("8_i6n22")
-blackboard = NodePath("@Node@61689")
+blackboard = NodePath("@Node@19890")
 actor = NodePath("..")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 
-[node name="SequenceComposite" type="Node" parent="BeehaveTree" unique_id=537629640]
+[node name="SequenceComposite" type="Node" parent="BeehaveTree" unique_id=1466733534]
 script = ExtResource("9_0jbrb")
 metadata/_custom_type_script = "uid://cg016dbe7gs1x"
 
-[node name="UntilFailDecorator" type="Node" parent="BeehaveTree/SequenceComposite" unique_id=1606243161]
+[node name="EnemyStart" type="Node" parent="BeehaveTree/SequenceComposite" unique_id=240436811 node_paths=PackedStringArray("stats")]
+script = ExtResource("4_mvagm")
+stats = NodePath("../../..")
+metadata/_custom_type_script = "uid://inqyqxdhgyy7"
+
+[node name="SimpleParallelComposite" type="Node" parent="BeehaveTree/SequenceComposite" unique_id=168106083]
+script = ExtResource("4_aq7gc")
+metadata/_custom_type_script = "uid://bkr7qj44253ue"
+
+[node name="UntilFailDecorator" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite" unique_id=504344564]
 script = ExtResource("10_dlv7j")
 metadata/_custom_type_script = "uid://c84st521ytmk3"
 
-[node name="InverterDecorator" type="Node" parent="BeehaveTree/SequenceComposite/UntilFailDecorator" unique_id=1908857048]
+[node name="InverterDecorator" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/UntilFailDecorator" unique_id=1991600584]
 script = ExtResource("11_nprf8")
 metadata/_custom_type_script = "uid://crkjak4kyv56m"
 
-[node name="SequenceComposite" type="Node" parent="BeehaveTree/SequenceComposite/UntilFailDecorator/InverterDecorator" unique_id=338700240]
+[node name="CheckSightArea" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/UntilFailDecorator/InverterDecorator" unique_id=898612342 node_paths=PackedStringArray("stats")]
+script = ExtResource("12_0jbrb")
+stats = NodePath("../../../../../..")
+metadata/_custom_type_script = "uid://b67jxadjxeiup"
+
+[node name="SequenceComposite" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite" unique_id=707092306]
 script = ExtResource("9_0jbrb")
 metadata/_custom_type_script = "uid://cg016dbe7gs1x"
 
-[node name="EnemyWander" type="Node" parent="BeehaveTree/SequenceComposite/UntilFailDecorator/InverterDecorator/SequenceComposite" unique_id=768441064 node_paths=PackedStringArray("Animation_Controller")]
-script = ExtResource("13_mk66g")
-Animation_Controller = NodePath("../../../../../../AnimationTree")
+[node name="FindUnsearchedPathNode" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite" unique_id=1809953419 node_paths=PackedStringArray("stats")]
+script = ExtResource("8_mvagm")
+stats = NodePath("../../../../..")
+metadata/_custom_type_script = "uid://cc5orwbbh7180"
 
-[node name="EnemyCheckSight" type="Node" parent="BeehaveTree/SequenceComposite/UntilFailDecorator/InverterDecorator/SequenceComposite" unique_id=240494512 node_paths=PackedStringArray("sight")]
-script = ExtResource("12_0jbrb")
-sight = NodePath("../../../../../../Sight")
+[node name="SequenceComposite" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite" unique_id=811593899]
+script = ExtResource("9_0jbrb")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
 
-[node name="EnemyAttack" type="Node" parent="BeehaveTree/SequenceComposite" unique_id=1912436553 node_paths=PackedStringArray("spawnPoint", "Animation_Controller")]
-script = ExtResource("15_mk66g")
-projectile = ExtResource("2_rwc2b")
-spawnPoint = NodePath("../../../Model_WashingMachine/WashingMachine/ProjectileSpawn")
-Animation_Controller = NodePath("../../../AnimationTree")
+[node name="FindNodePath" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SequenceComposite" unique_id=1108979806 node_paths=PackedStringArray("stats")]
+script = ExtResource("9_pymbr")
+stats = NodePath("../../../../../..")
+metadata/_custom_type_script = "uid://cjcymx7mbebb0"
+
+[node name="UntilFailDecorator" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SequenceComposite" unique_id=1982331015]
+script = ExtResource("10_dlv7j")
+metadata/_custom_type_script = "uid://c84st521ytmk3"
+
+[node name="SequenceComposite" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SequenceComposite/UntilFailDecorator" unique_id=572001122]
+script = ExtResource("9_0jbrb")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ifNodePathContinues" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SequenceComposite/UntilFailDecorator/SequenceComposite" unique_id=410744950 node_paths=PackedStringArray("stats")]
+script = ExtResource("10_gc41p")
+stats = NodePath("../../../../../../../..")
+metadata/_custom_type_script = "uid://3sf3jogdleyq"
+
+[node name="MoveToNextPathNode" type="Node" parent="BeehaveTree/SequenceComposite/SimpleParallelComposite/SequenceComposite/SequenceComposite/UntilFailDecorator/SequenceComposite" unique_id=1813679020 node_paths=PackedStringArray("stats")]
+script = ExtResource("11_lpkes")
+stats = NodePath("../../../../../../../..")
+metadata/_custom_type_script = "uid://dwh4cy1bq6co4"
+
+[node name="SequenceComposite" type="Node" parent="BeehaveTree/SequenceComposite" unique_id=981501772]
+script = ExtResource("9_0jbrb")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="StartSearch" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite" unique_id=28702481 node_paths=PackedStringArray("stats")]
+script = ExtResource("18_8ou6v")
+stats = NodePath("../../../..")
+metadata/_custom_type_script = "uid://booe40vbpbgjq"
+
+[node name="SimpleParallelComposite" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite" unique_id=2050759146]
+script = ExtResource("4_aq7gc")
+metadata/_custom_type_script = "uid://bkr7qj44253ue"
+
+[node name="SequenceReactiveComposite" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite" unique_id=1519076034]
+script = ExtResource("17_orhkd")
+metadata/_custom_type_script = "uid://dcojdhvj8qcw0"
+
+[node name="isSearching" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceReactiveComposite" unique_id=7966279 node_paths=PackedStringArray("stats")]
+script = ExtResource("14_3loe7")
+stats = NodePath("../../../../../..")
+metadata/_custom_type_script = "uid://bbb4i680mb8vv"
+
+[node name="UntilFailDecorator" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceReactiveComposite" unique_id=1705306668]
+script = ExtResource("10_dlv7j")
+metadata/_custom_type_script = "uid://c84st521ytmk3"
+
+[node name="InverterDecorator" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceReactiveComposite/UntilFailDecorator" unique_id=2117385271]
+script = ExtResource("11_nprf8")
+metadata/_custom_type_script = "uid://crkjak4kyv56m"
+
+[node name="SelectorComposite" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceReactiveComposite/UntilFailDecorator/InverterDecorator" unique_id=1486772592]
+script = ExtResource("13_oshet")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="CheckAttackArea" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceReactiveComposite/UntilFailDecorator/InverterDecorator/SelectorComposite" unique_id=721315691 node_paths=PackedStringArray("stats")]
+script = ExtResource("13_lpkes")
+stats = NodePath("../../../../../../../../..")
+metadata/_custom_type_script = "uid://8clr3dv3cgoy"
+
+[node name="SequenceComposite" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite" unique_id=1831132851]
+script = ExtResource("9_0jbrb")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="FindSightPathNode" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceComposite" unique_id=1312772843 node_paths=PackedStringArray("stats")]
+script = ExtResource("12_pwbyn")
+stats = NodePath("../../../../../..")
+metadata/_custom_type_script = "uid://cn6mrrj77djfw"
+
+[node name="SequenceComposite" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceComposite" unique_id=1556481590]
+script = ExtResource("9_0jbrb")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="FindNodePath" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceComposite/SequenceComposite" unique_id=1547917894 node_paths=PackedStringArray("stats")]
+script = ExtResource("9_pymbr")
+stats = NodePath("../../../../../../..")
+metadata/_custom_type_script = "uid://cjcymx7mbebb0"
+
+[node name="UntilFailDecorator" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceComposite/SequenceComposite" unique_id=521770030]
+script = ExtResource("10_dlv7j")
+metadata/_custom_type_script = "uid://c84st521ytmk3"
+
+[node name="SequenceComposite" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceComposite/SequenceComposite/UntilFailDecorator" unique_id=736120202]
+script = ExtResource("9_0jbrb")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ifNodePathContinues" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceComposite/SequenceComposite/UntilFailDecorator/SequenceComposite" unique_id=548491063 node_paths=PackedStringArray("stats")]
+script = ExtResource("10_gc41p")
+stats = NodePath("../../../../../../../../..")
+metadata/_custom_type_script = "uid://3sf3jogdleyq"
+
+[node name="MoveToNextPathNode" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceComposite/SequenceComposite/UntilFailDecorator/SequenceComposite" unique_id=454368682 node_paths=PackedStringArray("stats")]
+script = ExtResource("11_lpkes")
+stats = NodePath("../../../../../../../../..")
+metadata/_custom_type_script = "uid://dwh4cy1bq6co4"
+
+[node name="EndSearch" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite/SequenceComposite/SequenceComposite" unique_id=596539378 node_paths=PackedStringArray("stats")]
+script = ExtResource("17_3loe7")
+stats = NodePath("../../../../../../..")
+metadata/_custom_type_script = "uid://bmpk5wfd600wg"
+
+[node name="EndSearch" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite" unique_id=1458701794 node_paths=PackedStringArray("stats")]
+script = ExtResource("17_3loe7")
+stats = NodePath("../../../..")
+metadata/_custom_type_script = "uid://bmpk5wfd600wg"
+
+[node name="SimpleParallelComposite2" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite" unique_id=1853906286]
+script = ExtResource("4_aq7gc")
+metadata/_custom_type_script = "uid://bkr7qj44253ue"
+
+[node name="WashingMachineAttack" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite2" unique_id=1377348652 node_paths=PackedStringArray("stats")]
+script = ExtResource("15_pwbyn")
+stats = NodePath("../../../../..")
+metadata/_custom_type_script = "uid://d4cq6m1id5rr8"
+
+[node name="TurnTowardsTarget" type="Node" parent="BeehaveTree/SequenceComposite/SequenceComposite/SimpleParallelComposite2" unique_id=436455691 node_paths=PackedStringArray("stats")]
+script = ExtResource("15_y5f8n")
+stats = NodePath("../../../../..")
+metadata/_custom_type_script = "uid://b14r4rq5gx1jj"
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1297323403 node_paths=PackedStringArray("animation_tree")]
-root_node = NodePath("../Model_WashingMachine")
+root_node = NodePath("../RotationPivot/Model_WashingMachine")
 tree_root = SubResource("AnimationNodeStateMachine_iv5uu")
-anim_player = NodePath("../Model_WashingMachine/WashingMachineAnimator")
+anim_player = NodePath("../RotationPivot/Model_WashingMachine/WashingMachineAnimator")
 parameters/conditions/spotPlayer = false
 script = ExtResource("16_gc41p")
 animation_tree = NodePath(".")
 
-[node name="Model_WashingMachine" type="Node3D" parent="." unique_id=828374269]
+[node name="PathFinder" parent="." unique_id=1754409220 instance=ExtResource("24_orhkd")]
 
-[node name="WashingMachine" type="Node3D" parent="Model_WashingMachine" unique_id=1271602066]
+[node name="RotationPivot" type="Node3D" parent="." unique_id=402947078]
 
-[node name="Door" type="Node3D" parent="Model_WashingMachine/WashingMachine" unique_id=498267341]
+[node name="Model_WashingMachine" type="Node3D" parent="RotationPivot" unique_id=828374269]
+
+[node name="WashingMachine" type="Node3D" parent="RotationPivot/Model_WashingMachine" unique_id=1271602066]
+
+[node name="Door" type="Node3D" parent="RotationPivot/Model_WashingMachine/WashingMachine" unique_id=498267341]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6964585, 0, -1.0581757)
 
-[node name="DoorFrame" type="MeshInstance3D" parent="Model_WashingMachine/WashingMachine/Door" unique_id=1987547654]
+[node name="DoorFrame" type="MeshInstance3D" parent="RotationPivot/Model_WashingMachine/WashingMachine/Door" unique_id=1987547654]
 transform = Transform3D(67.1186, 0, 0, 0, 67.1186, 3.1416442e-07, 0, -5.0673134e-06, 4.161234, 0.6964585, 0, 0.026252389)
 mesh = ExtResource("16_pymbr")
 
-[node name="DoorGlass" type="MeshInstance3D" parent="Model_WashingMachine/WashingMachine/Door" unique_id=590342345]
+[node name="DoorGlass" type="MeshInstance3D" parent="RotationPivot/Model_WashingMachine/WashingMachine/Door" unique_id=590342345]
 transform = Transform3D(58.112206, 0, 0, 0, 58.112206, 3.1416442e-07, 0, -4.3873497e-06, 4.161234, 0.6964585, 0, 0.05122435)
 mesh = ExtResource("17_gc41p")
 
-[node name="DoorHinge" type="MeshInstance3D" parent="Model_WashingMachine/WashingMachine/Door" unique_id=1851898769]
+[node name="DoorHinge" type="MeshInstance3D" parent="RotationPivot/Model_WashingMachine/WashingMachine/Door" unique_id=1851898769]
 transform = Transform3D(3.578425, 0, 0, 0, 0.0026305078, 7.932667, 0, -7.62221, 0.00273765, 0, 0, 0)
 mesh = ExtResource("18_lpkes")
 
-[node name="Knob" type="MeshInstance3D" parent="Model_WashingMachine/WashingMachine" unique_id=225568205]
+[node name="Knob" type="MeshInstance3D" parent="RotationPivot/Model_WashingMachine/WashingMachine" unique_id=225568205]
 transform = Transform3D(12.518363, -1.5330069e-15, -3.7560398e-16, -1.5330067e-15, -12.518362, 4.631396e-07, -1.533007e-15, -1.8902783e-06, -3.0671406, 0, 0.9905515, -1.0140166)
 mesh = ExtResource("19_pwbyn")
 
-[node name="Machine" type="MeshInstance3D" parent="Model_WashingMachine/WashingMachine" unique_id=354079490]
+[node name="Machine" type="MeshInstance3D" parent="RotationPivot/Model_WashingMachine/WashingMachine" unique_id=354079490]
 transform = Transform3D(100, 2.8811328e-08, 0, 0, 0, 127.7747, 2.8811328e-08, -100, 0, 0, 0, 0)
 mesh = ExtResource("20_y5f8n")
 
-[node name="ProjectileSpawn" type="Node3D" parent="Model_WashingMachine/WashingMachine" unique_id=147164077]
+[node name="ProjectileSpawn" type="Node3D" parent="RotationPivot/Model_WashingMachine/WashingMachine" unique_id=147164077]
 
-[node name="WashingMachineAnimator" type="AnimationPlayer" parent="Model_WashingMachine" unique_id=260795 groups=["Animators"]]
+[node name="WashingMachineAnimator" type="AnimationPlayer" parent="RotationPivot/Model_WashingMachine" unique_id=260795 groups=["Animators"]]
 libraries/ = SubResource("AnimationLibrary_pmuv5")
 libraries/WashingMachine = ExtResource("21_nuwau")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=975189804]
 replication_config = SubResource("SceneReplicationConfig_0vclg")
+
+[node name="Sight" type="Area3D" parent="RotationPivot" unique_id=746347074]
+collision_layer = 0
+collision_mask = 32772
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RotationPivot/Sight" unique_id=238797000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+shape = SubResource("BoxShape3D_i2gg8")
+
+[node name="AttackArea" type="Area3D" parent="RotationPivot" unique_id=1879551763]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RotationPivot/AttackArea" unique_id=144922723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.089)
+shape = SubResource("BoxShape3D_gc41p")

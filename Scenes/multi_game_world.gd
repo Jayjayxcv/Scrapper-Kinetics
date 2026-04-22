@@ -59,6 +59,6 @@ func _ms_player(data: Array) -> Node3D:
 func spawn_rooms(new_seed: int) -> void:
 	var map_generation_manager: MapGeneratorManager = $MapGenerationScene as MapGeneratorManager
 	map_generation_manager.generate_map(new_seed)
-	var washing_machine: WashingMachineAI = $Enemy_WashingMachine
-	washing_machine.pathf = $PathFinder
-	washing_machine.start_pathing()
+	#var washing_machine: WashingMachineAI = $Enemy_WashingMachine
+	#washing_machine.pathf = $PathFinder
+	#washing_machine.start_pathing()

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dkeupcn1bbgux"]
+
+[ext_resource type="Script" uid="uid://ltw2su1m6e7b" path="res://WashingMachine(Temp)/New Scripts/AStar/PathFinder.gd" id="1_iythn"]
+[ext_resource type="Script" uid="uid://dkreek4q7f637" path="res://WashingMachine(Temp)/New Scripts/AStar/LineRender.gd" id="2_wginh"]
+
+[node name="PathFinder" type="Node" unique_id=1754409220 node_paths=PackedStringArray("line")]
+script = ExtResource("1_iythn")
+line = NodePath("Line")
+
+[node name="Line" type="Node" parent="." unique_id=1564794620]
+script = ExtResource("2_wginh")

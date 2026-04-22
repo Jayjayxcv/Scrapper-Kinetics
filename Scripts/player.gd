@@ -9,6 +9,8 @@ class_name Player extends CharacterBody3D
 
 @export var jump_impulse : float = 12.0
 
+@export var hurtbox : Area3D
+
 @onready var cam_spot: Marker3D = $Pivot/CamSpot
 @onready var name_tag: Label3D = $Pivot/NameTag
 
@@ -68,6 +70,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 
+
+func _process(delta: float) -> void:
+	if (hurtbox.has_overlapping_areas()):
+		print ("Hurt Player")
 
 # this is used just for instensting them 
 func get_name_tag() -> Label3D :
