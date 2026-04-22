@@ -1,0 +1,11 @@
+##Sets the destination to the position of the object detected in its sight, returns [code]SUCCESS[/code] if successful
+##Returns [code]FAILURE[/code] otherwise
+
+class_name FindMotherPathNode extends EnemyAI_ActionLeaf
+
+@export var stats: ChildAlienAI
+
+func tick(actor: Node, blackboard: Blackboard) -> int:
+	stats.start = stats.transform.origin
+	stats.destination = stats.motherLocation
+	return SUCCESS
