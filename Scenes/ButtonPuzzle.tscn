@@ -62,7 +62,7 @@ albedo_color = Color(1, 0, 0, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_8xbuw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bgkd0"]
-albedo_color = Color(0, 1, 0, 1)
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c1q6w"]
 albedo_color = Color(1, 0, 0, 1)
@@ -70,7 +70,7 @@ albedo_color = Color(1, 0, 0, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_bgkd0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5drhj"]
-albedo_color = Color(0, 1, 0, 1)
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lm1d"]
 albedo_color = Color(1, 0, 0, 1)
@@ -78,7 +78,7 @@ albedo_color = Color(1, 0, 0, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_c1q6w"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ikrnu"]
-albedo_color = Color(0, 1, 0, 1)
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1he6l"]
 albedo_color = Color(1, 0, 0, 1)
@@ -86,7 +86,7 @@ albedo_color = Color(1, 0, 0, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_5drhj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wurfn"]
-albedo_color = Color(0, 1, 0, 1)
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ohh7n"]
 albedo_color = Color(1, 0, 0, 1)
@@ -94,7 +94,7 @@ albedo_color = Color(1, 0, 0, 1)
 [sub_resource type="SphereMesh" id="SphereMesh_186tm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yfcg6"]
-albedo_color = Color(0, 1, 0, 1)
+albedo_color = Color(1, 0, 0, 1)
 
 [node name="Node3D" type="Node3D" unique_id=544671717]
 script = ExtResource("1_8xbuw")
@@ -264,7 +264,7 @@ mesh = SubResource("BoxMesh_dgh00")
 surface_material_override/0 = SubResource("StandardMaterial3D_wbs2y")
 
 [node name="Button2" type="StaticBody3D" parent="." unique_id=974825825]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.2294943, 2.0025759, 7.2395673)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.2294943, 2.0025759, 7.3381)
 script = ExtResource("2_8xbuw")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Button2" unique_id=541156847]
@@ -282,7 +282,7 @@ mesh = SubResource("BoxMesh_dgh00")
 surface_material_override/0 = SubResource("StandardMaterial3D_wbs2y")
 
 [node name="Button3" type="StaticBody3D" parent="." unique_id=1684846415]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 7.1811132, 2.1540918, -6.816426)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 7.1727977, 2.1540918, -6.816426)
 script = ExtResource("2_8xbuw")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Button3" unique_id=301586606]
@@ -346,6 +346,3 @@ transform = Transform3D(0.445, 0, 0, 0, 0.445, 0, 0, 0, 0.445, -7.7504573, 3.307
 material_override = SubResource("StandardMaterial3D_ohh7n")
 mesh = SubResource("SphereMesh_186tm")
 surface_material_override/0 = SubResource("StandardMaterial3D_yfcg6")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=54527073]
-transform = Transform3D(-0.1491384, 0, 0.9888163, 0, 1, 0, -0.9888163, 0, -0.1491384, 0, 3.2035227, 0)
