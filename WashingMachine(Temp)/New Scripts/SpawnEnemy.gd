@@ -10,9 +10,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if (Input.is_action_just_pressed("jump")): 
+	if (Input.is_action_just_pressed("spawnEnemyTest")): 
 		print("yes")
 		instance = prefab.instantiate() as Node3D
 		add_child(instance)
-		instance.scale = Vector3(0.5, 0.5, 0.5)
+		instance.scale = Vector3(0.75, 0.75, 0.75)
 		instance.global_position = Vector3(0.0, 1.0, 0.0)

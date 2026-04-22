@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dkreek4q7f637" path="res://WashingMachine(Temp)/New Scripts/AStar/LineRender.gd" id="10_h68m6"]
 [ext_resource type="Texture2D" uid="uid://r7i1cyqqyldh" path="res://Models/ringed_gas_giant_planet.png" id="11_h68m6"]
 [ext_resource type="Script" uid="uid://bsrxr2bohng8c" path="res://WashingMachine(Temp)/New Scripts/SpawnEnemy.gd" id="12_wvfaa"]
+[ext_resource type="PackedScene" uid="uid://b12p3801y0un0" path="res://WashingMachine(Temp)/enemy_mother_alien.tscn" id="13_hm4tt"]
 
 [sub_resource type="Resource" id="Resource_ppy86"]
 script = ExtResource("5_5dxw8")
@@ -105,4 +106,4 @@ environment = SubResource("Environment_m2fjf")
 
 [node name="EnemySpawnButton" type="Node" parent="." unique_id=898466685]
 script = ExtResource("12_wvfaa")
-prefab = ExtResource("8_ladv5")
+prefab = ExtResource("13_hm4tt")

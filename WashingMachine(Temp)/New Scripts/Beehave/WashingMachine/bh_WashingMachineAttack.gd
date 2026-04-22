@@ -3,7 +3,7 @@
 class_name WashingMachineAttack extends EnemyAI_ActionLeaf
 
 
-@export var stats: EnemyAI
+@export var stats: WashingMachineAI
 
 var AnimationFinished: bool = false
 

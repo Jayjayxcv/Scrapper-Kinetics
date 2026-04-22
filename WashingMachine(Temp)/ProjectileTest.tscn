@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjxsa3li4j4xv"]
 
-[ext_resource type="Script" uid="uid://c4xwaasqvw8bf" path="res://WashingMachine(Temp)/Scripts/ClothingProjectile.gd" id="1_c3sdi"]
+[ext_resource type="Script" uid="uid://c4xwaasqvw8bf" path="res://WashingMachine(Temp)/New Scripts/ClothingProjectile.gd" id="1_c3sdi"]
 [ext_resource type="Material" uid="uid://c04tgnq0jgdnn" path="res://WashingMachine(Temp)/Materials/test.tres" id="1_u40nt"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_u40nt"]

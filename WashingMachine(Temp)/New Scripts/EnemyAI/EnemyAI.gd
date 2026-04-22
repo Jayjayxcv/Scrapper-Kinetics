@@ -2,8 +2,6 @@
 
 class_name EnemyAI extends CharacterBody3D
 
-@export var projectile: PackedScene
-
 @export var pathf: PathFinder
 
 @export var sight: Area3D
@@ -22,8 +20,8 @@ var pathIndex: int
 @onready var roamNodes: AStar3D = AStar3D.new()
 @onready var pivot: Node3D = $RotationPivot
 
-@export var arrivalMargin: float = 1.1
-@export var speed: float = 14
+@export var arrivalMargin: float = 0.85
+@export var speed: float = 8
 @export var fall_acceleration: float = 74
 @export var rotation_speed: float = 1.0
 
