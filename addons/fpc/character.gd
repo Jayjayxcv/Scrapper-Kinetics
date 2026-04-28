@@ -40,7 +40,7 @@ extends CharacterBody3D
 ## A reference to the camera for use in the character script. This is the parent node to the camera and is rotated instead of the camera for mouse input.
 @export var HEAD : Node3D
 ## A reference to the camera for use in the character script.
-@export var CAMERA : Camera3D
+@export var CAMERA : PhantomCamera3D
 ## A reference to the headbob animation for use in the character script.
 @export var HEADBOB_ANIMATION : AnimationPlayer
 ## A reference to the jump animation for use in the character script.

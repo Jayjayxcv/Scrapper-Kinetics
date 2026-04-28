@@ -82,7 +82,6 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Maincam" type="Camera3D" parent="." unique_id=1190607283]
 current = true
-near = 0.48
 
 [node name="PhantomCameraHost" type="Node" parent="Maincam" unique_id=35267828]
 process_priority = 300
