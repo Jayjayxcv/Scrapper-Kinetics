@@ -96,19 +96,13 @@ spawnEnemyTest={
 
 [layer_names]
 
-3d_physics/layer_2="Interactables"
-3d_physics/layer_3="Player"
-3d_physics/layer_4="Layer 4"
-3d_physics/layer_7="Alien Child"
-3d_physics/layer_8="EnemyProjectiles"
-
-[layer_names]
-
 3d_physics/layer_1="Static World"
 3d_physics/layer_2="Dynamic World"
 3d_physics/layer_3="Pickable Objects"
 3d_physics/layer_4="Wall Walking"
 3d_physics/layer_5="Grappling Target"
+3d_physics/layer_7="Alien Child"
+3d_physics/layer_8="EnemyProjectiles"
 3d_physics/layer_17="Held Objects"
 3d_physics/layer_18="Player Hands"
 3d_physics/layer_19="Grab Handles"
