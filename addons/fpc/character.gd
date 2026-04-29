@@ -203,13 +203,16 @@ func _physics_process(delta): # Most things happen here.
 	if jump_animation:
 		play_jump_animation()
 	
-	var mesh: MeshInstance3D = $Mesh
-	mesh.rotation.y = -HEAD.rotation.y
+	#var mesh: MeshInstance3D = $Mesh
+	#mesh.look_at($Head/CamSpot/InteractionRaycast/Hand.global_position)
+	#mesh.global_rotation.x = 0
+	#mesh.global_rotation.z = 0
+	#mesh.global_rotation.y = -mesh.rotation.y
+	#mesh.rotation.y = HEAD.rotation.y
 
 	update_debug_menu_per_tick()
 
 	was_on_floor = is_on_floor() # This must always be at the end of physics_process
-
 
 #endregion
 
@@ -232,6 +235,8 @@ func handle_jumping():
 func handle_movement(delta, input_dir):
 	var direction = input_dir.rotated(-HEAD.rotation.y)
 	direction = Vector3(direction.x, 0, direction.y)
+	var mesh: MeshInstance3D = $Node3D/Mesh
+	mesh.rotation.y = HEAD.rotation.y
 	move_and_slide()
 
 	if in_air_momentum:
