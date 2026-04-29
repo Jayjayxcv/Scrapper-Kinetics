@@ -1,6 +1,6 @@
 extends Node
 
-@onready var interaction_raycast: RayCast3D = $"../Pivot/CamSpot/InteractionRaycast"
+@onready var interaction_raycast: RayCast3D = $"../Head/CamSpot/InteractionRaycast"
 @onready var player_camera: Camera3D = $"../../../Maincam"
 
 var current_object: Object

@@ -37,22 +37,34 @@ func _ms_player(data: Array) -> Node3D:
 		var nameTag: Label3D = player.get_child(3).get_child(1)
 		nameTag.text = lable_name
 		
+		if authority_pid == multiplayer.get_unique_id():
+			var modle: MeshInstance3D = player.find_child("Mesh")
+			modle.hide()
+		
+		
+		player_spawn_num += 1
+		
 		return player
 		
 	else :
-		var player: Player = player_scene.instantiate()
+		var player: Character = player_scene.instantiate()
 		player.add_to_group("Player")
 		player.position = spawn.position
 		
 		if authority_pid == multiplayer.get_unique_id():
-			main_cam.follow_target = player.get_cam_spot()
-			main_cam.look_at_target = player.get_cam_spot()
+			#main_cam.follow_target = player.get_cam_spot()
+			#main_cam.look_at_target = player.get_cam_spot()
 			GameManager.client_hand = player.get_hand_spot()
+			player.get_cam().priority = 2
+			var modle: MeshInstance3D = player.find_child("Mesh")
+			modle.hide()
 		
 		player.name = str(authority_pid)
 		
-		var nameTag: Label3D = player.get_child(0).get_child(2)
+		var nameTag: Label3D = player.find_child("NameTag")
 		nameTag.text = lable_name
+		
+		player_spawn_num += 1
 		
 		return player
 

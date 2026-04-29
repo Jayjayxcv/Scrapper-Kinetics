@@ -4,7 +4,7 @@
 
 
 extends CharacterBody3D
-
+class_name Character
 
 #region Character Export Group
 
@@ -58,11 +58,11 @@ extends CharacterBody3D
 @export_group("Controls")
 ## Use the Input Map to map a mouse/keyboard input to an action and add a reference to it to this dictionary to be used in the script.
 @export var controls : Dictionary = {
-	LEFT = "ui_left",
-	RIGHT = "ui_right",
-	FORWARD = "ui_up",
-	BACKWARD = "ui_down",
-	JUMP = "ui_accept",
+	LEFT = "move_left",
+	RIGHT = "move_right",
+	FORWARD = "move_forward",
+	BACKWARD = "move_back",
+	JUMP = "jump",
 	CROUCH = "crouch",
 	SPRINT = "sprint",
 	PAUSE = "ui_cancel"
@@ -154,13 +154,15 @@ func _ready():
 
 	initialize_animations()
 	check_controls()
-	enter_normal_state()
+	enter_normal_state.rpc()
 	
 	if OS.get_name() == "Web":
 		Input.set_use_accumulated_input(false)
 
 
 func _process(_delta):
+	if $MultiplayerSynchronizer.get_multiplayer_authority() != multiplayer.get_unique_id():
+		return
 	if pausing_enabled:
 		handle_pausing()
 
@@ -168,6 +170,9 @@ func _process(_delta):
 
 
 func _physics_process(delta): # Most things happen here.
+	if $MultiplayerSynchronizer.get_multiplayer_authority() != multiplayer.get_unique_id():
+		return
+	
 	# Gravity
 	if dynamic_gravity:
 		gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -197,10 +202,14 @@ func _physics_process(delta): # Most things happen here.
 
 	if jump_animation:
 		play_jump_animation()
+	
+	var mesh: MeshInstance3D = $Mesh
+	mesh.rotation.y = -HEAD.rotation.y
 
 	update_debug_menu_per_tick()
 
 	was_on_floor = is_on_floor() # This must always be at the end of physics_process
+
 
 #endregion
 
@@ -267,6 +276,7 @@ func handle_head_rotation():
 
 	mouseInput = Vector2(0,0)
 	HEAD.rotation.x = clamp(HEAD.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+	
 
 
 func check_controls(): # If you add a control, you might want to add a check for it here.
@@ -306,44 +316,45 @@ func handle_state(moving):
 			if Input.is_action_pressed(controls.SPRINT) and state != "crouching":
 				if moving:
 					if state != "sprinting":
-						enter_sprint_state()
+						enter_sprint_state.rpc()
 				else:
 					if state == "sprinting":
-						enter_normal_state()
+						enter_normal_state.rpc()
 			elif state == "sprinting":
-				enter_normal_state()
+				enter_normal_state.rpc()
 		elif sprint_mode == 1:
 			if moving:
 				# If the player is holding sprint before moving, handle that scenario
 				if Input.is_action_pressed(controls.SPRINT) and state == "normal":
-					enter_sprint_state()
+					enter_sprint_state.rpc()
 				if Input.is_action_just_pressed(controls.SPRINT):
 					match state:
 						"normal":
-							enter_sprint_state()
+							enter_sprint_state.rpc()
 						"sprinting":
-							enter_normal_state()
+							enter_normal_state.rpc()
 			elif state == "sprinting":
-				enter_normal_state()
+				enter_normal_state.rpc()
 
 	if crouch_enabled:
 		if crouch_mode == 0:
 			if Input.is_action_pressed(controls.CROUCH) and state != "sprinting":
 				if state != "crouching":
-					enter_crouch_state()
+					enter_crouch_state.rpc()
 			elif state == "crouching" and !$CrouchCeilingDetection.is_colliding():
-				enter_normal_state()
+				enter_normal_state.rpc()
 		elif crouch_mode == 1:
 			if Input.is_action_just_pressed(controls.CROUCH):
 				match state:
 					"normal":
-						enter_crouch_state()
+						enter_crouch_state.rpc()
 					"crouching":
 						if !$CrouchCeilingDetection.is_colliding():
-							enter_normal_state()
+							enter_normal_state.rpc()
 
 
 # Any enter state function should only be called once when you want to enter that state, not every frame.
+@rpc("call_local")
 func enter_normal_state():
 	#print("entering normal state")
 	var prev_state = state
@@ -352,12 +363,14 @@ func enter_normal_state():
 	state = "normal"
 	speed = base_speed
 
+@rpc("call_local")
 func enter_crouch_state():
 	#print("entering crouch state")
 	state = "crouching"
 	speed = crouch_speed
 	CROUCH_ANIMATION.play("crouch")
 
+@rpc("call_local")
 func enter_sprint_state():
 	#print("entering sprint state")
 	var prev_state = state
@@ -472,9 +485,11 @@ func change_reticle(reticle): # Yup, this function is kinda strange
 
 func update_camera_fov():
 	if state == "sprinting":
-		CAMERA.fov = lerp(CAMERA.fov, 85.0, 0.3)
+		pass
+		#CAMERA.fov = lerp(CAMERA.fov, 85.0, 0.3)
 	else:
-		CAMERA.fov = lerp(CAMERA.fov, 75.0, 0.3)
+		pass
+		#CAMERA.fov = lerp(CAMERA.fov, 75.0, 0.3)
 
 func handle_pausing():
 	if Input.is_action_just_pressed(controls.PAUSE):
@@ -487,4 +502,18 @@ func handle_pausing():
 				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 				#get_tree().paused = false
 
+#endregion
+
+#region Player Functions
+func _enter_tree() -> void:
+	set_multiplayer_authority(int(str(name)))
+
+func get_name_tag() -> Label3D :
+	return get_node("Head/NameTag")
+func get_cam_spot() -> Marker3D :
+	return get_node("Head/CamSpot")
+func get_hand_spot() -> Marker3D :
+	return get_node("Head/CamSpot/InteractionRaycast/Hand")
+func get_cam() -> PhantomCamera3D :
+	return get_node("Head/Maincam")
 #endregion

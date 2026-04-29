@@ -4,10 +4,13 @@
 [ext_resource type="ArrayMesh" uid="uid://c2fe4qydy2err" path="res://Models/Player.obj" id="2_gv6je"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_qaoyu"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_gv6je"]
+[ext_resource type="Script" uid="uid://gyaonerkw6lo" path="res://Scripts/hurtbox.gd" id="3_q62an"]
 [ext_resource type="Script" uid="uid://dgfl3skp075ft" path="res://addons/fpc/EditorModule.gd" id="3_v3ckk"]
 [ext_resource type="Script" uid="uid://u5u7xxlvmcxx" path="res://addons/fpc/debug.gd" id="3_x1wcc"]
+[ext_resource type="PackedScene" uid="uid://de55exyv4kfso" path="res://Systems/Interaction/interaction_controller.tscn" id="7_4fv23"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uy03j"]
+resource_local_to_scene = true
 
 [sub_resource type="Animation" id="Animation_j8cx7"]
 resource_name = "RESET"
@@ -22,7 +25,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 1, 0)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -72,6 +75,18 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector3(1.19, 1.19, 1.19)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Hurtbox/CollisionShape3D:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.6653692, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_5ec5e"]
 resource_name = "crouch"
@@ -86,7 +101,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, -0.22037089, 0), Vector3(0, 0.032820463, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -136,6 +151,18 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector3(1.19, 1.19, 1.19), Vector3(1.19, 1.19, 1.19), Vector3(1.19, 0.84, 1.19)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Hurtbox/CollisionShape3D:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.41924548, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5e5t5"]
 _data = {
@@ -153,7 +180,7 @@ loop_mode = 1
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Camera:position:y")
+tracks/0/path = NodePath("Maincam:position:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -164,7 +191,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Camera:position:x")
+tracks/1/path = NodePath("Maincam:position:x")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -180,7 +207,7 @@ loop_mode = 1
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Camera:position:y")
+tracks/0/path = NodePath("Maincam:position:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -191,7 +218,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Camera:position:x")
+tracks/1/path = NodePath("Maincam:position:x")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -207,7 +234,7 @@ loop_mode = 1
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Camera:position:y")
+tracks/0/path = NodePath("Maincam:position:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -218,7 +245,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Camera:position:x")
+tracks/1/path = NodePath("Maincam:position:x")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -239,7 +266,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Camera:position")
+tracks/0/path = NodePath("Maincam:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -251,7 +278,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Camera:rotation")
+tracks/1/path = NodePath("Maincam:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -267,7 +294,7 @@ length = 3.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Camera:rotation")
+tracks/0/path = NodePath("Maincam:rotation")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -283,7 +310,7 @@ length = 1.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Camera:position")
+tracks/0/path = NodePath("Maincam:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -295,7 +322,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Camera:rotation")
+tracks/1/path = NodePath("Maincam:rotation")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -311,7 +338,7 @@ length = 1.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Camera:position")
+tracks/0/path = NodePath("Maincam:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -323,7 +350,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Camera:rotation")
+tracks/1/path = NodePath("Maincam:rotation")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -339,7 +366,7 @@ length = 1.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Camera:position")
+tracks/0/path = NodePath("Maincam:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -351,7 +378,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Camera:rotation")
+tracks/1/path = NodePath("Maincam:rotation")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -378,19 +405,30 @@ MarginContainer/constants/margin_top = 10
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_k4wwl"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_q62an"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Mesh:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
 [node name="Character" type="CharacterBody3D" unique_id=1656167916 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
 script = ExtResource("1_0t4e8")
 default_reticle = "res://addons/fpc/reticles/reticle_1.tscn"
 HEAD = NodePath("Head")
-CAMERA = NodePath("Head/Camera")
+CAMERA = NodePath("Head/Maincam")
 HEADBOB_ANIMATION = NodePath("Head/HeadbobAnimation")
 JUMP_ANIMATION = NodePath("Head/JumpAnimation")
 CROUCH_ANIMATION = NodePath("CrouchAnimation")
 COLLISION_MESH = NodePath("Collision")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1919542885]
-transform = Transform3D(-1.19, 0, -1.7968502e-07, 0, 1.19, 0, 1.7968502e-07, 0, -1.19, 0, 1, 0)
+transform = Transform3D(-1.19, 0, -1.7968502e-07, 0, 1.19, 0, 1.7968502e-07, 0, -1.19, 0, 0, 0)
 mesh = ExtResource("2_gv6je")
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1392182959]
@@ -398,13 +436,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_uy03j")
 
 [node name="Hurtbox" type="Area3D" parent="." unique_id=1219879523]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08118206, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32941848, 0)
 collision_layer = 132
 collision_mask = 128
 monitorable = false
+script = ExtResource("3_q62an")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1088722030]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6653692, 0)
 shape = SubResource("CapsuleShape3D_uy03j")
 
 [node name="CrouchAnimation" type="AnimationPlayer" parent="." unique_id=2146621399]
@@ -413,7 +452,7 @@ libraries/ = SubResource("AnimationLibrary_5e5t5")
 [node name="Head" type="Node3D" parent="." unique_id=2028612432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
-[node name="Camera" type="Node3D" parent="Head" unique_id=2139988393]
+[node name="Maincam" type="Node3D" parent="Head" unique_id=2139988393]
 script = ExtResource("2_qaoyu")
 tween_resource = SubResource("Resource_qaoyu")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
@@ -425,6 +464,21 @@ blend_times = [&"RESET", &"RESET", 0.5, &"RESET", &"walk", 0.5, &"walk", &"RESET
 [node name="JumpAnimation" type="AnimationPlayer" parent="Head" unique_id=211618055]
 libraries/ = SubResource("AnimationLibrary_qeg5r")
 speed_scale = 4.0
+
+[node name="CamSpot" type="Marker3D" parent="Head" unique_id=1020279491]
+
+[node name="InteractionRaycast" type="RayCast3D" parent="Head/CamSpot" unique_id=1158291895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07060397, -0.16205311)
+target_position = Vector3(0, 0, -2)
+collision_mask = 3
+
+[node name="Hand" type="Marker3D" parent="Head/CamSpot/InteractionRaycast" unique_id=876639822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.9976974)
+
+[node name="NameTag" type="Label3D" parent="Head" unique_id=951322796]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.62004495, -0.065757126)
+text = "Employee"
+outline_size = 0
 
 [node name="UserInterface" type="Control" parent="." unique_id=93637387]
 layout_mode = 3
@@ -458,3 +512,8 @@ target_position = Vector3(0, 0.5, 0)
 
 [node name="EditorModule" type="Node" parent="." unique_id=1450155549]
 script = ExtResource("3_v3ckk")
+
+[node name="InteractionController" parent="." unique_id=1160296632 instance=ExtResource("7_4fv23")]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1126417823]
+replication_config = SubResource("SceneReplicationConfig_q62an")

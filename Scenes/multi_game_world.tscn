@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://cga4k3ntnmxxy"]
 
 [ext_resource type="Script" uid="uid://bdpxgeibimxx2" path="res://Scenes/multi_game_world.gd" id="1_ppy86"]
-[ext_resource type="PackedScene" uid="uid://lnp1o3ihto5o" path="res://Scenes/Entities/player.tscn" id="2_hbhao"]
+[ext_resource type="PackedScene" uid="uid://cc1m2a1obsyn4" path="res://addons/fpc/character.tscn" id="2_m2fjf"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_ebjqc"]
 [ext_resource type="PackedScene" uid="uid://iw4ks8imav11" path="res://Scenes/Entities/vr_player.tscn" id="3_ladv5"]
 [ext_resource type="PackedScene" uid="uid://bobxhvdbpgen0" path="res://Scenes/Entities/Objects/Scrap/scrap.tscn" id="4_7ogij"]
-[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_ajpd7"]
-[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_5dxw8"]
 [ext_resource type="PackedScene" uid="uid://15clcyvyd5id" path="res://Scenes/map_generation_base.tscn" id="7_j7rg4"]
 [ext_resource type="PackedScene" uid="uid://b1pe82ni6o681" path="res://WashingMachine(Temp)/enemy_washing_machine.tscn" id="8_ladv5"]
 [ext_resource type="Script" uid="uid://ltw2su1m6e7b" path="res://WashingMachine(Temp)/New Scripts/AStar/PathFinder.gd" id="9_7v11r"]
@@ -14,9 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://r7i1cyqqyldh" path="res://Models/ringed_gas_giant_planet.png" id="11_h68m6"]
 [ext_resource type="Script" uid="uid://bsrxr2bohng8c" path="res://WashingMachine(Temp)/New Scripts/SpawnEnemy.gd" id="12_wvfaa"]
 [ext_resource type="Script" uid="uid://ditxxu78evyd4" path="res://Scripts/QuestTrackin.gd" id="14_m2fjf"]
-
-[sub_resource type="Resource" id="Resource_ppy86"]
-script = ExtResource("5_5dxw8")
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_wvfaa"]
 panorama = ExtResource("11_h68m6")
@@ -31,13 +26,12 @@ sky = SubResource("Sky_hm4tt")
 [sub_resource type="BoxShape3D" id="BoxShape3D_u3p3p"]
 size = Vector3(10, 4, 10)
 
-[node name="GameWorld" type="Node3D" unique_id=1446482818 node_paths=PackedStringArray("player_spawner", "main_cam", "spawns")]
+[node name="GameWorld" type="Node3D" unique_id=1446482818 node_paths=PackedStringArray("player_spawner", "spawns")]
 script = ExtResource("1_ppy86")
-player_scene = ExtResource("2_hbhao")
+player_scene = ExtResource("2_m2fjf")
 player_vr_scene = ExtResource("3_ladv5")
 player_spawner = NodePath("OnlineEntities/PlayerSpawner")
 enemy_scene = ExtResource("8_ladv5")
-main_cam = NodePath("MainPCam")
 spawns = [NodePath("SpawnLocations/Marker3D"), NodePath("SpawnLocations/Marker3D2"), NodePath("SpawnLocations/Marker3D3"), NodePath("SpawnLocations/Marker3D4"), NodePath("SpawnLocations/Marker3D5"), NodePath("SpawnLocations/Marker3D6"), NodePath("SpawnLocations/Marker3D7")]
 
 [node name="OnlineEntities" type="Node3D" parent="." unique_id=629921224]
@@ -49,25 +43,25 @@ spawn_path = NodePath("..")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22241783, 0)
 
 [node name="Marker3D" type="Marker3D" parent="SpawnLocations" unique_id=1440420711]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4054308, 0.0639309, -1.4261537)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4054308, 0.0639309, -2.1706047)
 
 [node name="Marker3D2" type="Marker3D" parent="SpawnLocations" unique_id=1144398853]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0828905, 0.08046583, -1.0412455)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0828905, 0.08046582, -1.9445717)
 
 [node name="Marker3D3" type="Marker3D" parent="SpawnLocations" unique_id=294068417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0828905, 0.08046583, 0.51879907)
 
 [node name="Marker3D4" type="Marker3D" parent="SpawnLocations" unique_id=197252440]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0828905, 0.08046583, 1.8309879)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7850094, 0.08046582, 1.8309879)
 
 [node name="Marker3D5" type="Marker3D" parent="SpawnLocations" unique_id=1172404204]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32062864, 0.08046583, 1.8309879)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92078936, 0.08046582, 1.8309879)
 
 [node name="Marker3D6" type="Marker3D" parent="SpawnLocations" unique_id=2007521968]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8977052, 0.08046583, 1.8309879)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1528777, 0.08046582, 1.8309879)
 
 [node name="Marker3D7" type="Marker3D" parent="SpawnLocations" unique_id=152539420]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8977052, 0.08046583, 0.05333996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5718726, 0.08046582, -0.44551682)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2121642309]
 transform = Transform3D(1, 0, 0, 0, -0.612907, 0.79015505, 0, -0.79015505, -0.612907, 0, 0, 0)
@@ -76,14 +70,6 @@ shadow_blur = 10.0
 
 [node name="Scrap" parent="." unique_id=1842436542 instance=ExtResource("4_7ogij")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0149012, 0.7413883, 2.4164128)
-
-[node name="MainPCam" type="Node3D" parent="." unique_id=1725866191]
-top_level = true
-script = ExtResource("4_ajpd7")
-follow_mode = 1
-look_at_mode = 1
-tween_resource = SubResource("Resource_ppy86")
-metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Maincam" type="Camera3D" parent="." unique_id=1190607283]
 current = true
