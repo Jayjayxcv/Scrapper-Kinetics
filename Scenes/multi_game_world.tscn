@@ -101,6 +101,7 @@ prefab = ExtResource("8_ladv5")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=1843218664 node_paths=PackedStringArray("label")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.089990854, 1.8878121, -3.5442586)
+visible = false
 pixel_size = 0.03
 text = "Test"
 script = ExtResource("14_m2fjf")

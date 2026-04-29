@@ -28,6 +28,7 @@ func _ready() -> void:
 	GameManager.rooms_generated.connect(_initialize_scoreing)
 	
 func _initialize_scoreing() -> void:
+	show()
 	for tracker: quest_tracker in get_tree().get_nodes_in_group("task"):
 		tracker.state_changed.connect(_refresh)
 
