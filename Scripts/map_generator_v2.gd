@@ -164,9 +164,9 @@ func main_generation() -> void:
 		if iteration > max_iterations:
 			push_warning("Map generation hit max iterations! Required rooms placed: ", placed_required.size(), "/", requiredRooms.size())
 			break
-		print("\nLoop count: ", iteration)
-		print("Current rooms: ", rooms, " / ", goal_rooms)
-		print("Available doors: ", doors.size())
+		#print("\nLoop count: ", iteration)
+		#print("Current rooms: ", rooms, " / ", goal_rooms)
+		#print("Available doors: ", doors.size())
 		
 		if doors.size() == 0:
 			break
@@ -192,7 +192,7 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 	var rooms_to_try: Array[PackedScene] = build_room_pool(door_type).duplicate()
 	
 	while rooms_to_try.size() > 0:
-		print("Rooms to try: ", rooms_to_try.size())
+		#print("Rooms to try: ", rooms_to_try.size())
 		
 		var fits: bool = true
 		
@@ -201,7 +201,7 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 		instance = prefab.instantiate() as RoomSegment
 		add_child(instance)
 		instance.global_transform = door_transform
-		print("Room placed at: ", instance.global_transform.origin)
+		#print("Room placed at: ", instance.global_transform.origin)
 		
 		var needed_cells: Array[Vector3i] = []
 		var test_walls: Array[Vector3i] = []
@@ -214,10 +214,10 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 			needed_cells.append(grid_pos)
 		for cell in needed_cells:
 			if grid_map.has(cell):
-				print("Room overlap at: ", cell)
+				#print("Room overlap at: ", cell)
 				fits = false
 			if cell.x < 0:
-				print("Room outside map at: ", cell)
+				#print("Room outside map at: ", cell)
 				fits = false
 		
 		# Check if walls in the new room would cover an existing door
@@ -227,7 +227,7 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 		for existing_door in doors:
 			var existing_door_pos: Vector3i = transform3d_to_vector3i(existing_door["transform"] as Transform3D)
 			if test_walls.has(existing_door_pos):
-				print("Wall covers door at: ", existing_door_pos)
+				#print("Wall covers door at: ", existing_door_pos)
 				fits = false
 		
 		# Check if doors in the new room would be covered by an existing wall
@@ -237,10 +237,10 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 			test_doors.append(grid_pos)
 		for test_door_pos in test_doors:
 			if walls.has(test_door_pos):
-				print("Door blocked by wall at: ", test_door_pos)
+				#print("Door blocked by wall at: ", test_door_pos)
 				fits = false
 			if exteriors.has(test_door_pos):
-				print("Door blocked by exterior at: ", test_door_pos)
+				#print("Door blocked by exterior at: ", test_door_pos)
 				fits = false
 				
 		# Check if room has exteriors, and if it does if they fits
@@ -250,7 +250,7 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 		for existing_door in doors:
 			var existing_door_pos: Vector3i = transform3d_to_vector3i(existing_door["transform"] as Transform3D)
 			if test_exteriors.has(existing_door_pos):
-				print("exterior covers door at: ", existing_door_pos)
+				#print("exterior covers door at: ", existing_door_pos)
 				fits = false
 		
 		
@@ -288,7 +288,7 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 					for existing_door in doors:
 						var existing_door_pos: Vector3i = transform3d_to_vector3i(existing_door["transform"] as Transform3D)
 						if test_exteriors.has(existing_door_pos):
-							print("exterior covers door at: ", existing_door_pos)
+							#print("exterior covers door at: ", existing_door_pos)
 							fits = false
 					
 					for b in x.get_exterior():
