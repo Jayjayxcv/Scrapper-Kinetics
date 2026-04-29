@@ -34,7 +34,7 @@ mesh = SubResource("BoxMesh_kbn6g")
 shape = SubResource("BoxShape3D_rc8eh")
 
 [node name="InteractionComponent" parent="." unique_id=864867556 node_paths=PackedStringArray("object_ref") instance=ExtResource("1_2gftf")]
-object_ref = NodePath("")
+object_ref = NodePath("..")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1195217685]
 replication_config = SubResource("SceneReplicationConfig_2gftf")

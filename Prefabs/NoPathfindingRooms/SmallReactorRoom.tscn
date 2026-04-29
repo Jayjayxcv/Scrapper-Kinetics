@@ -189,87 +189,66 @@ transform = Transform3D(-1, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -1, 0, 5
 
 [node name="Tile1" type="Marker3D" parent="EntranceDoor" unique_id=579930301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
-visible = false
 
 [node name="Tile2" type="Marker3D" parent="EntranceDoor" unique_id=894465783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
-visible = false
 
 [node name="Tile3" type="Marker3D" parent="EntranceDoor" unique_id=1991710618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, 0)
-visible = false
 
 [node name="Tile4" type="Marker3D" parent="EntranceDoor" unique_id=583869379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, 0)
-visible = false
 
 [node name="Tile5" type="Marker3D" parent="EntranceDoor" unique_id=1073170607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -10)
-visible = false
 
 [node name="Tile6" type="Marker3D" parent="EntranceDoor" unique_id=1150611556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -10)
-visible = false
 
 [node name="Tile7" type="Marker3D" parent="EntranceDoor" unique_id=1846007499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, -10)
-visible = false
 
 [node name="Tile8" type="Marker3D" parent="EntranceDoor" unique_id=1395025933]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, -10)
-visible = false
 
 [node name="Wall" type="Marker3D" parent="EntranceDoor" unique_id=1648840812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
-visible = false
 
 [node name="Wall10" type="Marker3D" parent="EntranceDoor" unique_id=620583132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
-visible = false
 
 [node name="Wall11" type="Marker3D" parent="EntranceDoor" unique_id=1769427174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
-visible = false
 
 [node name="Wall2" type="Marker3D" parent="EntranceDoor" unique_id=2123335579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -15)
-visible = false
 
 [node name="Wall3" type="Marker3D" parent="EntranceDoor" unique_id=1343490365]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 5)
-visible = false
 
 [node name="Wall4" type="Marker3D" parent="EntranceDoor" unique_id=1444674287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -15)
-visible = false
 
 [node name="Wall5" type="Marker3D" parent="EntranceDoor" unique_id=1540147856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, 5)
-visible = false
 
 [node name="Wall6" type="Marker3D" parent="EntranceDoor" unique_id=1652226693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, -15)
-visible = false
 
 [node name="Wall7" type="Marker3D" parent="EntranceDoor" unique_id=1321069055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, 5)
-visible = false
 
 [node name="Wall12" type="Marker3D" parent="EntranceDoor" unique_id=1687946255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -10)
-visible = false
 
 [node name="Wall13" type="Marker3D" parent="EntranceDoor" unique_id=1573737805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, -10)
-visible = false
 
 [node name="Wall14" type="Marker3D" parent="EntranceDoor" unique_id=1841203342]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, 0)
-visible = false
 
 [node name="Wall9" type="Marker3D" parent="EntranceDoor" unique_id=803222013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
-visible = false
 
 [node name="PathfindingSetup" type="Node3D" parent="." unique_id=423563390]
 

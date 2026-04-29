@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://d2hudarerla0q" path="res://Scripts/map_generator_v2.gd" id="2_3ayd1"]
 [ext_resource type="PackedScene" uid="uid://k6sve8rxn5ni" path="res://Prefabs/Rooms/room1.tscn" id="3_1is3q"]
 [ext_resource type="PackedScene" uid="uid://csgttcfgk4mn5" path="res://Prefabs/Rooms/room2_1.tscn" id="4_6wqa4"]
+[ext_resource type="PackedScene" uid="uid://wwrh3wjag0m1" path="res://Prefabs/NoPathfindingRooms/SmallReactorRoom.tscn" id="5_1o1ft"]
 [ext_resource type="PackedScene" uid="uid://bf6k3enm2j6aq" path="res://Prefabs/Rooms/room2_2.tscn" id="5_n5rj2"]
 [ext_resource type="PackedScene" uid="uid://cvigrniabifsi" path="res://Prefabs/Rooms/room3_1.tscn" id="6_k2voo"]
 [ext_resource type="PackedScene" uid="uid://cvkl7vh7efgdn" path="res://Prefabs/Rooms/room3_2.tscn" id="7_ve4mt"]
@@ -21,7 +22,6 @@
 [ext_resource type="PackedScene" uid="uid://dfpbd48odkj31" path="res://Prefabs/RedRoom6.tscn" id="17_ic5h3"]
 [ext_resource type="PackedScene" uid="uid://bfgrwtgshv6bt" path="res://Prefabs/redroom6_2.tscn" id="18_yektu"]
 [ext_resource type="PackedScene" uid="uid://kaq777gqfydp" path="res://Prefabs/redroom6_3.tscn" id="19_75h8b"]
-[ext_resource type="PackedScene" uid="uid://wwrh3wjag0m1" path="res://Prefabs/NoPathfindingRooms/SmallReactorRoomTemp.tscn" id="20_1o1ft"]
 [ext_resource type="PackedScene" uid="uid://v6dsccln507i" path="res://Prefabs/NoPathfindingRooms/TunnelCorner.tscn" id="21_otsus"]
 [ext_resource type="Script" uid="uid://bpxf84tn8ulas" path="res://WashingMachine(Temp)/New Scripts/AStar/AStarManager.gd" id="22_102yg"]
 [ext_resource type="PackedScene" uid="uid://cjur4rnlm36g0" path="res://Prefabs/NoPathfindingRooms/TunnelCorner_2.tscn" id="22_ftrpn"]
@@ -65,7 +65,7 @@ map_generator = NodePath("Rooms")
 [node name="Rooms" type="Node3D" parent="." unique_id=148810009 node_paths=PackedStringArray("pathManager", "first_door", "start_walls", "first_cell")]
 script = ExtResource("2_3ayd1")
 pathManager = NodePath("../AStarManager")
-standardRooms = Array[PackedScene]([ExtResource("14_du44r"), ExtResource("15_h5co7"), ExtResource("20_1o1ft"), ExtResource("21_otsus"), ExtResource("22_ftrpn"), ExtResource("23_c600a"), ExtResource("24_vfxdk"), ExtResource("25_eaoyf"), ExtResource("26_sw5h2"), ExtResource("27_tj2d4"), ExtResource("13_1o1ft")])
+standardRooms = Array[PackedScene]([ExtResource("14_du44r"), ExtResource("15_h5co7"), ExtResource("5_1o1ft"), ExtResource("21_otsus"), ExtResource("22_ftrpn"), ExtResource("23_c600a"), ExtResource("24_vfxdk"), ExtResource("25_eaoyf"), ExtResource("26_sw5h2"), ExtResource("27_tj2d4"), ExtResource("13_1o1ft")])
 redRooms = Array[PackedScene]([ExtResource("16_4wn4d"), ExtResource("17_ic5h3"), ExtResource("18_yektu"), ExtResource("19_75h8b")])
 greenRooms = Array[PackedScene]([ExtResource("3_1is3q"), ExtResource("4_6wqa4"), ExtResource("5_n5rj2"), ExtResource("6_k2voo"), ExtResource("7_ve4mt"), ExtResource("8_1cw0n"), ExtResource("9_u1fqi"), ExtResource("2_1e7nr"), ExtResource("10_7pevy"), ExtResource("12_3ayd1"), ExtResource("11_kbvvn")])
 dead_end = ExtResource("13_du44r")
