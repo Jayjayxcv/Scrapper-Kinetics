@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bobxhvdbpgen0"]
 
+[ext_resource type="Script" uid="uid://bfrlpbsqg5lqr" path="res://addons/godot-xr-tools/objects/pickable.gd" id="1_1eoh8"]
 [ext_resource type="PackedScene" uid="uid://dhfbsml2dd3pr" path="res://Systems/Interaction/interaction_component.tscn" id="1_2gftf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1eoh8"]
@@ -19,9 +20,11 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="Scrap" type="RigidBody3D" unique_id=1842436542 groups=["Scrap"]]
-collision_layer = 3
-collision_mask = 3
+[node name="Scrap" type="RigidBody3D" unique_id=741565685 groups=["Scrap"]]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_1eoh8")
+metadata/_custom_type_script = "uid://bfrlpbsqg5lqr"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1701443313]
 material_override = SubResource("StandardMaterial3D_1eoh8")
@@ -31,7 +34,7 @@ mesh = SubResource("BoxMesh_kbn6g")
 shape = SubResource("BoxShape3D_rc8eh")
 
 [node name="InteractionComponent" parent="." unique_id=864867556 node_paths=PackedStringArray("object_ref") instance=ExtResource("1_2gftf")]
-object_ref = NodePath("..")
+object_ref = NodePath("")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1195217685]
 replication_config = SubResource("SceneReplicationConfig_2gftf")

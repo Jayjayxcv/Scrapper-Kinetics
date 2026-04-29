@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://fiul51tsyoop" path="res://addons/godot-xr-tools/functions/function_teleport.tscn" id="3_sd7f7"]
 [ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="5_bdivt"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="5_sd7f7"]
-[ext_resource type="PackedScene" uid="uid://bc7pjw4bcmijy" path="res://Models/Player.fbx" id="6_4cgrc"]
+[ext_resource type="ArrayMesh" uid="uid://c2fe4qydy2err" path="res://Models/Player.obj" id="7_aj5de"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4cgrc"]
 properties/0/path = NodePath(".:position")
@@ -35,6 +35,7 @@ properties/7/spawn = true
 properties/7/replication_mode = 1
 
 [node name="XROrigin3D" type="XROrigin3D" unique_id=1358931505]
+world_scale = 0.9
 
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=1786394034]
 
@@ -67,12 +68,17 @@ laser_length = 1
 
 [node name="PlayerBody" parent="." unique_id=1226751868 instance=ExtResource("5_sd7f7")]
 
-[node name="Player" parent="PlayerBody" unique_id=442495559 instance=ExtResource("6_4cgrc")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
-
-[node name="Label3D" type="Label3D" parent="PlayerBody" unique_id=456442534]
+[node name="NameTag" type="Label3D" parent="PlayerBody" unique_id=456442534]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.5887544, 0)
 text = "Player"
+
+[node name="Mesh" type="MeshInstance3D" parent="PlayerBody" unique_id=796947719]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+mesh = ExtResource("7_aj5de")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="PlayerBody" unique_id=1683093249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7277367, 0)
+omni_range = 6.8606563
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=444058311]
 replication_config = SubResource("SceneReplicationConfig_4cgrc")
