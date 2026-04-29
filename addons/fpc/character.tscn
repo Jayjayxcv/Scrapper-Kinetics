@@ -437,6 +437,11 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 transform = Transform3D(1.19, 0, 0, 0, 1.19, 0, 0, 0, 1.19, 0, 0, 0)
 mesh = ExtResource("2_gv6je")
 
+[node name="NameTag" type="Label3D" parent="Node3D/Mesh" unique_id=951322796]
+transform = Transform3D(0.8403361, 0, 0, 0, 0.8403361, 0, 0, 0, 0.8403361, 0, 1.782, 0)
+text = "Employee"
+outline_size = 0
+
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1392182959]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_uy03j")
@@ -480,11 +485,6 @@ collision_mask = 3
 
 [node name="Hand" type="Marker3D" parent="Head/CamSpot/InteractionRaycast" unique_id=876639822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.9976974)
-
-[node name="NameTag" type="Label3D" parent="Head" unique_id=951322796]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.62004495, -0.065757126)
-text = "Employee"
-outline_size = 0
 
 [node name="UserInterface" type="Control" parent="." unique_id=93637387]
 layout_mode = 3
