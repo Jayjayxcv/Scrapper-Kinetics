@@ -40,8 +40,9 @@ var attackTurning: bool = false
 func _ready() -> void:
 	for i in AStar.get_point_ids():
 		roamNodes.add_point(i, AStar.get_point_position(i))
-	begin = true
-	print("begin")
+	if (multiplayer.is_server()) :
+		begin = true
+		print("begin")
 
 func _process(delta: float) -> void:
 	if !is_on_floor():
