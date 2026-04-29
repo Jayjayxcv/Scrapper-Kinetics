@@ -1,102 +1,64 @@
-class_name ScoreManager extends Area3D
+# quest_tracker.gd
+class_name quest_tracker extends Area3D
 
-@export var quest_name: String = "Scrap Collection Task"
-@export var scrap_nodes: Array[NodePath] = []
+@export var quest_text_find: String = "Find the scrap"
+@export var quest_text_collect: String = "Collect the scrap"
+@export var quest_text_complete: String = "Quest completed"
+@export var scrap: Node3D
+
+signal state_changed
 
 enum QuestState { FIND, COLLECT, COMPLETE }
-
 var state: QuestState = QuestState.FIND
-var tracked_scraps: Array[Node3D] = []
-var start_zone: Area3D = null
 
-static var all_trackers: Array = [] # should hold all active quest trackers
+var start_zone: Area3D = null
+var player_inside: bool = false
 
 func _ready() -> void:
-	all_trackers.append(self)
+	add_to_group("task")
 
-	for path in scrap_nodes:
-		var node: Node = get_node_or_null(path)
-		if node:
-			tracked_scraps.append(node)
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
 
-	# Find the start zone somewhere in the scene
 	start_zone = _find_start_zone()
 	if start_zone:
 		start_zone.body_entered.connect(_on_start_zone_body_entered)
 
-	# Listen for scrap entering *this* area (the pickup zone)
-	body_entered.connect(_on_body_entered)
-
-	_update_display()
-
-func _exit_tree() -> void:
-	all_trackers.erase(self)
-
-# --- Signal handlers ---
-
 func _on_body_entered(body: Node3D) -> void:
-	if state != QuestState.FIND:
-		return
-	if body in tracked_scraps:
-		state = QuestState.COLLECT
-		_update_display()
+	if body.is_in_group("Player"):
+		player_inside = true
+		print("Player enters region")
+		if state == QuestState.FIND:
+			print("Player finding region recognized")
+			state = QuestState.COLLECT
+			state_changed.emit()
+
+func _on_body_exited(body: Node3D) -> void:
+	if body.is_in_group("Player"):
+		player_inside = false
 
 func _on_start_zone_body_entered(body: Node3D) -> void:
-	if state != QuestState.COLLECT:
-		return
-	if body in tracked_scraps:
+	if state == QuestState.COLLECT and body == scrap:
+		print("Scrap collection recognized")
 		state = QuestState.COMPLETE
-		_update_display()
-
-# --- Helpers ---
+		state_changed.emit()
 
 func _find_start_zone() -> Area3D:
 	var nodes: Array[Node] = get_tree().get_nodes_in_group("Start")
 	if nodes.size() > 0 and nodes[0] is Area3D:
 		return nodes[0] as Area3D
-	push_warning(quest_name + ": No Area3D found in group 'Start'")
+	push_warning("No Area3D found in group 'Start'")
 	return null
 
 func get_quest_text() -> String:
 	match state:
 		QuestState.FIND:
-			return quest_name + ": Find the scrap"
+			return quest_text_find
 		QuestState.COLLECT:
-			return quest_name + ": Collect the scrap"
+			return quest_text_collect
 		QuestState.COMPLETE:
-			return quest_name + ": Complete"
+			return quest_text_complete
 	return ""
-
-func is_complete() -> bool:
-	return state == QuestState.COMPLETE
-
-func _update_display() -> void:
-	print(get_quest_text())
-
-# --- Static API for the player / UI to use ---
-
-static func get_all_quest_summaries() -> Array[String]:
-	var summaries: Array[String] = []
-	for tracker: ScoreManager in all_trackers:
-		if is_instance_valid(tracker):
-			summaries.append(tracker.get_quest_text())
-	return summaries
-
-static func are_all_complete() -> bool:
-	for tracker: ScoreManager in all_trackers:
-		if is_instance_valid(tracker) and not tracker.is_complete():
-			return false
-	return true
-
-
-
-
-
-
-
-
-
-
 
 
 

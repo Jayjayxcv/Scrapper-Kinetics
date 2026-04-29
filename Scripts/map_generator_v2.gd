@@ -12,12 +12,14 @@ var nextDoorPos: Vector3
 @export var blueRooms: Array[PackedScene] = []
 
 @export var dead_end: PackedScene # dead end, not permanent
+@export var space_tile: PackedScene
 @export var closing_rooms: Array[PackedScene] = []
 @export var first_door: Marker3D
 @export var start_walls: Array[Marker3D]
 
 var doors: Array[Dictionary] = [] # Dictionary are: { "transform": Transform3D, "type": String } temporary types are: "standard", "red", "green", "blue"
 var walls: Array[Vector3i] = [] # not all walls, just exposed ones
+var exteriors: Array[Vector3i] = [] 
 
 @export var goal_rooms: int = 10 # how many rooms the map should have
 var rooms: int = 2 # counts rooms that will be placed but aren't yet
@@ -203,6 +205,7 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 		var needed_cells: Array[Vector3i] = []
 		var test_walls: Array[Vector3i] = []
 		var test_doors: Array[Vector3i] = []
+		var test_exteriors: Array[Vector3i] = []
 		
 		# Check if cells in the new room would overlap
 		for cell in instance.get_cells():
@@ -211,6 +214,9 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 		for cell in needed_cells:
 			if grid_map.has(cell):
 				print("Room overlap at: ", cell)
+				fits = false
+			if cell.x < 0:
+				print("Room outside map at: ", cell)
 				fits = false
 		
 		# Check if walls in the new room would cover an existing door
@@ -232,6 +238,67 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 			if walls.has(test_door_pos):
 				print("Door blocked by wall at: ", test_door_pos)
 				fits = false
+			if exteriors.has(test_door_pos):
+				print("Door blocked by exterior at: ", test_door_pos)
+				fits = false
+				
+		# Check if room has exteriors, and if it does if they fits
+		for exterior in instance.get_exterior():
+			grid_pos = marker3d_to_vector3i(exterior)
+			test_exteriors.append(grid_pos)
+		for existing_door in doors:
+			var existing_door_pos: Vector3i = transform3d_to_vector3i(existing_door["transform"] as Transform3D)
+			if test_exteriors.has(existing_door_pos):
+				print("exterior covers door at: ", existing_door_pos)
+				fits = false
+		
+		
+		# Check if room has -x facing exteriors, and if it does if they have acces to the exterior
+		var reachExterior: bool = false
+		var openSegment: Array[RoomSegment]
+		needed_cells = []
+		test_exteriors = []
+		for exterior in instance.get_exterior():
+			if is_facing_neg_x(exterior):
+				while !reachExterior:
+					var nextExt: Marker3D = exterior
+					openSegment.append(space_tile.instantiate() as RoomSegment)
+					var x: RoomSegment = openSegment.back()
+					add_child(x)
+					openSegment.back().global_transform = exterior.global_transform
+					print("Room placed at: ", openSegment.back().global_transform.origin)
+					
+					for cell in x.get_cells():
+						grid_pos = marker3d_to_vector3i(cell)
+						needed_cells.append(grid_pos)
+					for cell in needed_cells:
+						if grid_map.has(cell):
+							print("Room overlap at: ", cell)
+							fits = false
+						if cell.x < 0:
+							print("Made it outside map at: ", cell)
+							reachExterior = true
+							break
+							
+					# Check if room has exteriors, and if it does if they fits
+					for exteriorB in x.get_exterior():
+						grid_pos = marker3d_to_vector3i(exteriorB)
+						test_exteriors.append(grid_pos)
+					for existing_door in doors:
+						var existing_door_pos: Vector3i = transform3d_to_vector3i(existing_door["transform"] as Transform3D)
+						if test_exteriors.has(existing_door_pos):
+							print("exterior covers door at: ", existing_door_pos)
+							fits = false
+					
+					for b in x.get_exterior():
+						if is_facing_neg_x(b):
+							nextExt = b
+					
+					if !fits:
+						break
+			if !fits:
+				break
+					
 		
 		# Place the room in the scene
 		if fits:
@@ -260,6 +327,12 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 				grid_map.append(grid_pos)
 				print("New cell at: ", grid_pos)
 			print("Added ", instance.get_cells().size(), " cells. Total cells: ", grid_map.size())
+			
+			# Add new room cells to permanent cells
+			for cell in needed_cells:
+				grid_map.append(cell)
+				print("New cell at: ", cell)
+			print("Added ", needed_cells.size(), " cells. Total cells: ", grid_map.size())
 			
 			# Add new exit doors to, and remove paired exit doors from, doors list
 			for exit_data: Dictionary in instance.get_exits():
@@ -302,6 +375,22 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 						i += 1
 				if is_new:
 					walls.append(new_wall_pos)
+			
+			# Add new exposed exteriors, remove covered exteriors
+			for x in test_exteriors:
+				var is_new: bool = true
+				var new_wall_pos: Vector3i = x
+				var i: int = 0
+				while i < walls.size():
+					if new_wall_pos == walls[i]:
+						walls.remove_at(i)
+						is_new = false
+						break
+					else:
+						i += 1
+				if is_new:
+					walls.append(new_wall_pos)
+					
 			return
 		else:
 			instance.queue_free()
@@ -464,7 +553,18 @@ func transform3d_to_vector3i(a: Transform3D) -> Vector3i:
 func _process(_delta: float) -> void:
 	pass
 
-
+func is_facing_neg_x(marker: Marker3D) -> bool:
+	# Get the marker's forward direction in world space
+	var forward: Vector3 = -marker.global_transform.basis.z
+	
+	# Round to nearest cardinal direction
+	var dir: Vector3i = Vector3i(
+		int(round(forward.x) as float),
+		int(round(forward.y) as float),
+		int(round(forward.z) as float)
+	)
+	
+	return dir == Vector3i(-1, 0, 0)
 
 
 

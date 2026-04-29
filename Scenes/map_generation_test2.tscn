@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dbimrxmd3v27t"]
+
+[ext_resource type="Script" uid="uid://dcc3kawhl13u5" path="res://Scenes/map_generation_scene_test.gd" id="1_k7swf"]
+[ext_resource type="Script" uid="uid://dpk63fmakhhei" path="res://Scenes/camera_3d.gd" id="2_kmmwb"]
+[ext_resource type="Script" uid="uid://ltw2su1m6e7b" path="res://WashingMachine(Temp)/New Scripts/AStar/PathFinder.gd" id="3_uhjkn"]
+[ext_resource type="Script" uid="uid://dkreek4q7f637" path="res://WashingMachine(Temp)/New Scripts/AStar/LineRender.gd" id="4_4sb5y"]
+[ext_resource type="PackedScene" uid="uid://15clcyvyd5id" path="res://Scenes/map_generation_base.tscn" id="5_7318y"]
+
+[node name="MapGenerationScene" type="Node3D" unique_id=2004740745]
+script = ExtResource("1_k7swf")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=959536550]
+transform = Transform3D(0.7071068, 0.5, -0.5, 0, 0.7071068, 0.70710677, 0.7071068, -0.5, 0.5, -40.17114, 46.452988, 34.280197)
+script = ExtResource("2_kmmwb")
+moveSpeed = 20.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1665765705]
+transform = Transform3D(1, 0, 0, 0, 0.07887669, 0.9968844, 0, -0.9968844, 0.07887669, 0, 6.392145, 0)
+
+[node name="PathFinder" type="Node" parent="." unique_id=1301669722 node_paths=PackedStringArray("line")]
+script = ExtResource("3_uhjkn")
+line = NodePath("Line")
+
+[node name="Line" type="Node" parent="PathFinder" unique_id=1688956593]
+script = ExtResource("4_4sb5y")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=781268947]
+offset_left = 19.0
+offset_top = 22.0
+offset_right = 370.0
+offset_bottom = 332.0
+text = "LMB - Show Nodes
+RMB - Generate Random Path"
+
+[node name="MapGenerationScene" parent="." unique_id=477443612 instance=ExtResource("5_7318y")]

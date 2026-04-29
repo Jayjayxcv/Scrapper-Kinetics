@@ -30,6 +30,11 @@ func get_cells() -> Array[Marker3D]:
 
 func get_walls() -> Array[Marker3D]:
 	return walls
+
+@export var exteriors: Array[Marker3D] = []
+
+func get_exterior() -> Array[Marker3D]:
+	return exteriors
 	
 @export var pair_room: PackedScene
 
