@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://b2jqkjckwsrx7"]
+[gd_scene format=3 uid="uid://bjfwp0ecpan7b"]
 
-[ext_resource type="PackedScene" uid="uid://cad8nr6php40s" path="res://Scenes/Entities/Objects/sliding_door.tscn" id="1_6m1jr"]
-[ext_resource type="Script" uid="uid://dx43c736erlwp" path="res://Scripts/ButtonCompletion.gd" id="1_8xbuw"]
-[ext_resource type="Script" uid="uid://5fqip8tj40fa" path="res://Scripts/Interact.gd" id="2_8xbuw"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/Objects/sliding_door.tscn" id="1_6m1jr"]
+[ext_resource type="Script" path="res://Scripts/ButtonCompletion.gd" id="1_8xbuw"]
+[ext_resource type="Script" path="res://Scripts/Interact.gd" id="2_8xbuw"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_wbs2y"]
 

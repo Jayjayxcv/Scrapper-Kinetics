@@ -155,6 +155,12 @@ size = Vector3(0.9473877, 3, 10)
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("RotationPivot:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
 
 [node name="Enemy_WashingMachine" type="CharacterBody3D" unique_id=1184844013 node_paths=PackedStringArray("pathf", "sight", "attack", "Animation_Controller", "collider")]
 script = ExtResource("1_orhkd")
@@ -172,7 +178,7 @@ shape = SubResource("BoxShape3D_jv3sa")
 
 [node name="BeehaveTree" type="Node" parent="." unique_id=1516861614 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("8_i6n22")
-blackboard = NodePath("@Node@61359")
+blackboard = NodePath("@Node@78507")
 actor = NodePath("..")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 
