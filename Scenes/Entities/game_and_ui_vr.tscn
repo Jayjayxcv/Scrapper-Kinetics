@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bi6y0tbv3k4kk"]
+
+[ext_resource type="PackedScene" uid="uid://jyxaqp2eiogp" path="res://Scenes/game_and_ui_final.tscn" id="1_rwfmr"]
+[ext_resource type="PackedScene" uid="uid://clc5dre31iskm" path="res://addons/godot-xr-tools/xr/start_xr.tscn" id="2_x1t1p"]
+[ext_resource type="PackedScene" uid="uid://iw4ks8imav11" path="res://Scenes/Entities/vr_player.tscn" id="3_x1t1p"]
+[ext_resource type="Script" uid="uid://f34cnurmlelg" path="res://Scenes/Entities/vr_player.gd" id="4_32com"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="5_2r035"]
+[ext_resource type="PackedScene" uid="uid://yhds1tlu64fa" path="res://Scenes/lobby_ui.tscn" id="6_kl882"]
+[ext_resource type="Script" uid="uid://phmvrwkudp7u" path="res://addons/godot-xr-tools/objects/keyboard/virtual_keyboard_2d.gd" id="8_o45yi"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_wgin2"]
+resource_local_to_scene = true
+size = Vector2(3, 2)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_o45yi"]
+viewport_path = NodePath("GameWorld/VrStuff/Viewport2Din3D/Viewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sle5k"]
+transparency = 1
+cull_mode = 2
+albedo_texture = SubResource("ViewportTexture_o45yi")
+texture_filter = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vnqqg"]
+resource_local_to_scene = true
+size = Vector3(3, 2, 0.02)
+
+[node name="GameAndUi" unique_id=1019102727 instance=ExtResource("1_rwfmr")]
+
+[node name="VrCheaker" parent="." index="1" unique_id=1827057816]
+is_vr = true
+
+[node name="XRToolsVirtualKeyboard2D" type="CanvasLayer" parent="." index="3" unique_id=151153367]
+script = ExtResource("8_o45yi")
+metadata/_custom_type_script = "uid://phmvrwkudp7u"
+
+[node name="VrStuff" type="Node3D" parent="GameWorld" parent_id_path=PackedInt32Array(1446482818) index="5" unique_id=1491229058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1266699, 0)
+
+[node name="StartXR" parent="GameWorld/VrStuff" index="0" unique_id=1650837935 instance=ExtResource("2_x1t1p")]
+
+[node name="XROrigin3D" parent="GameWorld/VrStuff" index="1" unique_id=1358931505 instance=ExtResource("3_x1t1p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06539464, -1.0904346, 0.12932897)
+script = ExtResource("4_32com")
+
+[node name="Viewport2Din3D" parent="GameWorld/VrStuff" index="2" unique_id=1928465277 instance=ExtResource("5_2r035")]
+transform = Transform3D(-0.99985844, 0, 0.01682408, 0, 1, 0, -0.01682408, 0, -0.99985844, 0, 0, 3.046661)
+scene = ExtResource("6_kl882")
+viewport_size = Vector2(1920, 1080)
+scene_properties_keys = PackedStringArray("ui.gd")
+
+[node name="Viewport" parent="GameWorld/VrStuff/Viewport2Din3D" index="0" unique_id=573623525]
+size = Vector2i(1920, 1080)
+
+[node name="Screen" parent="GameWorld/VrStuff/Viewport2Din3D" index="1" unique_id=1337008212]
+mesh = SubResource("QuadMesh_wgin2")
+surface_material_override/0 = SubResource("StandardMaterial3D_sle5k")
+
+[node name="Ui" parent="GameWorld/VrStuff/Viewport2Din3D/Screen" index="0" unique_id=1666421763 instance=ExtResource("6_kl882")]
+
+[node name="StaticBody3D" parent="GameWorld/VrStuff/Viewport2Din3D" index="2" unique_id=426758318]
+viewport_size = Vector2(1920, 1080)
+
+[node name="CollisionShape3D" parent="GameWorld/VrStuff/Viewport2Din3D/StaticBody3D" index="0" unique_id=200692686]
+shape = SubResource("BoxShape3D_vnqqg")
+
+[connection signal="child_entered_tree" from="GameWorld/VrStuff/Viewport2Din3D" to="." method="_on_viewport_2_din_3d_child_entered_tree"]
+
+[editable path="Ui"]
+[editable path="GameWorld/VrStuff/Viewport2Din3D"]
+[editable path="GameWorld/VrStuff/Viewport2Din3D/Screen/Ui"]

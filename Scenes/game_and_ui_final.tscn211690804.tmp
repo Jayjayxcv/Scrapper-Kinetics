@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://jyxaqp2eiogp"]
+
+[ext_resource type="Script" uid="uid://bcd4eyo70akl0" path="res://Scenes/game_and_ui.gd" id="1_xuljn"]
+[ext_resource type="PackedScene" uid="uid://cga4k3ntnmxxy" path="res://Scenes/multi_game_world.tscn" id="5_u3701"]
+[ext_resource type="Script" uid="uid://cekoyutl5fu87" path="res://Scenes/ui.gd" id="6_w62au"]
+[ext_resource type="PackedScene" uid="uid://bnj7t2o87d5tm" path="res://Scenes/ui/connection_manager.tscn" id="7_u2l4n"]
+[ext_resource type="PackedScene" uid="uid://ct7dmftfiohku" path="res://Scenes/ui/lobby.tscn" id="8_wed8i"]
+
+[node name="GameAndUi" type="Node" unique_id=1019102727]
+script = ExtResource("1_xuljn")
+
+[node name="Ui" type="CanvasLayer" parent="." unique_id=824518283]
+script = ExtResource("6_w62au")
+
+[node name="ConnectionManager" parent="Ui" unique_id=450805025 instance=ExtResource("7_u2l4n")]
+
+[node name="Lobby" parent="Ui" unique_id=1737114126 node_paths=PackedStringArray("host_controls") instance=ExtResource("8_wed8i")]
+visible = false
+host_controls = []
+
+[node name="GameWorld" parent="." unique_id=1446482818 instance=ExtResource("5_u3701")]
+unique_name_in_owner = true
+
+[connection signal="hosting" from="Ui/ConnectionManager" to="." method="_on_connection_manager_hosting"]
+[connection signal="hosting" from="Ui/ConnectionManager" to="Ui" method="_on_connection_manager_hosting"]
+[connection signal="joining" from="Ui/ConnectionManager" to="Ui" method="_on_connection_manager_joining"]
+[connection signal="quit_game" from="Ui/Lobby" to="Ui" method="_on_lobby_quit_game"]
+[connection signal="started_game" from="Ui/Lobby" to="." method="_on_lobby_started_game"]
+[connection signal="started_game" from="Ui/Lobby" to="Ui" method="_on_lobby_started_game"]

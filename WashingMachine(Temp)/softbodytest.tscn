@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cgw0s660jil5k"]
+
+[ext_resource type="PackedScene" uid="uid://bjxsa3li4j4xv" path="res://WashingMachine(Temp)/ProjectileTest.tscn" id="1_1lm4k"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_wbbld"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_atdt4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1lm4k"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wbbld"]
+
+[node name="softbodytest" type="Node3D" unique_id=1045329368]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1393404626]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=373966184]
+shape = SubResource("WorldBoundaryShape3D_wbbld")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=880806534]
+mesh = SubResource("PlaneMesh_atdt4")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1994840559]
+transform = Transform3D(0.5050857, 0.062283903, -0.8608188, 0.6547276, 0.62220234, 0.4291806, 0.5623346, -0.7803748, 0.27348652, 0, -0.575838, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=898098175]
+shape = SubResource("BoxShape3D_1lm4k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=391149227]
+mesh = SubResource("BoxMesh_wbbld")
+
+[node name="ProjectileTest" parent="." unique_id=1765221785 instance=ExtResource("1_1lm4k")]
+transform = Transform3D(0.25, 0, 0, 0, 0.20925796, -0.13678856, 0, 0.13678856, 0.20925796, 0, 0.5765188, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1636639698]
+transform = Transform3D(1, 0, 0, 0, 0.9879842, 0.15455519, 0, -0.15455519, 0.9879842, 0, 1.1174612, 3.875741)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=167309861]
+transform = Transform3D(0.77207524, 0.02375096, 0.63508725, -0.26360294, 0.92125595, 0.2860089, -0.57828486, -0.38823122, 0.7175397, 4.3241844, 0.609565, 1.2346455)

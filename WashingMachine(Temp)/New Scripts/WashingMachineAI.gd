@@ -1,3 +1,4 @@
+"""
 class_name WashingMachineAI extends CharacterBody3D
 
 @export var pathf: PathFinder
@@ -10,7 +11,7 @@ class_name WashingMachineAI extends CharacterBody3D
 
 @onready var roamNodes: AStar3D = AStar3D.new()
 
-signal generatedRooms
+#signal generatedRooms
 
 var path: PackedVector3Array
 var pathID: int = 0
@@ -25,14 +26,14 @@ var direction: Vector3
 var start: bool = false
 
 # Called when the node enters the scene tree for the first time.
-"""
+
 func _ready() -> void:
 	await get_tree().process_frame
 	for i in AStar.get_point_ids():
 		roamNodes.add_point(i, AStar.get_point_position(i))
 	print("ready")
 	#start = true
-"""
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -70,7 +71,8 @@ func _physics_process(delta: float) -> void:
 	#Turns the model towards the direction of movement
 	var pivot: Node3D = $Model_WashingMachine
 	var look: Vector3 = direction - Vector3(0, direction.y, 0)
-	pivot.look_at(global_position + look, Vector3.UP)
+	if global_position != global_position + look: 
+		pivot.look_at(global_position + look, Vector3.UP)
 	
 	move_and_slide()
 
@@ -107,3 +109,4 @@ func _on_map_generation_scene_generated() -> void:
 		roamNodes.add_point(i, AStar.get_point_position(i))
 	print("ready")
 	start = true
+	"""

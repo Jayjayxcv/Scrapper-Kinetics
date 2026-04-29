@@ -8,6 +8,5 @@
 [node name="PathNodes" type="Node" parent="." unique_id=1303678604]
 script = ExtResource("1_fag5v")
 
-[node name="AStarManager" type="Node" parent="." unique_id=837890177 node_paths=PackedStringArray("room")]
+[node name="AStarManager" type="Node" parent="." unique_id=837890177]
 script = ExtResource("2_bkvx7")
-room = NodePath("../PathNodes")
