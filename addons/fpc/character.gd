@@ -69,7 +69,7 @@ class_name Character
 	}
 @export_subgroup("Controller Specific")
 ## This only affects how the camera is handled, the rest should be covered by adding controller inputs to the existing actions in the Input Map.
-@export var controller_support : bool = false
+@export var controller_support : bool = true
 ## Use the Input Map to map a controller input to an action and add a reference to it to this dictionary to be used in the script.
 @export var controller_controls : Dictionary = {
 	LOOK_LEFT = "look_left",
@@ -466,7 +466,7 @@ func update_debug_menu_per_tick():
 
 
 func _unhandled_input(event : InputEvent):
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED):
 		mouseInput = event.relative
 	# Toggle debug menu
 	elif event is InputEventKey:
