@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cb8syuondw4rx"]
+
+[ext_resource type="Texture2D" uid="uid://cgh8dcl0omill" path="res://Mats/biohazard symbol.png" id="1_jlu41"]
+[ext_resource type="Script" uid="uid://dx6fkpt2ycnlo" path="res://Systems/Interaction/interaction_component.gd" id="2_u10c3"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u10c3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oh12e"]
+albedo_color = Color(0.247228, 0.8235294, 0.27994174, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f8oem"]
+
+[node name="BioRecycleScrap" type="RigidBody3D" unique_id=151920008 groups=["Biohazard_recycle"]]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2017290961]
+transform = Transform3D(0.585, 0, 0, 0, 0.585, 0, 0, 0, 0.585, 0, 0, 0)
+mesh = SubResource("CylinderMesh_u10c3")
+surface_material_override/0 = SubResource("StandardMaterial3D_oh12e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1643079325]
+transform = Transform3D(0.59, 0, 0, 0, 0.59, 0, 0, 0, 0.59, 0, 0, 0)
+shape = SubResource("CylinderShape3D_f8oem")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=433701512]
+transform = Transform3D(0.1, 0, 0, 0, -0.0003036896, 0.09999954, 0, -0.09999954, -0.0003036896, 0, 0.59029496, 0.0027549863)
+texture = ExtResource("1_jlu41")
+
+[node name="InteractionComponent" type="Node" parent="." unique_id=184725701]
+script = ExtResource("2_u10c3")
+metadata/_custom_type_script = "uid://dx6fkpt2ycnlo"
