@@ -16,7 +16,18 @@ extends Label3D
 	#add_child(timer)
 	#_refresh()
 	
+#func _ready() -> void:
+	#for tracker: quest_tracker in get_tree().get_nodes_in_group("task"):
+		#tracker.state_changed.connect(_refresh)
+#
+	#get_tree().node_added.connect(_on_node_added)
+#
+	#_refresh()
+	
 func _ready() -> void:
+	GameManager.rooms_generated.connect(_initialize_scoreing)
+	
+func _initialize_scoreing() -> void:
 	for tracker: quest_tracker in get_tree().get_nodes_in_group("task"):
 		tracker.state_changed.connect(_refresh)
 

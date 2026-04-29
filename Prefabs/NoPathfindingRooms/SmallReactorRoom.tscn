@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://dl5n6pkqsstlk" path="res://WashingMachine(Temp)/New Scripts/AStar/ExitNode.gd" id="4_7bg7y"]
 [ext_resource type="Script" uid="uid://p8d5aa2dfpfo" path="res://WashingMachine(Temp)/New Scripts/AStar/EntranceNode.gd" id="5_owos5"]
 [ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="6_7bg7y"]
+[ext_resource type="Script" uid="uid://ismrn4c7ku38" path="res://Scripts/ScoreManagerTemp.gd" id="7_kaoxt"]
+[ext_resource type="PackedScene" uid="uid://bobxhvdbpgen0" path="res://Scenes/Entities/Objects/Scrap/scrap.tscn" id="8_27ew5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s515q"]
 size = Vector3(20, 1, 20)
@@ -49,6 +51,9 @@ size = Vector3(1.5, 1, 4)
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_dltue"]
 height = 1.8
 radius = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mbqqq"]
+size = Vector3(20, 8, 20)
 
 [node name="StartRoom" type="Node3D" unique_id=1071853269 node_paths=PackedStringArray("exit_points", "cells", "walls")]
 script = ExtResource("1_bbuta")
@@ -390,3 +395,14 @@ connections = [NodePath("../Floor2_PathingNode7"), NodePath("../Floor2_PathingNo
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 5, -9)
 script = ExtResource("6_7bg7y")
 connections = [NodePath("../Floor2_PathingNode8"), NodePath("../Exit2_PathingNode")]
+
+[node name="QuestArea" type="Area3D" parent="." unique_id=1061934169 node_paths=PackedStringArray("scrap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, -5)
+script = ExtResource("7_kaoxt")
+scrap = NodePath("Scrap")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="QuestArea" unique_id=26680393]
+shape = SubResource("BoxShape3D_mbqqq")
+
+[node name="Scrap" parent="QuestArea" unique_id=1842436542 instance=ExtResource("8_27ew5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.724945, 1.3137653)

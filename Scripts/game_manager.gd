@@ -2,6 +2,7 @@ extends Node
 
 signal game_started
 signal quit_game
+signal rooms_generated
 
 signal host_starting_game
 
