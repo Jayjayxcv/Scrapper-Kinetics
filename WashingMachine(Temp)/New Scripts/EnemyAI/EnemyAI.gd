@@ -54,7 +54,8 @@ func _process(delta: float) -> void:
 	if (!attackTurning && velocity != Vector3.ZERO):
 		#print("No attack")
 		look = (velocity - Vector3(0, target_velocity.y, 0))
-		pivot.look_at(global_position + look, Vector3.UP)
+		if (global_position + look != global_position):
+			pivot.look_at(global_position + look, Vector3.UP)
 	
 	#This does smooth rotations but I can't get it to always point in the right direction
 	#I tried abs() then *-1 but that doesnt work either
