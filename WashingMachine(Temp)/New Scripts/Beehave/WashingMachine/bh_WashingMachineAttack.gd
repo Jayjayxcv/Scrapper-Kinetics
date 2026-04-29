@@ -2,7 +2,6 @@
 
 class_name WashingMachineAttack extends EnemyAI_ActionLeaf
 
-
 @export var stats: WashingMachineAI
 
 var AnimationFinished: bool = false
@@ -15,8 +14,11 @@ func tick(actor: Node, blackboard: Blackboard) -> int:
 	stats.target_velocity = Vector3.ZERO
 	if (!AnimationFinished):
 		#print("starting animation")
-		stats.Animation_Controller.idle = false
-		stats.Animation_Controller.spotEnemy = true
+		#stats.Animation_Controller.idle = false
+		#stats.Animation_Controller.spotEnemy = true
+		
+		start_anim.rpc()
+		
 		return RUNNING
 	else:
 		AnimationFinished = false
@@ -32,6 +34,13 @@ func attack() -> void:
 	print ("Attack")
 	instance.fire()
 	
+
+
+@rpc("call_local")
+func start_anim() -> void:
+	stats.Animation_Controller.idle = false
+	stats.Animation_Controller.spotEnemy = true
+
 func finishAnim() -> void:
 	print("Finish Animation")
 	stats.Animation_Controller.idle = true
