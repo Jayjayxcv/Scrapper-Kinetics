@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ct7dmftfiohku"]
 
-[ext_resource type="Script" uid="uid://c1tmh0kffu1gi" path="res://scenes/ui/lobby.gd" id="1_6oakf"]
-[ext_resource type="PackedScene" uid="uid://bkb432v3n77qg" path="res://scenes/ui/player_card.tscn" id="2_efll3"]
+[ext_resource type="Script" uid="uid://c1tmh0kffu1gi" path="res://Scenes/ui/lobby.gd" id="1_6oakf"]
+[ext_resource type="PackedScene" uid="uid://bkb432v3n77qg" path="res://Scenes/ui/player_card.tscn" id="2_efll3"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_r5v3i"]
 font_size = 32

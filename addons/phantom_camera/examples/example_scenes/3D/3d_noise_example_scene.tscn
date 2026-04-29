@@ -71,8 +71,8 @@ expand_margin_bottom = 6.0
 
 [node name="MainCamera3D" type="Camera3D" parent="." unique_id=2070509101]
 unique_name_in_owner = true
-physics_interpolation_mode = 2
-transform = Transform3D(-0.030441724, 0.0015573335, 0.9995354, 0, 0.9999988, -0.0015580555, -0.9995366, -4.742989e-05, -0.030441685, -16.46, 0.503767, 4.249)
+physics_interpolation_mode = 1
+transform = Transform3D(0.09036398, -0.002617386, 0.99590546, 0, 0.99999654, 0.002628138, -0.9959089, -0.00023748899, 0.09036366, -16.46, 0.503767, 4.249)
 
 [node name="PhantomCameraHost" type="Node" parent="MainCamera3D" unique_id=1432726099]
 process_priority = 300

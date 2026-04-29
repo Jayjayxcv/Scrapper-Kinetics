@@ -1,4 +1,4 @@
 class_name EnemyAnimationController extends Node
 
-var idle: bool
-var spotEnemy: bool
+var idle: bool = true
+var spotEnemy: bool = false

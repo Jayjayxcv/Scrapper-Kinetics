@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ctpbsmjpnuyg1" path="res://Scripts/room_manager.gd" id="1_mxsj1"]
 [ext_resource type="Material" uid="uid://dt7y60go8moe7" path="res://Mats/Orange.tres" id="2_pjb78"]
+[ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="3_6207o"]
+[ext_resource type="Script" uid="uid://dl5n6pkqsstlk" path="res://WashingMachine(Temp)/New Scripts/AStar/ExitNode.gd" id="4_87cmy"]
+[ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="5_m1pde"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kkxj0"]
 size = Vector3(10, 1, 10)
@@ -102,3 +105,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
 
 [node name="Wall4" type="Marker3D" parent="EntranceDoor" unique_id=1024704256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+
+[node name="PathfindingSetup" type="Node3D" parent="." unique_id=1917833037]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 0, 0)
+
+[node name="PathNodes" type="Node3D" parent="PathfindingSetup" unique_id=318897211 groups=["RoomNodeManagers"]]
+script = ExtResource("3_6207o")
+
+[node name="Exit_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=846936324 node_paths=PackedStringArray("ExitDoorPath", "connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+script = ExtResource("4_87cmy")
+ExitDoorPath = NodePath("../../../EntranceDoor")
+connections = [NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode")]
+
+[node name="1_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=2115741553 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+script = ExtResource("5_m1pde")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode")]
+
+[node name="2_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1665656940 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+script = ExtResource("5_m1pde")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), NodePath("../3_PathingNode"), NodePath("../4_PathingNode")]
+
+[node name="3_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=641581677 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+script = ExtResource("5_m1pde")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../4_PathingNode")]
+
+[node name="4_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=526226601 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+script = ExtResource("5_m1pde")
+connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), NodePath("../2_PathingNode"), NodePath("../3_PathingNode")]

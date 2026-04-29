@@ -8,8 +8,9 @@ class_name PathFinder extends Node
 @export var line: LineRender
 
 func _ready() -> void:
-	var base_scene: MapGeneratorManager = $"../MapGenerationScene"
-	pathManager = base_scene.map_generator.pathManager
+	#var base_scene: MapGeneratorManager = $"../MapGenerationScene"
+	#pathManager = base_scene.map_generator.pathManager
+	pass
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("secondary_interact"):
@@ -22,12 +23,12 @@ func _process(_delta: float) -> void:
 		findPath(rand1, rand2)
 
 func findPath(id1: int, id2: int) -> void:
-	var path: PackedVector3Array = pathManager.AStar.get_point_path(id1, id2)
+	var first: bool = true
+	var path: PackedVector3Array = AStarManager.AStar.get_point_path(id1, id2)
 	var lastV: Vector3
 	for v in path:
-		if lastV != null:
+		if !first:
 			line.line(lastV,v)
+		else:
+			first = false
 		lastV = v
-	
-	
-	

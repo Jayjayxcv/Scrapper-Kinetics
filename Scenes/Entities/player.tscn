@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://bc7pjw4bcmijy" path="res://Models/Player.fbx" id="1_rd5lp"]
 [ext_resource type="PackedScene" uid="uid://de55exyv4kfso" path="res://Systems/Interaction/interaction_controller.tscn" id="3_qbyki"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_br7jp"]
-radius = 0.20751953
-height = 1.4887695
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qbyki"]
+radius = 0.32
+height = 1.592
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_nqm6o"]
 properties/0/path = NodePath(".:position")
@@ -16,8 +16,11 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="Player" type="CharacterBody3D" unique_id=1039868724]
+[node name="Player" type="CharacterBody3D" unique_id=1039868724 node_paths=PackedStringArray("hurtbox")]
+collision_layer = 13
+floor_constant_speed = true
 script = ExtResource("1_nqm6o")
+hurtbox = NodePath("Hurtbox")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=191916389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09949541)
@@ -42,10 +45,20 @@ text = "Employee"
 outline_size = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=517990816]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7407919, -0.008946896)
-shape = SubResource("CapsuleShape3D_br7jp")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66999114, -0.008946896)
+visible = false
+shape = SubResource("CapsuleShape3D_qbyki")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=424792790]
 replication_config = SubResource("SceneReplicationConfig_nqm6o")
 
 [node name="InteractionController" parent="." unique_id=1160296632 instance=ExtResource("3_qbyki")]
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=237487992]
+collision_layer = 132
+collision_mask = 128
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=955400600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+shape = SubResource("CapsuleShape3D_qbyki")

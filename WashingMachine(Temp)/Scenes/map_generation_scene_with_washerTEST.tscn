@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://c1qxsrv3tjtx1"]
 
 [ext_resource type="Script" uid="uid://ds2ugggd3mudd" path="res://Scripts/map_generator.gd" id="1_wqequ"]
-[ext_resource type="PackedScene" uid="uid://3cgcnyloln6d" path="res://Prefabs/room5.tscn" id="2_5jx7k"]
-[ext_resource type="PackedScene" uid="uid://k6sve8rxn5ni" path="res://Prefabs/room1.tscn" id="3_44lui"]
-[ext_resource type="PackedScene" uid="uid://csgttcfgk4mn5" path="res://Prefabs/room2_1.tscn" id="4_irxkw"]
-[ext_resource type="PackedScene" uid="uid://bf6k3enm2j6aq" path="res://Prefabs/room2_2.tscn" id="5_6mosh"]
-[ext_resource type="PackedScene" uid="uid://cvigrniabifsi" path="res://Prefabs/room3_1.tscn" id="6_3a1yl"]
-[ext_resource type="PackedScene" uid="uid://cvkl7vh7efgdn" path="res://Prefabs/room3_2.tscn" id="7_275gg"]
-[ext_resource type="PackedScene" uid="uid://dbep7iyqvfk4f" path="res://Prefabs/room3_3.tscn" id="8_one7v"]
-[ext_resource type="PackedScene" uid="uid://blxqcn7wq2w7f" path="res://Prefabs/room4.tscn" id="9_tlien"]
-[ext_resource type="PackedScene" uid="uid://c3ab6drsejtck" path="res://Prefabs/room6.tscn" id="10_u7evr"]
-[ext_resource type="PackedScene" uid="uid://c0pg25uql833d" path="res://Prefabs/room6_3.tscn" id="11_jo7fx"]
-[ext_resource type="PackedScene" uid="uid://c8ajx5mkk04og" path="res://Prefabs/room6_2.tscn" id="12_f58e1"]
-[ext_resource type="PackedScene" uid="uid://bn2a41b876nmr" path="res://Prefabs/dead_end_room.tscn" id="13_fbo5m"]
+[ext_resource type="PackedScene" uid="uid://3cgcnyloln6d" path="res://Prefabs/Rooms/room5.tscn" id="2_5jx7k"]
+[ext_resource type="PackedScene" uid="uid://k6sve8rxn5ni" path="res://Prefabs/Rooms/room1.tscn" id="3_44lui"]
+[ext_resource type="PackedScene" uid="uid://csgttcfgk4mn5" path="res://Prefabs/Rooms/room2_1.tscn" id="4_irxkw"]
+[ext_resource type="PackedScene" uid="uid://bf6k3enm2j6aq" path="res://Prefabs/Rooms/room2_2.tscn" id="5_6mosh"]
+[ext_resource type="PackedScene" uid="uid://cvigrniabifsi" path="res://Prefabs/Rooms/room3_1.tscn" id="6_3a1yl"]
+[ext_resource type="PackedScene" uid="uid://cvkl7vh7efgdn" path="res://Prefabs/Rooms/room3_2.tscn" id="7_275gg"]
+[ext_resource type="PackedScene" uid="uid://dbep7iyqvfk4f" path="res://Prefabs/Rooms/room3_3.tscn" id="8_one7v"]
+[ext_resource type="PackedScene" uid="uid://blxqcn7wq2w7f" path="res://Prefabs/Rooms/room4.tscn" id="9_tlien"]
+[ext_resource type="PackedScene" uid="uid://c3ab6drsejtck" path="res://Prefabs/Rooms/room6.tscn" id="10_u7evr"]
+[ext_resource type="PackedScene" uid="uid://c0pg25uql833d" path="res://Prefabs/Rooms/room6_3.tscn" id="11_jo7fx"]
+[ext_resource type="PackedScene" uid="uid://c8ajx5mkk04og" path="res://Prefabs/Rooms/room6_2.tscn" id="12_f58e1"]
+[ext_resource type="PackedScene" uid="uid://bn2a41b876nmr" path="res://Prefabs/Rooms/dead_end_room.tscn" id="13_fbo5m"]
 [ext_resource type="Script" uid="uid://dl5n6pkqsstlk" path="res://WashingMachine(Temp)/New Scripts/AStar/ExitNode.gd" id="14_7nbga"]
 [ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="14_jtra8"]
 [ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="16_8yocm"]
@@ -48,11 +48,11 @@ size = Vector3(8, 2, 1)
 
 [node name="Node3D" type="Node3D" parent="." unique_id=935342504 node_paths=PackedStringArray("pathManager", "first_door", "first_cell")]
 script = ExtResource("1_wqequ")
+pathManager = NodePath("../AStarManager")
 prefabs = Array[PackedScene]([ExtResource("2_5jx7k"), ExtResource("3_44lui"), ExtResource("4_irxkw"), ExtResource("5_6mosh"), ExtResource("6_3a1yl"), ExtResource("7_275gg"), ExtResource("8_one7v"), ExtResource("9_tlien"), ExtResource("10_u7evr"), ExtResource("11_jo7fx"), ExtResource("12_f58e1")])
 dead_end = ExtResource("13_fbo5m")
-goal_rooms = 50
-pathManager = NodePath("../AStarManager")
 first_door = NodePath("../StartRoomExitDoor")
+goal_rooms = 50
 first_cell = NodePath("../Tile1")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=959536550]
@@ -168,8 +168,6 @@ connections = [NodePath("../Exit_PathingNode"), NodePath("../1_PathingNode"), No
 [node name="PathFinder" type="Node" parent="." unique_id=677158796 node_paths=PackedStringArray("pathManager", "line")]
 script = ExtResource("18_fs8kd")
 pathManager = NodePath("../AStarManager")
-test1 = 1
-test2 = 3
 line = NodePath("Line")
 
 [node name="Line" type="Node" parent="PathFinder" unique_id=1339195765]

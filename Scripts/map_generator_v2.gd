@@ -3,6 +3,7 @@ class_name MapGenerator
 
 @export var pathManager: AStarManager
 var nextDoorPos: Vector3
+static var isDone: bool = false
 
 @export var random_seed: int = 0   # 0 = random each run
 
@@ -393,7 +394,10 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 					
 			return
 		else:
-			instance.queue_free()
+			#Had to set to free() to stop the duplicate pathing nodes from spawning
+			instance.free()
+
+			#instance.queue_free()
 			rooms_to_try.remove_at(prefab_pick)
 	dead_end_failed = true
 
@@ -419,6 +423,7 @@ func close_ends() -> void:
 	for r in get_tree().get_nodes_in_group("RoomNodeManagers"):
 		if r is RoomNodeManager:
 			pathManager.NewRoom(r as RoomNodeManager)
+	isDone = true
 		#var fits: bool = true
 		#var prefab: PackedScene = dead_end
 		#var instance: RoomSegment = prefab.instantiate() as RoomSegment

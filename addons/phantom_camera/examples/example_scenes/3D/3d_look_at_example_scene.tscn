@@ -32,7 +32,7 @@ uv1_world_triplanar = true
 [node name="MainCamera3D" type="Camera3D" parent="." unique_id=280344155]
 unique_name_in_owner = true
 physics_interpolation_mode = 1
-transform = Transform3D(0.9997329, 0.012550876, -0.019405901, -8.301996e-05, 0.8416312, 0.5400528, 0.023110747, -0.53990686, 0.8414074, -0.137901, 4.03222, 6.36446)
+transform = Transform3D(0.9997441, 0.012224909, -0.019031713, -5.5833254e-05, 0.8427059, 0.5383742, 0.022619711, -0.5382354, 0.842491, -0.137901, 4.03222, 6.36446)
 
 [node name="PhantomCameraHost" type="Node" parent="MainCamera3D" unique_id=1804743656]
 process_priority = 300
@@ -44,7 +44,7 @@ transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 
 metadata/_edit_lock_ = true
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1339725029 node_paths=PackedStringArray("look_at_target")]
-transform = Transform3D(0.9997334, 0.012550877, -0.019405914, -8.301999e-05, 0.8416313, 0.5400531, 0.023110759, -0.5399069, 0.841408, -0.137901, 4.03222, 6.36446)
+transform = Transform3D(0.9997446, 0.012224911, -0.019031726, -5.583328e-05, 0.842706, 0.53837454, 0.022619722, -0.5382355, 0.84249157, -0.137901, 4.03222, 6.36446)
 script = ExtResource("2_8md3q")
 priority = 10
 look_at_mode = 2

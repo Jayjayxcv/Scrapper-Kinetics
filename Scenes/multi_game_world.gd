@@ -3,36 +3,62 @@ class_name World
 
 
 @export var player_scene: PackedScene
+@export var player_vr_scene: PackedScene
 @export var player_spawner: MultiplayerSpawner
 
+@export var enemy_scene: PackedScene
+
 @export var main_cam: PhantomCamera3D
+
+@export var spawns: Array[Marker3D]
+var player_spawn_num: int = 0
 
 func _ready() -> void:
 	player_spawner.spawn_function = _ms_player
 
-func spawn_player(authority_pid: int) -> void:
-	player_spawner.spawn(authority_pid)
+func spawn_player(authority_pid: int, playerinfo: Array) -> void:
+		player_spawner.spawn([authority_pid, playerinfo[0], playerinfo[1]])
 
-func _ms_player(authority_pid: int) -> Player:
-	var player: Player = player_scene.instantiate()
-	player.add_to_group("Player")
-	if authority_pid == 1:
-		var spawn: Marker3D = $SpawnLocations/Marker3D
-		player.position = spawn.position
-	else :
-		var spawn: Marker3D = $SpawnLocations/Marker3D2
-		player.position = spawn.position
+# data wants (authority_pid and is_vr)
+func _ms_player(data: Array) -> Node3D:
+	print(data)
+	var authority_pid: int = data[0]
+	var lable_name: String = data[1]
+	var is_vr: bool = data[2]
 	
-	if authority_pid == multiplayer.get_unique_id():
-		main_cam.follow_target = player.get_cam_spot()
-		main_cam.look_at_target = player.get_cam_spot()
+	var spawn: Marker3D = spawns[player_spawn_num % spawns.size()]
+	
+	if is_vr:
+		var player: Node3D = player_vr_scene.instantiate()
+		player.add_to_group("Player")
+		player.position = spawn.position
+		player.name = str(authority_pid)
+
+		var nameTag: Label3D = player.get_child(3).get_child(1)
+		nameTag.text = lable_name
 		
-		GameManager.client_hand = player.get_hand_spot()
-	
-	player.name = str(authority_pid)
-	
-	return player
+		return player
+		
+	else :
+		var player: Player = player_scene.instantiate()
+		player.add_to_group("Player")
+		player.position = spawn.position
+		
+		if authority_pid == multiplayer.get_unique_id():
+			main_cam.follow_target = player.get_cam_spot()
+			main_cam.look_at_target = player.get_cam_spot()
+			GameManager.client_hand = player.get_hand_spot()
+		
+		player.name = str(authority_pid)
+		
+		var nameTag: Label3D = player.get_child(0).get_child(2)
+		nameTag.text = lable_name
+		
+		return player
 
 func spawn_rooms(new_seed: int) -> void:
 	var map_generation_manager: MapGeneratorManager = $MapGenerationScene as MapGeneratorManager
 	map_generation_manager.generate_map(new_seed)
+	#var washing_machine: WashingMachineAI = $Enemy_WashingMachine
+	#washing_machine.pathf = $PathFinder
+	#washing_machine.start_pathing()

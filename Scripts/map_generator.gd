@@ -164,7 +164,7 @@ func _ready() -> void:
 				print("Added ", instance.get_cells().size(), " cells. Total cells: ", grid_map.size())
 				
 				# adds new rooms exit doors to, and remove paired exit doors from, doors list
-				for x in instance.get_exits(): # for each new exit
+				for x:Marker3D in instance.get_exits(): # for each new exit
 					var is_new: bool = true
 					var new_exit_pos: Vector3i = Vector3i(
 						int(round(x.global_transform.origin.x / cell_size) as float), # x from get_exits is a marker3d

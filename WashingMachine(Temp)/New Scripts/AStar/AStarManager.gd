@@ -2,12 +2,14 @@ class_name AStarManager extends Node
 
 var room: RoomNodeManager
 
+var shown: bool = false
+
 var mapNodeID: int = 0
 var MapNodes: Array[PathingNode]
 
 var EmptyDoors: Array[Marker3D]
 
-var AStar: AStar3D = AStar3D.new()
+static var AStar: AStar3D = AStar3D.new()
 
 # Adds the nodes from a room to the AStar grid
 func NewRoom(r: RoomNodeManager) -> void:
@@ -22,7 +24,7 @@ func NewRoom(r: RoomNodeManager) -> void:
 			#I beleive that the door duplicate code is adding in null items to arrays this is a nice fix for now 
 			if connection == null:
 				break
-			if (!AStar.are_points_connected(node.globalPathID, connection.globalPathID)):
+			if (!AStar.are_points_connected(node.globalPathID, connection.globalPathID) && node.globalPathID != connection.globalPathID):
 				AStar.connect_points(node.globalPathID, connection.globalPathID)
 				#print ("Connecting nodes with globalIDs: ", node.globalPathID, " and: ", connection.globalPathID)
 		
@@ -31,7 +33,7 @@ func NewRoom(r: RoomNodeManager) -> void:
 			var closeExit: int = AStar.get_closest_point(exit.ExitDoorPath.global_position)
 			if (AStar.get_point_position(closeExit) - exit.ExitDoorPath.global_position).length() <= 0.5:
 				AStar.connect_points(node.globalPathID, closeExit)
-				print ("Connecting door with globalIDs: ", node.globalPathID, " and: ", closeExit)
+				#print ("Connecting door with globalIDs: ", node.globalPathID, " and: ", closeExit)
 
 		
 		if (node is EntranceNode):
@@ -39,7 +41,7 @@ func NewRoom(r: RoomNodeManager) -> void:
 			var closeEnter: int = AStar.get_closest_point(enter.EnterDoorPath.global_position)
 			if (AStar.get_point_position(closeEnter) - enter.EnterDoorPath.global_position).length() <= 0.5:
 				AStar.connect_points(node.globalPathID, closeEnter)
-				print ("Connecting door with globalIDs: ", node.globalPathID, " and: ", closeEnter)
+				#print ("Connecting door with globalIDs: ", node.globalPathID, " and: ", closeEnter)
 
 # Finds the node with the associated globalID
 func findNode(id: int) -> PathingNode:
@@ -51,10 +53,13 @@ func findNode(id: int) -> PathingNode:
 
 
 var marker: PackedScene = load("res://WashingMachine(Temp)/Scenes/node_markers.tscn")
-var instance: Node3D
+var instance: Node
+var nod3D: Node3D
+var mark: MarkerNode
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("primary_interact"):
+	if Input.is_action_just_pressed("primary_interact") && !shown:
+		shown = true
 		print ("show markers")
 		markNodes()
 
@@ -62,4 +67,8 @@ func markNodes() -> void:
 	for id in AStar.get_point_ids():
 		instance = marker.instantiate()
 		add_child(instance)
-		instance.position = AStar.get_point_position(id)
+		nod3D = instance as Node3D
+		nod3D.position = AStar.get_point_position(id)
+		if instance is MarkerNode:
+			mark = instance as MarkerNode
+			mark.setID(id)

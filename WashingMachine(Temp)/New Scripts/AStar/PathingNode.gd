@@ -5,5 +5,6 @@ class_name PathingNode extends Marker3D
 # localPathID is the ID within the room the node is located in
 # not sure if this is useful, will delete later if not
 var localPathID: int
+
 # globalPathID is the ID within the map as a whole
 @export var globalPathID: int
