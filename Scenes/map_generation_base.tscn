@@ -75,6 +75,7 @@ start_walls = [NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3")]
 goal_rooms = 50
 first_cell = NodePath("../Tile1")
 uniqueRooms = Array[PackedScene]([ExtResource("15_h5co7")])
+requiredRooms = Array[PackedScene]([ExtResource("5_1o1ft"), ExtResource("5_1o1ft")])
 
 [node name="StartRoomExitDoor" type="Marker3D" parent="." unique_id=2058510845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
