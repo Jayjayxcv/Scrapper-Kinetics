@@ -395,7 +395,6 @@ connections = [NodePath("../Floor2_PathingNode8"), NodePath("../Exit2_PathingNod
 [node name="Area3D" type="Area3D" parent="." unique_id=1281786351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, -5)
 script = ExtResource("6_0878y")
-scrap_nodes = Array[NodePath]([NodePath("Scrap")])
 
 [node name="Scrap" parent="Area3D" unique_id=1842436542 instance=ExtResource("7_8ojgv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00792408, -2.6994872, 1.066828)

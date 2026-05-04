@@ -5,6 +5,8 @@ class_name MapGenerator
 var nextDoorPos: Vector3
 static var isDone: bool = false
 
+@export var enemySpawner: EnemySpawner
+
 @export var random_seed: int = 0   # 0 = random each run
 
 @export var standardRooms: Array[PackedScene] = [] # Standard rooms can connect to any cluster type until that cluster is "started".
@@ -424,6 +426,8 @@ func close_ends() -> void:
 		if r is RoomNodeManager:
 			pathManager.NewRoom(r as RoomNodeManager)
 	isDone = true
+	
+	enemySpawner.spawn()
 		#var fits: bool = true
 		#var prefab: PackedScene = dead_end
 		#var instance: RoomSegment = prefab.instantiate() as RoomSegment

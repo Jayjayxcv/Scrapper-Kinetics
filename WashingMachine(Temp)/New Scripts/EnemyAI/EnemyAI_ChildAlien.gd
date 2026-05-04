@@ -16,4 +16,4 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
-	
+	print("Child: ", global_position)

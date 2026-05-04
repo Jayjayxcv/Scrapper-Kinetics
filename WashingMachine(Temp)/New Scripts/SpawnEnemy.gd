@@ -1,4 +1,4 @@
-extends Node
+class_name SpawnEnemy extends Node
 
 @export var prefab: PackedScene
 var instance: Node3D

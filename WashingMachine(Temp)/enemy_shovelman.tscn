@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bm6w5yyv03mae"]
+
+[ext_resource type="Script" uid="uid://kdrjoaos2jbd" path="res://WashingMachine(Temp)/New Scripts/EnemyAI/EnemyAI_ShovelMan.gd" id="1_mfel8"]
+[ext_resource type="Material" uid="uid://ch1dt5c14x3yc" path="res://WashingMachine(Temp)/Materials/red.tres" id="3_4wjoe"]
+[ext_resource type="PackedScene" uid="uid://dkeupcn1bbgux" path="res://WashingMachine(Temp)/path_finder.tscn" id="3_wqspb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o848l"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_avyx5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sr6lt"]
+size = Vector3(7.555603, 3, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8wa1r"]
+size = Vector3(3.0954895, 3, 2.9385986)
+
+[node name="EnemyShovelMan" type="CharacterBody3D" unique_id=1897680593 node_paths=PackedStringArray("pathf", "sight", "attack", "collider")]
+script = ExtResource("1_mfel8")
+pathf = NodePath("PathFinder")
+sight = NodePath("RotationPivot/Sight")
+attack = NodePath("RotationPivot/AttackArea")
+speed = 6.0
+collider = NodePath("CollisionShape3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1296443201]
+shape = SubResource("CapsuleShape3D_o848l")
+
+[node name="RotationPivot" type="Node3D" parent="." unique_id=109132182]
+
+[node name="Model" type="Node3D" parent="RotationPivot" unique_id=1640406764]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RotationPivot/Model" unique_id=1920481827]
+material_override = ExtResource("3_4wjoe")
+mesh = SubResource("CapsuleMesh_avyx5")
+
+[node name="Label3D" type="Label3D" parent="RotationPivot/Model" unique_id=62662792]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.454, -0.528)
+text = "Shovel Man"
+
+[node name="Sight" type="Area3D" parent="RotationPivot" unique_id=242847333]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RotationPivot/Sight" unique_id=1999063218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+shape = SubResource("BoxShape3D_sr6lt")
+
+[node name="AttackArea" type="Area3D" parent="RotationPivot" unique_id=1386235092]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RotationPivot/AttackArea" unique_id=113911438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.558)
+shape = SubResource("BoxShape3D_8wa1r")
+
+[node name="PathFinder" parent="." unique_id=1754409220 instance=ExtResource("3_wqspb")]

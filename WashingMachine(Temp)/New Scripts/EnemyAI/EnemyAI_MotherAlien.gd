@@ -21,6 +21,7 @@ func _ready() -> void:
 	
 	instance = child.instantiate() as ChildAlienAI
 	add_child(instance)
+	await get_tree().process_frame
 	instance.scale = Vector3(0.5, 0.5, 0.5)
 	instance.global_position = global_position + Vector3.FORWARD
 	instance.reparent(get_parent())
@@ -36,6 +37,8 @@ func _process(delta: float) -> void:
 		angry = false
 		
 	instance.motherLocation = global_position
+	
+	print("Mother: ", global_position)
 
 func checkChildLost() -> bool:
 	return instance.lost
