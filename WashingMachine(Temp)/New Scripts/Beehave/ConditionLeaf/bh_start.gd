@@ -4,6 +4,7 @@ class_name EnemyStart extends EnemyAI_ConditionLeaf
 
 func tick(actor: Node, blackboard: Blackboard) -> int:
 	if (stats.begin):
+		print("Enemy begins")
 		return SUCCESS
 	else:
 		return FAILURE

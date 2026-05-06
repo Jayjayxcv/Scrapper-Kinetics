@@ -1,8 +1,12 @@
-class_name ShovelManAI extends EnemyAI
+class_name ShovelManAI extends RoomEnemyAI
 
-var home: Node3D
+@export var ScrapSight : Area3D
 
-var inventory: Object = null
+@export var ScrapDrop: Node3D
+
+@export var scrap: Node3D
+
+var inventoryCount: int = 0
 
 func _ready() -> void:
 	super()

@@ -1,6 +1,7 @@
 extends Area3D
 
+@export var health: int = 100
 
-func _process(delta: float) -> void:
-	if (has_overlapping_areas()):
-		print ("Hurt Player")
+func playerHurt(damage: int) -> void:
+	health -= damage
+	print("player hurt")

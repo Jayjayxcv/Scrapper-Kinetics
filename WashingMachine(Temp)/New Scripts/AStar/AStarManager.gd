@@ -58,7 +58,7 @@ var nod3D: Node3D
 var mark: MarkerNode
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("primary_interact") && !shown:
+	if Input.is_action_just_pressed("spawnEnemyTest") && !shown:
 		shown = true
 		print ("show markers")
 		markNodes()
