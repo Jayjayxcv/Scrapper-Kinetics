@@ -34,7 +34,7 @@ gdscript/warnings/unsafe_call_argument=2
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/beehave/plugin.cfg", "res://addons/godot-xr-tools/plugin.cfg", "res://addons/nodetunnel/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/touch_joystick/plugin.cfg")
+enabled=PackedStringArray("res://addons/beehave/plugin.cfg", "res://addons/godot-xr-tools/plugin.cfg", "res://addons/nodetunnel/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/virtual_joystick/plugin.cfg")
 
 [global_group]
 
@@ -156,5 +156,4 @@ textures/vram_compression/import_etc2_astc=true
 
 [xr]
 
-openxr/enabled=true
 shaders/enabled=true

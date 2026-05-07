@@ -1,8 +1,16 @@
 [gd_scene format=3 uid="uid://bkb432v3n77qg"]
 
+[ext_resource type="Script" uid="uid://df7i1g6tjtqek" path="res://Scripts/player_card.gd" id="1_sfqnk"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1cbiq"]
+properties/0/path = NodePath("Label:text")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
 [node name="PlayerCard" type="VBoxContainer" unique_id=805966578]
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_sfqnk")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1149205748]
 layout_mode = 2
@@ -11,3 +19,8 @@ layout_mode = 2
 layout_mode = 2
 text = "Player"
 horizontal_alignment = 1
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=126322738]
+replication_config = SubResource("SceneReplicationConfig_1cbiq")
+
+[connection signal="synchronized" from="MultiplayerSynchronizer" to="." method="_on_multiplayer_synchronizer_synchronized"]
