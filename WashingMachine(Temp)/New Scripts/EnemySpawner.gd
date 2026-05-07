@@ -6,7 +6,7 @@ class_name EnemySpawner extends Node
 
 @export var RoomEnemies: Dictionary[String,PackedScene]
 
-@export var StandardEnemyCount : int = 2
+@export var StandardEnemyCount : int = 10
 
 @export var PathManager: AStarManager
 
@@ -74,6 +74,6 @@ func spawn() -> void:
 	pass
 
 func reset_spawner() -> void:
-	StandardEnemyCount = 2
+	StandardEnemyCount = 10
 	for o in get_tree().get_nodes_in_group("Opp") :
 		o.free()

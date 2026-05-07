@@ -53,6 +53,9 @@ func _on_node_added(node: Node) -> void:
 
 func _refresh() -> void:
 	var trackers: Array[Node] = get_tree().get_nodes_in_group("task")
+	
+	if trackers.size() == 0:
+		GameManager.quest_done = true
 
 	var counts: Dictionary = {}
 	for tracker: quest_tracker in trackers:

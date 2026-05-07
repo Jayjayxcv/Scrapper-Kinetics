@@ -42,6 +42,7 @@ RoomNodeManagers="Every Room prefab must have a RoomNodeManager and it must be i
 Scrap=""
 RoomOppSpawns=""
 Opp=""
+projectile=""
 
 [input]
 
