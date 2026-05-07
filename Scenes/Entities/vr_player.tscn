@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://iw4ks8imav11"]
 
+[ext_resource type="PackedScene" uid="uid://btknduttnmoxf" path="res://addons/godot-xr-tools/misc/vr_common_shader_cache.tscn" id="1_bdivt"]
 [ext_resource type="PackedScene" uid="uid://bq86r4yll8po" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_fullglove_low.tscn" id="1_ddatu"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="2_qi4eq"]
 [ext_resource type="PackedScene" uid="uid://xqimcf20s2jp" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="2_tlslu"]
@@ -35,9 +36,10 @@ properties/7/spawn = true
 properties/7/replication_mode = 1
 
 [node name="XROrigin3D" type="XROrigin3D" unique_id=1358931505]
-world_scale = 0.9
 
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=1786394034]
+
+[node name="VRCommonShaderCache" parent="XRCamera3D" unique_id=1309707590 instance=ExtResource("1_bdivt")]
 
 [node name="LeftHand" type="XRController3D" parent="." unique_id=1654337014]
 tracker = &"left_hand"
