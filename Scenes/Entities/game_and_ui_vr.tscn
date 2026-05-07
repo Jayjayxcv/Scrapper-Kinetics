@@ -30,7 +30,9 @@ size = Vector3(3, 2, 0.02)
 [node name="VrCheaker" parent="." index="1" unique_id=1827057816]
 is_vr = true
 
-[node name="XRToolsVirtualKeyboard2D" type="CanvasLayer" parent="." index="3" unique_id=151153367]
+[node name="StartXR" parent="." index="2" unique_id=741142306 instance=ExtResource("2_x1t1p")]
+
+[node name="XRToolsVirtualKeyboard2D" type="CanvasLayer" parent="." index="4" unique_id=151153367]
 script = ExtResource("8_o45yi")
 metadata/_custom_type_script = "uid://phmvrwkudp7u"
 

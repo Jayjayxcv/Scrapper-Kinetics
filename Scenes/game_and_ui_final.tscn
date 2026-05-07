@@ -72,17 +72,6 @@ position = Vector2(256.66666, 270.00003)
 texture_normal = ExtResource("11_gtm10")
 action = "crouch"
 
-[node name="Moving" type="Node2D" parent="GameUI/GridContainer" unique_id=1312105107]
-position = Vector2(-16.666706, -214.99995)
-scale = Vector2(10, 10)
-script = ExtResource("10_u6i63")
-base_color = Color(0.9471994, 0.9471994, 0.9471994, 1)
-left = &"look_left"
-right = &"look_right"
-up = &"look_up"
-down = &"look_down"
-metadata/_custom_type_script = "uid://dob3pba7ag8lg"
-
 [node name="Looking" type="Node2D" parent="GameUI" unique_id=2140097426]
 position = Vector2(241, 395.00003)
 scale = Vector2(7, 7)
@@ -92,6 +81,17 @@ left = &"move_left"
 right = &"move_right"
 up = &"move_forward"
 down = &"move_back"
+metadata/_custom_type_script = "uid://dob3pba7ag8lg"
+
+[node name="Moving" type="Node2D" parent="GameUI" unique_id=1312105107]
+position = Vector2(834, 204.99998)
+scale = Vector2(6, 6)
+script = ExtResource("10_u6i63")
+base_color = Color(0.9471994, 0.9471994, 0.9471994, 1)
+left = &"look_left"
+right = &"look_right"
+up = &"look_up"
+down = &"look_down"
 metadata/_custom_type_script = "uid://dob3pba7ag8lg"
 
 [editable path="Ui"]

@@ -11,5 +11,5 @@ func _ready() -> void:
 	
 	var args: Array = Array(OS.get_cmdline_args())
 	
-	if !is_vr and args.has("-vr"):
+	if !is_vr and args.has("--xr-mode on"):
 		get_tree().change_scene_to_file("res://Scenes/Entities/game_and_ui_vr.tscn")
