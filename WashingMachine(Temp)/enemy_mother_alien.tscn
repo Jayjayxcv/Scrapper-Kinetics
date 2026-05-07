@@ -39,6 +39,17 @@ size = Vector3(7.555603, 3, 10)
 [sub_resource type="BoxShape3D" id="BoxShape3D_8wa1r"]
 size = Vector3(3.0954895, 3, 2.9385986)
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_x3x2c"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("RotationPivot:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
 [node name="EnemyMotherAlien" type="CharacterBody3D" unique_id=1897680593 node_paths=PackedStringArray("childSight", "pathf", "sight", "attack", "collider")]
 script = ExtResource("1_o848l")
 childSight = NodePath("RotationPivot/ChildSight")
@@ -96,7 +107,7 @@ shape = SubResource("BoxShape3D_8wa1r")
 
 [node name="Mother Alien Beehave" type="Node" parent="." unique_id=1661699231 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("2_bpkl6")
-blackboard = NodePath("@Node@54685")
+blackboard = NodePath("@Node@39869")
 actor = NodePath("..")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 
@@ -319,3 +330,6 @@ metadata/_custom_type_script = "uid://bcw28wspbeyhl"
 script = ExtResource("19_o848l")
 stats = NodePath("../../../../..")
 metadata/_custom_type_script = "uid://c5nhyp0nt5hk3"
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2030601118]
+replication_config = SubResource("SceneReplicationConfig_x3x2c")

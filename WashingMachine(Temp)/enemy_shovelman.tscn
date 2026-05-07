@@ -28,6 +28,17 @@ size = Vector3(7.556, 3, 3)
 [sub_resource type="BoxShape3D" id="BoxShape3D_8wa1r"]
 size = Vector3(3.0954895, 3, 2.9385986)
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_mneec"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("RotationPivot:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
 [node name="EnemyShovelMan" type="CharacterBody3D" unique_id=1897680593 node_paths=PackedStringArray("ScrapSight", "pathf", "sight", "attack", "collider")]
 script = ExtResource("1_mfel8")
 ScrapSight = NodePath("RotationPivot/ScrapSight")
@@ -82,7 +93,7 @@ shape = SubResource("BoxShape3D_8wa1r")
 
 [node name="BeehaveTree" type="Node" parent="." unique_id=1250411800 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("4_4wjoe")
-blackboard = NodePath("@Node@54678")
+blackboard = NodePath("@Node@41798")
 actor = NodePath("../RotationPivot/AttackArea")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 
@@ -189,3 +200,6 @@ metadata/_custom_type_script = "uid://dwh4cy1bq6co4"
 script = ExtResource("19_aguvb")
 stats = NodePath("../../../..")
 metadata/_custom_type_script = "uid://22wvy2rdmnsa"
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1077909557]
+replication_config = SubResource("SceneReplicationConfig_mneec")
