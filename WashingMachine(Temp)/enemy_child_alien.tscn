@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dkeupcn1bbgux" path="res://WashingMachine(Temp)/path_finder.tscn" id="1_pv2r6"]
 [ext_resource type="Script" uid="uid://duo1f2auhora7" path="res://WashingMachine(Temp)/New Scripts/EnemyAI/EnemyAI_ChildAlien.gd" id="1_r1bhk"]
+[ext_resource type="Material" uid="uid://cnhrvvukpii0d" path="res://WashingMachine(Temp)/Materials/green.tres" id="2_c15cw"]
 [ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="2_eyq0d"]
 [ext_resource type="Script" uid="uid://bkr7qj44253ue" path="res://addons/beehave/nodes/composites/simple_parallel.gd" id="3_1gkki"]
 [ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="4_pb57m"]
@@ -47,6 +48,7 @@ shape = SubResource("CapsuleShape3D_11cgl")
 [node name="Model" type="Node3D" parent="RotationPivot" unique_id=504098034]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RotationPivot/Model" unique_id=1135771728]
+material_override = ExtResource("2_c15cw")
 mesh = SubResource("CapsuleMesh_11cgl")
 
 [node name="Label3D" type="Label3D" parent="RotationPivot/Model" unique_id=374233091]
@@ -81,7 +83,7 @@ shape = SubResource("BoxShape3D_8gg56")
 
 [node name="Child Alien Beehave" type="Node" parent="." unique_id=1034294501 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("2_eyq0d")
-blackboard = NodePath("@Node@192296")
+blackboard = NodePath("@Node@61076")
 actor = NodePath("..")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 

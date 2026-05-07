@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://b06eke05e08rx"]
 
-[ext_resource type="ArrayMesh" uid="uid://cm2sfgkvpdwdq" path="res://WashingMachine(Temp)/Meshes/MachineDoorFrame.res" id="1_p6nhr"]
+[ext_resource type="ArrayMesh" uid="uid://dmqeqx7ug4a2s" path="res://WashingMachine(Temp)/Meshes/MachineDoorFrame.res" id="1_p6nhr"]
 [ext_resource type="Script" uid="uid://dxkw5jw4540w" path="res://WashingMachine(Temp)/Scripts/WMAnimatorManager.gd" id="1_pmuv5"]
-[ext_resource type="ArrayMesh" uid="uid://bq37k52q5vq2r" path="res://WashingMachine(Temp)/Meshes/MachineDoorGlass.res" id="2_o2fod"]
-[ext_resource type="ArrayMesh" uid="uid://jug0pn1c2n5s" path="res://WashingMachine(Temp)/Meshes/MachineDoorHinge.res" id="3_4rs3m"]
-[ext_resource type="ArrayMesh" uid="uid://cex54qf02idt8" path="res://WashingMachine(Temp)/Meshes/MachineKnob.res" id="4_nd4ld"]
-[ext_resource type="ArrayMesh" uid="uid://bnjumxso1oqng" path="res://WashingMachine(Temp)/Meshes/MachineFrame.res" id="5_dl3hm"]
+[ext_resource type="ArrayMesh" uid="uid://ceq5bjny1bqw4" path="res://WashingMachine(Temp)/Meshes/MachineDoorGlass.res" id="2_o2fod"]
+[ext_resource type="ArrayMesh" uid="uid://btkcitl81dh35" path="res://WashingMachine(Temp)/Meshes/MachineDoorHinge.res" id="3_4rs3m"]
+[ext_resource type="ArrayMesh" uid="uid://cjxdgr4tq35j4" path="res://WashingMachine(Temp)/Meshes/MachineKnob.res" id="4_nd4ld"]
+[ext_resource type="ArrayMesh" uid="uid://bq82cctn634dr" path="res://WashingMachine(Temp)/Meshes/MachineFrame.res" id="5_dl3hm"]
 [ext_resource type="AnimationLibrary" uid="uid://cul4tyux8jtym" path="res://WashingMachine(Temp)/Animations/WashingMachineLibrary.res" id="8_rl68e"]
 
 [sub_resource type="Animation" id="Animation_0qkgo"]

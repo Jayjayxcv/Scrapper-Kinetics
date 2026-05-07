@@ -6,6 +6,8 @@
 extends CharacterBody3D
 class_name Character
 
+@export var health : int = 100
+
 #region Character Export Group
 
 ## The settings for the character's movement and feel.
@@ -136,8 +138,6 @@ var gravity : float = ProjectSettings.get_setting("physics/3d/default_gravity") 
 var mouseInput : Vector2 = Vector2(0,0)
 
 #endregion
-
-
 
 #region Main Control Flow
 
@@ -522,3 +522,7 @@ func get_hand_spot() -> Marker3D :
 func get_cam() -> PhantomCamera3D :
 	return get_node("Head/Maincam")
 #endregion
+
+func playerHurt(damage: int) -> void:
+	health -= damage
+	print("player hurt")

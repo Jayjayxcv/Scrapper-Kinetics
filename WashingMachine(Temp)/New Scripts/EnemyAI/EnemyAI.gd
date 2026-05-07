@@ -25,6 +25,11 @@ var pathIndex: int
 @export var fall_acceleration: float = 74
 @export var rotation_speed: float = 1.0
 
+@export var damage: int = 5
+@export var attackIntervalMS: float = 1000
+var lastAttack: float = 0
+
+
 @export var collider: CollisionShape3D
 
 var target_velocity: Vector3 = Vector3.ZERO
