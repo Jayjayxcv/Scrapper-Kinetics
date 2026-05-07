@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bet5fmcralxoq"]
+
+[ext_resource type="Script" uid="uid://ctpbsmjpnuyg1" path="res://Scripts/room_manager.gd" id="1_jdbbo"]
+[ext_resource type="PackedScene" uid="uid://b1h1bh4niu3nr" path="res://Prefabs/BridgeRooms/Big4WayTunnel.blend" id="2_734h4"]
+
+[node name="Big4WayTunnel" type="Node3D" unique_id=1164285243 node_paths=PackedStringArray("exit_points", "cells", "walls")]
+script = ExtResource("1_jdbbo")
+exit_points = [NodePath("EntranceDoor/ExitDoor"), NodePath("EntranceDoor/ExitDoor2"), NodePath("EntranceDoor/ExitDoor3")]
+cells = [NodePath("EntranceDoor/Tile1"), NodePath("EntranceDoor/Tile2"), NodePath("EntranceDoor/Tile3"), NodePath("EntranceDoor/Tile4"), NodePath("EntranceDoor/Tile5"), NodePath("EntranceDoor/Tile6"), NodePath("EntranceDoor/Tile7"), NodePath("EntranceDoor/Tile8"), NodePath("EntranceDoor/Tile9")]
+walls = [NodePath("EntranceDoor/Wall"), NodePath("EntranceDoor/Wall2"), NodePath("EntranceDoor/Wall3"), NodePath("EntranceDoor/Wall4"), NodePath("EntranceDoor/Wall5"), NodePath("EntranceDoor/Wall6"), NodePath("EntranceDoor/Wall7"), NodePath("EntranceDoor/Wall8")]
+
+[node name="EntranceDoor" type="Marker3D" parent="." unique_id=1783161019]
+
+[node name="ExitDoor" type="Marker3D" parent="EntranceDoor" unique_id=1255842863]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 25, 0, 15)
+
+[node name="ExitDoor2" type="Marker3D" parent="EntranceDoor" unique_id=716038955]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15, 0, -15)
+
+[node name="ExitDoor3" type="Marker3D" parent="EntranceDoor" unique_id=988048754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 10)
+
+[node name="Tile1" type="Marker3D" parent="EntranceDoor" unique_id=253249464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="Tile2" type="Marker3D" parent="EntranceDoor" unique_id=1797641362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 0)
+
+[node name="Tile3" type="Marker3D" parent="EntranceDoor" unique_id=1122064162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 0)
+
+[node name="Tile4" type="Marker3D" parent="EntranceDoor" unique_id=504126330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 10)
+
+[node name="Tile5" type="Marker3D" parent="EntranceDoor" unique_id=1973609478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 10)
+
+[node name="Tile6" type="Marker3D" parent="EntranceDoor" unique_id=978778926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 10)
+
+[node name="Tile7" type="Marker3D" parent="EntranceDoor" unique_id=770596733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -10)
+
+[node name="Tile8" type="Marker3D" parent="EntranceDoor" unique_id=1214927270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -10)
+
+[node name="Tile9" type="Marker3D" parent="EntranceDoor" unique_id=2086078784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -10)
+
+[node name="Wall" type="Marker3D" parent="EntranceDoor" unique_id=1148664846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="Wall2" type="Marker3D" parent="EntranceDoor" unique_id=472121683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Wall3" type="Marker3D" parent="EntranceDoor" unique_id=1729251990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -15)
+
+[node name="Wall4" type="Marker3D" parent="EntranceDoor" unique_id=1684330111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 15)
+
+[node name="Wall5" type="Marker3D" parent="EntranceDoor" unique_id=1089163069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 15)
+
+[node name="Wall6" type="Marker3D" parent="EntranceDoor" unique_id=284562616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -15)
+
+[node name="Wall7" type="Marker3D" parent="EntranceDoor" unique_id=985993391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -10)
+
+[node name="Wall8" type="Marker3D" parent="EntranceDoor" unique_id=1382308382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
+
+[node name="Big4WayTunnel" parent="." unique_id=1715847807 instance=ExtResource("2_734h4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
