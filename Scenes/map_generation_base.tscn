@@ -14,24 +14,36 @@
 [ext_resource type="PackedScene" uid="uid://c0pg25uql833d" path="res://Prefabs/Rooms/room6_3.tscn" id="11_kbvvn"]
 [ext_resource type="PackedScene" uid="uid://c8ajx5mkk04og" path="res://Prefabs/Rooms/room6_2.tscn" id="12_3ayd1"]
 [ext_resource type="PackedScene" uid="uid://bn2a41b876nmr" path="res://Prefabs/Rooms/dead_end_room.tscn" id="13_du44r"]
-[ext_resource type="PackedScene" uid="uid://bgvcyvb324ukg" path="res://Prefabs/pairRoomBase.tscn" id="14_du44r"]
+[ext_resource type="PackedScene" uid="uid://bohvxk5w3d1ns" path="res://Prefabs/BridgeRooms/Big4WayTunnel2.tscn" id="14_gmf1v"]
 [ext_resource type="PackedScene" uid="uid://8cwckvdxivgb" path="res://Prefabs/uniqueRoom.tscn" id="15_h5co7"]
-[ext_resource type="PackedScene" uid="uid://b4rrlpfm5pquh" path="res://Prefabs/RedVerticalRoom.tscn" id="16_4wn4d"]
-[ext_resource type="PackedScene" uid="uid://dfpbd48odkj31" path="res://Prefabs/RedRoom6.tscn" id="17_ic5h3"]
-[ext_resource type="PackedScene" uid="uid://bfgrwtgshv6bt" path="res://Prefabs/redroom6_2.tscn" id="18_yektu"]
-[ext_resource type="PackedScene" uid="uid://kaq777gqfydp" path="res://Prefabs/redroom6_3.tscn" id="19_75h8b"]
+[ext_resource type="PackedScene" uid="uid://bw5bdsypwvh28" path="res://Prefabs/BridgeRooms/Big4WayTunnel3.tscn" id="15_mdsd5"]
+[ext_resource type="PackedScene" uid="uid://dmqlievjdutet" path="res://Prefabs/BridgeRooms/Big4WayTunnel4.tscn" id="16_vpiqu"]
+[ext_resource type="PackedScene" uid="uid://bet5fmcralxoq" path="res://Prefabs/BridgeRooms/Big4WayTunnel.tscn" id="17_qxf3t"]
+[ext_resource type="PackedScene" uid="uid://ery7nslxvry5" path="res://Prefabs/BridgeRooms/BigCornerTunnel2.tscn" id="18_b14d7"]
+[ext_resource type="PackedScene" uid="uid://cuwswt1nxplu4" path="res://Prefabs/BridgeRooms/BigCornerTunnel.tscn" id="19_72k0k"]
+[ext_resource type="PackedScene" uid="uid://balri3cb6a80a" path="res://Prefabs/BridgeRooms/BigTunnel.tscn" id="20_mig8f"]
 [ext_resource type="PackedScene" uid="uid://v6dsccln507i" path="res://Prefabs/NoPathfindingRooms/TunnelCorner.tscn" id="21_otsus"]
+[ext_resource type="PackedScene" uid="uid://c4kfyqc7i13iy" path="res://Prefabs/BridgeRooms/BigVerticalCornerTunnel2.tscn" id="21_uw55n"]
 [ext_resource type="Script" uid="uid://bpxf84tn8ulas" path="res://WashingMachine(Temp)/New Scripts/AStar/AStarManager.gd" id="22_102yg"]
 [ext_resource type="PackedScene" uid="uid://cjur4rnlm36g0" path="res://Prefabs/NoPathfindingRooms/TunnelCorner_2.tscn" id="22_ftrpn"]
+[ext_resource type="PackedScene" uid="uid://ckfvwvji3g2l3" path="res://Prefabs/BridgeRooms/BigVerticalCornerTunnel3.tscn" id="22_hwe67"]
 [ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="23_1o1ft"]
 [ext_resource type="PackedScene" uid="uid://c63qcdav6m1gn" path="res://Prefabs/NoPathfindingRooms/TunnelCross.tscn" id="23_c600a"]
+[ext_resource type="PackedScene" uid="uid://dahwpfuxjixcn" path="res://Prefabs/BridgeRooms/BigVerticalCornerTunnel4.tscn" id="23_d64ws"]
 [ext_resource type="Script" uid="uid://dl5n6pkqsstlk" path="res://WashingMachine(Temp)/New Scripts/AStar/ExitNode.gd" id="24_du44r"]
+[ext_resource type="PackedScene" uid="uid://cu516a1mhomlt" path="res://Prefabs/BridgeRooms/BigVerticalCornerTunnel.tscn" id="24_mp4qm"]
 [ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="24_otsus"]
 [ext_resource type="PackedScene" uid="uid://j6jqsjmlk6ng" path="res://Prefabs/NoPathfindingRooms/TunnelStraight.tscn" id="24_vfxdk"]
 [ext_resource type="PackedScene" uid="uid://cfhe1hrtf7hev" path="res://Prefabs/NoPathfindingRooms/TunnelT.tscn" id="25_eaoyf"]
+[ext_resource type="PackedScene" uid="uid://by2ldkyxwa836" path="res://Prefabs/BridgeRooms/BigVerticalTunnel2.tscn" id="25_tnr4y"]
+[ext_resource type="PackedScene" uid="uid://6yyldjun085w" path="res://Prefabs/BridgeRooms/BigVerticalTunnel.tscn" id="26_822jq"]
 [ext_resource type="PackedScene" uid="uid://e170bj6ievmt" path="res://Prefabs/NoPathfindingRooms/TunnelT_2.tscn" id="26_sw5h2"]
+[ext_resource type="PackedScene" uid="uid://c6yl1pmcc2l8d" path="res://Prefabs/BridgeRooms/Bridge2.tscn" id="27_6nxsc"]
 [ext_resource type="PackedScene" uid="uid://cayx2pdw66xj1" path="res://Prefabs/NoPathfindingRooms/TunnelT_3.tscn" id="27_tj2d4"]
+[ext_resource type="PackedScene" uid="uid://dthp6cwdqle06" path="res://Prefabs/BridgeRooms/Bridge3.tscn" id="28_j1r7x"]
+[ext_resource type="PackedScene" uid="uid://cygcr5u1b5lod" path="res://Prefabs/BridgeRooms/Bridge4.tscn" id="29_bi4ib"]
 [ext_resource type="PackedScene" uid="uid://cgry134daitxi" path="res://WashingMachine(Temp)/Scenes/ShovelRoom.tscn" id="29_c600a"]
+[ext_resource type="PackedScene" uid="uid://b7ds77m88l6cm" path="res://Prefabs/BridgeRooms/Bridge.tscn" id="30_0dbgr"]
 [ext_resource type="PackedScene" uid="uid://wwrh3wjag0m1" path="res://Prefabs/NoPathfindingRooms/SmallReactorRoom.tscn" id="30_eaoyf"]
 [ext_resource type="PackedScene" uid="uid://il54hynr8q0k" path="res://Prefabs/Rooms/emptySpace.tscn" id="30_vfxdk"]
 [ext_resource type="PackedScene" uid="uid://b12p3801y0un0" path="res://WashingMachine(Temp)/enemy_mother_alien.tscn" id="32_vfxdk"]
@@ -71,9 +83,9 @@ map_generator = NodePath("Rooms")
 script = ExtResource("2_3ayd1")
 pathManager = NodePath("../AStarManager")
 enemySpawner = NodePath("../EnemySpawner")
-standardRooms = Array[PackedScene]([ExtResource("14_du44r"), ExtResource("15_h5co7"), ExtResource("21_otsus"), ExtResource("22_ftrpn"), ExtResource("23_c600a"), ExtResource("24_vfxdk"), ExtResource("25_eaoyf"), ExtResource("26_sw5h2"), ExtResource("27_tj2d4")])
-redRooms = Array[PackedScene]([ExtResource("16_4wn4d"), ExtResource("17_ic5h3"), ExtResource("18_yektu"), ExtResource("19_75h8b")])
-greenRooms = Array[PackedScene]([ExtResource("3_1is3q"), ExtResource("4_6wqa4"), ExtResource("5_n5rj2"), ExtResource("6_k2voo"), ExtResource("7_ve4mt"), ExtResource("8_1cw0n"), ExtResource("9_u1fqi"), ExtResource("2_1e7nr"), ExtResource("10_7pevy"), ExtResource("12_3ayd1"), ExtResource("11_kbvvn")])
+standardRooms = Array[PackedScene]([ExtResource("3_1is3q"), ExtResource("4_6wqa4"), ExtResource("5_n5rj2"), ExtResource("6_k2voo"), ExtResource("7_ve4mt"), ExtResource("8_1cw0n"), ExtResource("9_u1fqi"), ExtResource("2_1e7nr"), ExtResource("10_7pevy"), ExtResource("12_3ayd1"), ExtResource("11_kbvvn")])
+redRooms = Array[PackedScene]([ExtResource("14_gmf1v"), ExtResource("15_mdsd5"), ExtResource("16_vpiqu"), ExtResource("17_qxf3t"), ExtResource("18_b14d7"), ExtResource("19_72k0k"), ExtResource("20_mig8f"), ExtResource("21_uw55n"), ExtResource("22_hwe67"), ExtResource("23_d64ws"), ExtResource("24_mp4qm"), ExtResource("25_tnr4y"), ExtResource("26_822jq"), ExtResource("27_6nxsc"), ExtResource("28_j1r7x"), ExtResource("29_bi4ib"), ExtResource("30_0dbgr")])
+greenRooms = Array[PackedScene]([ExtResource("30_eaoyf"), ExtResource("21_otsus"), ExtResource("22_ftrpn"), ExtResource("23_c600a"), ExtResource("24_vfxdk"), ExtResource("25_eaoyf"), ExtResource("26_sw5h2"), ExtResource("27_tj2d4")])
 dead_end = ExtResource("13_du44r")
 space_tile = ExtResource("30_vfxdk")
 closing_rooms = Array[PackedScene]([ExtResource("3_1is3q"), ExtResource("4_6wqa4"), ExtResource("5_n5rj2"), ExtResource("6_k2voo"), ExtResource("7_ve4mt"), ExtResource("8_1cw0n"), ExtResource("9_u1fqi")])
