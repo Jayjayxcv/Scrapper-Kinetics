@@ -28,7 +28,8 @@ func findPath(id1: int, id2: int) -> void:
 	var lastV: Vector3
 	for v in path:
 		if !first:
-			line.line(lastV,v)
+#			line.line(lastV,v)
+			pass
 		else:
 			first = false
 		lastV = v

@@ -2,6 +2,7 @@ class_name PlayerHurtbox extends Area3D
 
 @export var health: int = 100
 
+@rpc("any_peer","call_local")
 func playerHurt(damage: int) -> void:
 	health -= damage
 	print("player hurt")
@@ -10,9 +11,9 @@ func playerHurt(damage: int) -> void:
 
 func _on_area_entered(area: Area3D) -> void:
 	#print("yues")
-	if area.is_in_group("projectile") && not GameManager.dead :
-		playerHurt(10)
-	if health <= 0 && not GameManager.dead:
+	if area.is_in_group("projectile") && !GameManager.dead :
+		playerHurt.rpc(10)
+	if health <= 0 && !GameManager.dead:
 		_die.rpc()
 
 @rpc("any_peer","call_local")
