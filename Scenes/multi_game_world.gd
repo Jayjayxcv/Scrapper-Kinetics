@@ -81,3 +81,4 @@ func respawn_rooms(new_seed: int) -> void:
 	var quest_tracker: QuestTracker = $Quest
 	quest_tracker._deinitialize_scoreing()
 	map_generation_manager.regenerate_map(new_seed)
+	GameManager.rooms_generated.emit()
