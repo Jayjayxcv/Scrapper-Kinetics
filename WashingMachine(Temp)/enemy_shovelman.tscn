@@ -67,7 +67,7 @@ collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RotationPivot/ScrapSight" unique_id=509027636]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
 shape = SubResource("BoxShape3D_sr6lt")
 
 [node name="AttackArea" type="Area3D" parent="RotationPivot" unique_id=1386235092]
@@ -82,7 +82,7 @@ shape = SubResource("BoxShape3D_8wa1r")
 
 [node name="BeehaveTree" type="Node" parent="." unique_id=1250411800 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("4_4wjoe")
-blackboard = NodePath("@Node@54685")
+blackboard = NodePath("@Node@54678")
 actor = NodePath("../RotationPivot/AttackArea")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 
