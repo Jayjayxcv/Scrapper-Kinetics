@@ -8,3 +8,6 @@ class_name MapGeneratorManager
 func generate_map(seed: int) -> void:
 	map_generator.spawn_rooms(seed)
 	#generated.emit()
+
+func regenerate_map(seed: int) -> void:
+	map_generator.reset_and_respawn(seed)

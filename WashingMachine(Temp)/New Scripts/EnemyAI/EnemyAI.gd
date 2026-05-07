@@ -25,6 +25,11 @@ var pathIndex: int
 @export var fall_acceleration: float = 74
 @export var rotation_speed: float = 1.0
 
+@export var damage: int = 5
+@export var attackIntervalMS: float = 1000
+var lastAttack: float = 0
+
+
 @export var collider: CollisionShape3D
 
 var target_velocity: Vector3 = Vector3.ZERO
@@ -41,8 +46,9 @@ func _ready() -> void:
 	for i in AStar.get_point_ids():
 		roamNodes.add_point(i, AStar.get_point_position(i))
 	if (multiplayer.is_server()) :
-		begin = true
-		print("begin")
+		#begin = true
+		#print("Enemy Spawned")
+		pass
 
 func _process(delta: float) -> void:
 	if !is_on_floor():
@@ -65,6 +71,9 @@ func _process(delta: float) -> void:
 
 	
 	move_and_slide()
+
+func spawnReady() -> void:
+	pass
 
 """func _on_map_generation_scene_generated() -> void:
 	await get_tree().process_frame

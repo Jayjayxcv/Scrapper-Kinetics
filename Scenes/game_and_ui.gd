@@ -22,3 +22,13 @@ func _spawn_players() -> void:
 @rpc("any_peer","call_local")
 func _spawn_world(seed: int) -> void:
 	world.spawn_rooms(seed)
+
+@rpc("any_peer","call_local")
+func _respawn_world(seed: int) -> void:
+	world.respawn_rooms(seed)
+
+func _process(delta: float) -> void:
+	if Input.is_action_pressed("spawnEnemyTest") && GameManager.quest_done && not GameManager.dead:
+		GameManager.quest_done = false
+		var new_seed: int = randi()
+		_respawn_world.rpc(new_seed)

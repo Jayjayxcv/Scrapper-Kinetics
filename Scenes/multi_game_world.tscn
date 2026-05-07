@@ -4,13 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://cc1m2a1obsyn4" path="res://addons/fpc/character.tscn" id="2_m2fjf"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_ebjqc"]
 [ext_resource type="PackedScene" uid="uid://iw4ks8imav11" path="res://Scenes/Entities/vr_player.tscn" id="3_ladv5"]
-[ext_resource type="PackedScene" uid="uid://bobxhvdbpgen0" path="res://Scenes/Entities/Objects/Scrap/scrap.tscn" id="4_7ogij"]
 [ext_resource type="PackedScene" uid="uid://15clcyvyd5id" path="res://Scenes/map_generation_base.tscn" id="7_j7rg4"]
 [ext_resource type="PackedScene" uid="uid://b1pe82ni6o681" path="res://WashingMachine(Temp)/enemy_washing_machine.tscn" id="8_ladv5"]
 [ext_resource type="Script" uid="uid://ltw2su1m6e7b" path="res://WashingMachine(Temp)/New Scripts/AStar/PathFinder.gd" id="9_7v11r"]
-[ext_resource type="Script" uid="uid://dkreek4q7f637" path="res://WashingMachine(Temp)/New Scripts/AStar/LineRender.gd" id="10_h68m6"]
 [ext_resource type="Texture2D" uid="uid://r7i1cyqqyldh" path="res://Models/ringed_gas_giant_planet.png" id="11_h68m6"]
-[ext_resource type="Script" uid="uid://bsrxr2bohng8c" path="res://WashingMachine(Temp)/New Scripts/SpawnEnemy.gd" id="12_wvfaa"]
 [ext_resource type="Script" uid="uid://ditxxu78evyd4" path="res://Scripts/QuestTrackin.gd" id="14_m2fjf"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_wvfaa"]
@@ -68,9 +65,6 @@ transform = Transform3D(1, 0, 0, 0, -0.612907, 0.79015505, 0, -0.79015505, -0.61
 shadow_enabled = true
 shadow_blur = 10.0
 
-[node name="Scrap" parent="." unique_id=1842436542 instance=ExtResource("4_7ogij")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0149012, 0.7413883, 2.4164128)
-
 [node name="Maincam" type="Camera3D" parent="." unique_id=1190607283]
 current = true
 
@@ -82,24 +76,13 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="MapGenerationScene" parent="." unique_id=2004740745 instance=ExtResource("7_j7rg4")]
 
-[node name="PathFinder" type="Node" parent="." unique_id=1946237315 node_paths=PackedStringArray("line")]
+[node name="PathFinder" type="Node" parent="." unique_id=1946237315]
 script = ExtResource("9_7v11r")
-line = NodePath("Line")
-
-[node name="Line" type="Node" parent="PathFinder" unique_id=396752565]
-script = ExtResource("10_h68m6")
-
-[node name="EnemySpawn" type="Marker3D" parent="." unique_id=737100592]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3279035, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1384652335]
 environment = SubResource("Environment_m2fjf")
 
-[node name="EnemySpawnButton" type="Node" parent="." unique_id=898466685]
-script = ExtResource("12_wvfaa")
-prefab = ExtResource("8_ladv5")
-
-[node name="Label3D" type="Label3D" parent="." unique_id=1843218664 node_paths=PackedStringArray("label")]
+[node name="Quest" type="Label3D" parent="." unique_id=1843218664 node_paths=PackedStringArray("label")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.089990854, 1.8878121, -3.5442586)
 visible = false
 pixel_size = 0.03
@@ -112,3 +95,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StartArea" unique_id=235950814]
 shape = SubResource("BoxShape3D_u3p3p")
+
+[node name="Info" type="Label3D" parent="." unique_id=1770200274]
+transform = Transform3D(-0.7764206, 0, 0.6302151, 0, 1, 0, -0.6302151, 0, -0.7764206, -2.7550602, 1.4921811, 2.9848356)
+text = "Have an alive player 
+press p to restart the map
+after the quests are done!
+"
+font_size = 38

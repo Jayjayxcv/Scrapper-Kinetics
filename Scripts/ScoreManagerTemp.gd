@@ -57,6 +57,7 @@ func get_quest_text() -> String:
 		QuestState.COLLECT:
 			return quest_text_collect
 		QuestState.COMPLETE:
+			GameManager.quest_done = true
 			return quest_text_complete
 	return ""
 

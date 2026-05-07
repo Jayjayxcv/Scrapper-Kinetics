@@ -5,6 +5,8 @@ class_name MapGenerator
 var nextDoorPos: Vector3
 static var isDone: bool = false
 
+@export var enemySpawner: EnemySpawner
+
 @export var random_seed: int = 0   # 0 = random each run
 
 @export var standardRooms: Array[PackedScene] = [] # Standard rooms can connect to any cluster type until that cluster is "started".
@@ -37,9 +39,11 @@ var green_placed: bool = false
 var blue_placed: bool = false
 
 @export var uniqueRooms: Array[PackedScene] = []
+@export var uniquedRoomsStorage: Array[PackedScene] = []
 var placed_unique: Array[PackedScene] = []
 
 @export var requiredRooms: Array[PackedScene] = []
+@export var requiredRoomsStorage: Array[PackedScene] = []
 var placed_required: Array[PackedScene] = []
 
 # Called when the node enters the scene tree for the first time.
@@ -182,7 +186,7 @@ func room_check(door_entry: Dictionary, door_idx: int) -> void:
 	var instance: RoomSegment
 	var door_transform: Transform3D = door_entry["transform"]
 	var door_type: String = door_entry["type"]
-	print("Next door position: ", door_transform.origin, " type: ", door_type)
+	#print("Next door position: ", door_transform.origin, " type: ", door_type)
 	
 	
 	nextDoorPos = transform3d_to_vector3i(doors[door_idx]["transform"] as Transform3D)
@@ -424,6 +428,8 @@ func close_ends() -> void:
 		if r is RoomNodeManager:
 			pathManager.NewRoom(r as RoomNodeManager)
 	isDone = true
+	
+	enemySpawner.spawn()
 		#var fits: bool = true
 		#var prefab: PackedScene = dead_end
 		#var instance: RoomSegment = prefab.instantiate() as RoomSegment
@@ -1107,3 +1113,32 @@ func is_facing_neg_x(marker: Marker3D) -> bool:
 		#int(round(a.origin.z / cell_size) as float)
 	#)
 	#return b
+
+func reset_and_respawn(seed: int) -> void:
+	
+	red_placed = false
+	green_placed = false
+	blue_placed = false
+	
+	isDone = false
+	
+	placed_unique = []
+	placed_required = []
+	
+	uniqueRooms = uniquedRoomsStorage.duplicate()
+	requiredRooms = requiredRoomsStorage.duplicate()
+	
+	doors = []
+	walls = []
+	exteriors = []
+	grid_map = []
+	
+	rooms = 2
+	
+	for n in get_children():
+		n.free()
+	
+	enemySpawner.reset_spawner()
+	
+	spawn_rooms(seed)
+	

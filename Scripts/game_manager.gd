@@ -14,6 +14,9 @@ var client_hand: Node3D
 
 var is_vr: bool = false
 
+var quest_done: bool = false
+var dead: bool = false
+
 @export var players_info: Dictionary[int, Array]
 func _ready() -> void:
 	multiplayer.peer_connected.connect(

@@ -75,3 +75,10 @@ func spawn_rooms(new_seed: int) -> void:
 	#var washing_machine: WashingMachineAI = $Enemy_WashingMachine
 	#washing_machine.pathf = $PathFinder
 	#washing_machine.start_pathing()
+
+func respawn_rooms(new_seed: int) -> void:
+	var map_generation_manager: MapGeneratorManager = $MapGenerationScene as MapGeneratorManager
+	var quest_tracker: QuestTracker = $Quest
+	quest_tracker._deinitialize_scoreing()
+	map_generation_manager.regenerate_map(new_seed)
+	GameManager.rooms_generated.emit()

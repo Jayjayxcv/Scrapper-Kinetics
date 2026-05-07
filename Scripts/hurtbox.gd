@@ -1,6 +1,23 @@
-extends Area3D
+class_name PlayerHurtbox extends Area3D
+
+@export var health: int = 100
+
+func playerHurt(damage: int) -> void:
+	health -= damage
+	print("player hurt")
 
 
-func _process(delta: float) -> void:
-	if (has_overlapping_areas()):
-		print ("Hurt Player")
+
+func _on_area_entered(area: Area3D) -> void:
+	#print("yues")
+	if area.is_in_group("projectile") && not GameManager.dead :
+		playerHurt(10)
+	if health <= 0 && not GameManager.dead:
+		_die.rpc()
+
+@rpc("any_peer","call_local")
+func _die() -> void:
+	$"../InteractionController".queue_free()
+	var body: Node3D = $"../Node3D"
+	body.hide() 
+	GameManager.dead = true

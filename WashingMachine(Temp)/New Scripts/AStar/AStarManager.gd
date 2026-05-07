@@ -57,11 +57,11 @@ var instance: Node
 var nod3D: Node3D
 var mark: MarkerNode
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("primary_interact") && !shown:
-		shown = true
-		print ("show markers")
-		markNodes()
+#func _process(_delta: float) -> void:
+	#if Input.is_action_just_pressed("spawnEnemyTest") && !shown:
+		#shown = true
+		#print ("show markers")
+		#markNodes()
 
 func markNodes() -> void:
 	for id in AStar.get_point_ids():

@@ -137,8 +137,6 @@ var mouseInput : Vector2 = Vector2(0,0)
 
 #endregion
 
-
-
 #region Main Control Flow
 
 func _ready():
