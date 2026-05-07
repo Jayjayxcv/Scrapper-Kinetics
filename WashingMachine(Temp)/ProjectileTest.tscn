@@ -10,7 +10,7 @@ subdivide_width = 5
 subdivide_depth = 5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_u40nt"]
-radius = 0.4595103
+radius = 0.6856961
 
 [node name="SoftBody3D" type="SoftBody3D" unique_id=157845475 node_paths=PackedStringArray("collider") groups=["projectile"]]
 mesh = SubResource("PlaneMesh_u40nt")

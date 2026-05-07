@@ -425,6 +425,9 @@ properties/3/replication_mode = 1
 properties/4/path = NodePath("Hurtbox:health")
 properties/4/spawn = true
 properties/4/replication_mode = 2
+properties/5/path = NodePath("Node3D:visible")
+properties/5/spawn = true
+properties/5/replication_mode = 2
 
 [node name="Character" type="CharacterBody3D" unique_id=1656167916 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH")]
 transform = Transform3D(-3.934025e-08, 0, -0.9, 0, 0.9, 0, 0.9, 0, -3.934025e-08, 0, 0, 0)
