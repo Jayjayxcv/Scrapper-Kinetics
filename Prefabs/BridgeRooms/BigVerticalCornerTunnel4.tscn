@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://ctpbsmjpnuyg1" path="res://Scripts/room_manager.gd" id="1_8cwbm"]
 [ext_resource type="PackedScene" uid="uid://2c3roo1qb1e6" path="res://Prefabs/BridgeRooms/BigCornerInclineTunnelInvert.blend" id="2_8cwbm"]
+[ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="3_nu6v3"]
+[ext_resource type="Script" uid="uid://dl5n6pkqsstlk" path="res://WashingMachine(Temp)/New Scripts/AStar/ExitNode.gd" id="4_vc7bd"]
+[ext_resource type="Script" uid="uid://p8d5aa2dfpfo" path="res://WashingMachine(Temp)/New Scripts/AStar/EntranceNode.gd" id="5_a7d1y"]
+[ext_resource type="Script" uid="uid://c661ctua5ht16" path="res://WashingMachine(Temp)/New Scripts/AStar/PathingNode.gd" id="6_o87ab"]
 
 [node name="BigVerticalCornerTunnel" type="Node3D" unique_id=394721721 node_paths=PackedStringArray("exit_points", "cells", "walls")]
 script = ExtResource("1_8cwbm")
@@ -83,3 +87,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 
 [node name="BigCornerInclineTunnelInvert" parent="." unique_id=551880207 instance=ExtResource("2_8cwbm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="PathfindingSetup" type="Node3D" parent="." unique_id=151519898]
+
+[node name="PathNodes" type="Node3D" parent="PathfindingSetup" unique_id=2119506541 groups=["RoomNodeManagers"]]
+script = ExtResource("3_nu6v3")
+
+[node name="Exit_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1420217081 node_paths=PackedStringArray("ExitDoorPath")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.92, 5, 10.654)
+script = ExtResource("4_vc7bd")
+ExitDoorPath = NodePath("../../../EntranceDoor/ExitDoor")
+
+[node name="Entrance_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1775833904 node_paths=PackedStringArray("EnterDoorPath")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+script = ExtResource("5_a7d1y")
+EnterDoorPath = NodePath("../../../EntranceDoor")
+
+[node name="PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1673682946 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.849, 1.252, 1.724)
+script = ExtResource("6_o87ab")
+connections = [NodePath("../Entrance_PathingNode"), NodePath("../PathingNode2")]
+metadata/_custom_type_script = "uid://c661ctua5ht16"
+
+[node name="PathingNode2" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=323860699 node_paths=PackedStringArray("connections")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1, 4.115, 6.292)
+script = ExtResource("6_o87ab")
+connections = [NodePath("../Exit_PathingNode")]
+metadata/_custom_type_script = "uid://c661ctua5ht16"
