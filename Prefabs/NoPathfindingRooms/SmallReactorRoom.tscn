@@ -58,14 +58,14 @@ size = Vector3(20, 8, 20)
 [node name="StartRoom" type="Node3D" unique_id=1071853269 node_paths=PackedStringArray("exit_points", "cells", "walls")]
 script = ExtResource("1_bbuta")
 exit_points = [NodePath("EntranceDoor/ExitDoor"), NodePath("EntranceDoor/ExitDoor2")]
-exit_types = Array[String](["green"])
+exit_types = Array[String](["green", "green"])
 cells = [NodePath("EntranceDoor/Tile1"), NodePath("EntranceDoor/Tile2"), NodePath("EntranceDoor/Tile3"), NodePath("EntranceDoor/Tile4"), NodePath("EntranceDoor/Tile5"), NodePath("EntranceDoor/Tile6"), NodePath("EntranceDoor/Tile7"), NodePath("EntranceDoor/Tile8")]
 walls = [NodePath("EntranceDoor/Wall"), NodePath("EntranceDoor/Wall10"), NodePath("EntranceDoor/Wall11"), NodePath("EntranceDoor/Wall2"), NodePath("EntranceDoor/Wall3"), NodePath("EntranceDoor/Wall4"), NodePath("EntranceDoor/Wall5"), NodePath("EntranceDoor/Wall6"), NodePath("EntranceDoor/Wall7"), NodePath("EntranceDoor/Wall12"), NodePath("EntranceDoor/Wall13"), NodePath("EntranceDoor/Wall14"), NodePath("EntranceDoor/Wall9")]
 
 [node name="EntranceDoor" type="Marker3D" parent="." unique_id=1783734823]
 
 [node name="SmallReactorRoom" parent="EntranceDoor" unique_id=1853358573 instance=ExtResource("2_dltue")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.002106, 0.0058596134, -4.99862)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -5)
 
 [node name="lvl1floor" type="StaticBody3D" parent="EntranceDoor/SmallReactorRoom" unique_id=1179812598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -140,7 +140,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -9)
 shape = SubResource("BoxShape3D_owos5")
 
 [node name="Ramp" type="StaticBody3D" parent="EntranceDoor/SmallReactorRoom" unique_id=1109084480]
-transform = Transform3D(0.9099614, -0.4146933, 0, 0.4146933, 0.9099614, 0, 0, 0, 1, 0.75, 2.1, 7)
+transform = Transform3D(0.9099614, -0.4146933, 0, 0.4146933, 0.9099614, 0, 0, 0, 1, 0.75, 2.1, 6.5)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceDoor/SmallReactorRoom/Ramp" unique_id=1917765552]
 shape = SubResource("BoxShape3D_kaoxt")

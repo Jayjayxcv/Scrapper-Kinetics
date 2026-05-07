@@ -5,8 +5,7 @@
 
 [node name="Bridge" type="Node3D" unique_id=113240567 node_paths=PackedStringArray("exit_points", "cells", "walls")]
 script = ExtResource("1_smv4g")
-exit_points = [null, null, null]
-exit_types = Array[String](["red", "red"])
+exit_points = [null, NodePath(""), null]
 cells = [NodePath("EntranceDoor/Tile1"), NodePath("EntranceDoor/Tile2"), NodePath("EntranceDoor/Tile3"), NodePath("EntranceDoor/Tile4"), NodePath("EntranceDoor/Tile5"), NodePath("EntranceDoor/Tile6"), NodePath("EntranceDoor/Tile7"), NodePath("EntranceDoor/Tile8"), NodePath("EntranceDoor/Tile9")]
 walls = [NodePath("EntranceDoor/Wall"), NodePath("EntranceDoor/Wall2"), null, null, NodePath("EntranceDoor/Wall5"), NodePath("EntranceDoor/Wall6"), NodePath("EntranceDoor/Wall7"), NodePath("EntranceDoor/Wall8")]
 

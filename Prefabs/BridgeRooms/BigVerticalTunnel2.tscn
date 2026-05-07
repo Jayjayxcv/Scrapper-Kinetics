@@ -6,7 +6,6 @@
 [node name="BigVerticalTunnel" type="Node3D" unique_id=1423312317 node_paths=PackedStringArray("exit_points", "cells", "walls")]
 script = ExtResource("1_g8vox")
 exit_points = [NodePath("EntranceDoor/ExitDoor")]
-exit_types = Array[String](["red"])
 cells = [NodePath("EntranceDoor/Tile1"), NodePath("EntranceDoor/Tile2"), NodePath("EntranceDoor/Tile3"), NodePath("EntranceDoor/Tile4")]
 walls = [NodePath("EntranceDoor/Wall"), NodePath("EntranceDoor/Wall10"), NodePath("EntranceDoor/Wall2"), NodePath("EntranceDoor/Wall3"), NodePath("EntranceDoor/Wall4"), NodePath("EntranceDoor/Wall5"), NodePath("EntranceDoor/Wall6"), NodePath("EntranceDoor/Wall7"), NodePath("EntranceDoor/Wall8"), NodePath("EntranceDoor/Wall9")]
 

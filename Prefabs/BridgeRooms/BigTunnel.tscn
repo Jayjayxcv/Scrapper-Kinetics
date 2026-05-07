@@ -6,7 +6,6 @@
 [node name="BigTunnel" type="Node3D" unique_id=1785435265 node_paths=PackedStringArray("exit_points", "cells", "walls")]
 script = ExtResource("1_2k7vi")
 exit_points = [NodePath("EntranceDoor/ExitDoor")]
-exit_types = Array[String](["red"])
 cells = [NodePath("EntranceDoor/Tile1"), NodePath("EntranceDoor/Tile2")]
 walls = [NodePath("EntranceDoor/Wall"), NodePath("EntranceDoor/Wall2"), NodePath("EntranceDoor/Wall3"), NodePath("EntranceDoor/Wall4")]
 
