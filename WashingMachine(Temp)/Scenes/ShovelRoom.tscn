@@ -281,7 +281,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 8)
 script = ExtResource("3_4rl5g")
 connections = [NodePath("../ShovelHome_PathingNode")]
 
-[node name="ShovelHome_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1268241250 node_paths=PackedStringArray("dropPoint")]
+[node name="ShovelHome_PathingNode" type="Marker3D" parent="PathfindingSetup/PathNodes" unique_id=1268241250 node_paths=PackedStringArray("dropPoint") groups=["RoomOppSpawns"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.69221, 0, 10)
 script = ExtResource("4_ys0si")
 type = "shovelman"

@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://e170bj6ievmt" path="res://Prefabs/NoPathfindingRooms/TunnelT_2.tscn" id="26_sw5h2"]
 [ext_resource type="PackedScene" uid="uid://cayx2pdw66xj1" path="res://Prefabs/NoPathfindingRooms/TunnelT_3.tscn" id="27_tj2d4"]
 [ext_resource type="PackedScene" uid="uid://cgry134daitxi" path="res://WashingMachine(Temp)/Scenes/ShovelRoom.tscn" id="29_c600a"]
+[ext_resource type="PackedScene" uid="uid://wwrh3wjag0m1" path="res://Prefabs/NoPathfindingRooms/SmallReactorRoom.tscn" id="30_eaoyf"]
 [ext_resource type="PackedScene" uid="uid://il54hynr8q0k" path="res://Prefabs/Rooms/emptySpace.tscn" id="30_vfxdk"]
 [ext_resource type="PackedScene" uid="uid://b12p3801y0un0" path="res://WashingMachine(Temp)/enemy_mother_alien.tscn" id="32_vfxdk"]
 [ext_resource type="PackedScene" uid="uid://bm6w5yyv03mae" path="res://WashingMachine(Temp)/enemy_shovelman.tscn" id="33_vfxdk"]
@@ -81,7 +82,9 @@ start_walls = [NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3")]
 goal_rooms = 50
 first_cell = NodePath("../Tile1")
 uniqueRooms = Array[PackedScene]([ExtResource("15_h5co7")])
-requiredRooms = Array[PackedScene]([ExtResource("29_c600a")])
+uniquedRoomsStorage = Array[PackedScene]([ExtResource("15_h5co7")])
+requiredRooms = Array[PackedScene]([ExtResource("29_c600a"), ExtResource("30_eaoyf")])
+requiredRoomsStorage = Array[PackedScene]([ExtResource("29_c600a"), ExtResource("30_eaoyf")])
 
 [node name="EnemySpawner" type="Node3D" parent="." unique_id=18442349 node_paths=PackedStringArray("PathManager")]
 script = ExtResource("35_ftrpn")

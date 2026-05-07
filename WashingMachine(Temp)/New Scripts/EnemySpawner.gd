@@ -15,6 +15,7 @@ class_name EnemySpawner extends Node
 var instance : EnemyAI
 
 func spawn() -> void:
+	#reset_spawner()
 	while StandardEnemyCount > 0:
 		var nextEnemy: int = randi_range(0, StandardEnemies.size() - 1)
 		var nextSpawnID: int = randi_range(0, AStar.get_point_count() - 1)
@@ -33,7 +34,7 @@ func spawn() -> void:
 		StandardEnemyCount -= 1
 	
 	# Spawns the room-specific enemies specified in the dictionary
-	for n in PathManager.MapNodes:
+	for n in get_tree().get_nodes_in_group("RoomOppSpawns"):
 		if n is RoomEnemySpawn:
 			print("Room Enemy Spawn Point located")
 			var spawner : RoomEnemySpawn = n as RoomEnemySpawn
@@ -57,3 +58,6 @@ func spawn() -> void:
 				print("No such enemy exists, check typo")
 	#sEngine.time_scale = 0.01
 	pass
+
+func reset_spawner() -> void:
+	StandardEnemyCount = 2

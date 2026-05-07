@@ -1,5 +1,7 @@
 extends Label3D
 
+class_name QuestTracker
+
 @export var quest_order: Array[String] = [
 	"Find the scrap",
 	"Collect the scrap",
@@ -35,7 +37,13 @@ func _initialize_scoreing() -> void:
 	get_tree().node_added.connect(_on_node_added)
 
 	_refresh()
-	
+
+func _deinitialize_scoreing() -> void:
+	for tracker: quest_tracker in get_tree().get_nodes_in_group("task"):
+		tracker.state_changed.disconnect(_refresh)
+	get_tree().node_added.disconnect(_on_node_added)
+	hide()
+
 func _on_node_added(node: Node) -> void:
 	await get_tree().process_frame
 	if node.is_in_group("task") and node.has_signal("state_changed"):
