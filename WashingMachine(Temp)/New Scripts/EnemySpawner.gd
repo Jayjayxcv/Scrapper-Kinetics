@@ -56,6 +56,16 @@ func spawn() -> void:
 
 			else:
 				print("No such enemy exists, check typo")
+	
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	
+	for c1 in get_children():
+		for c2 in get_children():
+			var child : CharacterBody3D = c1 as CharacterBody3D
+			var ignore : CharacterBody3D = c2 as CharacterBody3D
+			child.add_collision_exception_with(ignore)
 	#sEngine.time_scale = 0.01
 	pass
 

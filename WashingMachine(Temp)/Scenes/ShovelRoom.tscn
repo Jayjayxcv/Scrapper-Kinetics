@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://dl5n6pkqsstlk" path="res://WashingMachine(Temp)/New Scripts/AStar/ExitNode.gd" id="4_5phpc"]
 [ext_resource type="Script" uid="uid://ds66vhme71ilt" path="res://WashingMachine(Temp)/New Scripts/RoomEnemySpawn.gd" id="4_ys0si"]
 [ext_resource type="Script" uid="uid://p8d5aa2dfpfo" path="res://WashingMachine(Temp)/New Scripts/AStar/EntranceNode.gd" id="5_fdjt0"]
-[ext_resource type="PackedScene" uid="uid://bobxhvdbpgen0" path="res://Scenes/Entities/Objects/Scrap/scrap.tscn" id="9_fjrs5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kkxj0"]
 size = Vector3(10, 1, 10)
@@ -297,6 +296,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 script = ExtResource("5_fdjt0")
 EnterDoorPath = NodePath("../../../EntranceDoor")
 connections = [NodePath("../1_PathingNode")]
-
-[node name="Scrap" parent="PathfindingSetup/PathNodes" unique_id=741565685 instance=ExtResource("9_fjrs5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.275928, 0.49999905, -0.14742756)
