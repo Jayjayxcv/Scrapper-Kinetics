@@ -79,7 +79,6 @@ space_tile = ExtResource("30_vfxdk")
 closing_rooms = Array[PackedScene]([ExtResource("3_1is3q"), ExtResource("4_6wqa4"), ExtResource("5_n5rj2"), ExtResource("6_k2voo"), ExtResource("7_ve4mt"), ExtResource("8_1cw0n"), ExtResource("9_u1fqi")])
 first_door = NodePath("../StartRoomExitDoor")
 start_walls = [NodePath("../Wall"), NodePath("../Wall2"), NodePath("../Wall3")]
-goal_rooms = 50
 first_cell = NodePath("../Tile1")
 uniqueRooms = Array[PackedScene]([ExtResource("15_h5co7")])
 uniquedRoomsStorage = Array[PackedScene]([ExtResource("15_h5co7")])

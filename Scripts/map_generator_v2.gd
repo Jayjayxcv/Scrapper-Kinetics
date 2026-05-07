@@ -24,7 +24,7 @@ var doors: Array[Dictionary] = [] # Dictionary are: { "transform": Transform3D, 
 var walls: Array[Vector3i] = [] # not all walls, just exposed ones
 var exteriors: Array[Vector3i] = [] 
 
-@export var goal_rooms: int = 10 # how many rooms the map should have
+@export var goal_rooms: int = 20 # how many rooms the map should have
 var rooms: int = 2 # counts rooms that will be placed but aren't yet
 
 var grid_map: Array[Vector3i]
@@ -1134,6 +1134,8 @@ func reset_and_respawn(seed: int) -> void:
 	grid_map = []
 	
 	rooms = 2
+	
+	goal_rooms += 10
 	
 	for n in get_children():
 		n.free()
