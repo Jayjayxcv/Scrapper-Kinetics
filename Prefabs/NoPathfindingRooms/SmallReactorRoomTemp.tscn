@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://wwrh3wjag0m1"]
+[gd_scene format=3 uid="uid://dlkhspreql6q5"]
 
 [ext_resource type="Script" uid="uid://ctpbsmjpnuyg1" path="res://Scripts/room_manager.gd" id="1_hys83"]
 [ext_resource type="Script" uid="uid://bnsbj427uh11a" path="res://WashingMachine(Temp)/New Scripts/AStar/RoomNodeManager.gd" id="2_c1ccd"]

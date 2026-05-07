@@ -6,6 +6,8 @@
 [sub_resource type="LabelSettings" id="LabelSettings_r5v3i"]
 font_size = 32
 
+[sub_resource type="LabelSettings" id="LabelSettings_i5awk"]
+
 [node name="Lobby" type="Control" unique_id=1737114126 node_paths=PackedStringArray("host_controls", "player_cards")]
 layout_mode = 3
 anchors_preset = 15
@@ -34,25 +36,27 @@ layout_mode = 2
 
 [node name="Title" type="Label" parent="TitleMargin/VBoxContainer" unique_id=902148204]
 layout_mode = 2
+size_flags_vertical = 6
 text = "Waiting Lobby"
 label_settings = SubResource("LabelSettings_r5v3i")
 
 [node name="RoomCode" type="Label" parent="TitleMargin/VBoxContainer" unique_id=364839854]
 layout_mode = 2
 text = "Room Code: #####"
+label_settings = SubResource("LabelSettings_i5awk")
 horizontal_alignment = 1
 
 [node name="Centered" type="VBoxContainer" parent="." unique_id=573873418]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -96.0
-offset_top = -20.0
-offset_right = 96.0
-offset_bottom = 20.0
+anchors_preset = -1
+anchor_left = 0.41700003
+anchor_top = 0.46300003
+anchor_right = 0.583
+anchor_bottom = 0.537
+offset_left = -0.3840332
+offset_top = 3.9759827
+offset_right = 0.38397217
+offset_bottom = -3.9760132
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 17
@@ -71,10 +75,12 @@ alignment = 1
 
 [node name="Start" type="Button" parent="Centered/Controls" unique_id=717071376]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Start Game"
 
 [node name="Quit" type="Button" parent="Centered/Controls" unique_id=1334070658]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Quit Game"
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
