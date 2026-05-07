@@ -1138,5 +1138,7 @@ func reset_and_respawn(seed: int) -> void:
 	for n in get_children():
 		n.free()
 	
+	enemySpawner.reset_spawner()
+	
 	spawn_rooms(seed)
 	

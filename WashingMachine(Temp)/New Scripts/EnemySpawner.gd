@@ -31,6 +31,8 @@ func spawn() -> void:
 		
 		instance.begin = true
 		
+		instance.add_to_group("Opp")
+		
 		StandardEnemyCount -= 1
 	
 	# Spawns the room-specific enemies specified in the dictionary
@@ -53,6 +55,8 @@ func spawn() -> void:
 				i.spawnReady()
 				
 				i.begin = true
+				
+				i.add_to_group("Opp")
 
 			else:
 				print("No such enemy exists, check typo")
@@ -71,3 +75,5 @@ func spawn() -> void:
 
 func reset_spawner() -> void:
 	StandardEnemyCount = 2
+	for o in get_tree().get_nodes_in_group("Opp") :
+		o.free()

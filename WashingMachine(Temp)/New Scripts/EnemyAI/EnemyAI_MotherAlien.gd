@@ -48,3 +48,4 @@ func spawnReady() -> void:
 	instance.motherLocation = global_position
 	
 	instance.begin = true
+	instance.add_to_group("Opp")
