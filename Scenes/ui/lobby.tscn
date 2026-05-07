@@ -84,5 +84,6 @@ size_flags_horizontal = 3
 text = "Quit Game"
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="spawned" from="Centered/PlayerCards/PlayerCardSpawner" to="." method="_on_player_card_spawner_spawned"]
 [connection signal="pressed" from="Centered/Controls/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Centered/Controls/Quit" to="." method="_on_quit_pressed"]
