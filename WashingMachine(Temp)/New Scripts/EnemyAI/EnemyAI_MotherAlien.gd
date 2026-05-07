@@ -18,12 +18,6 @@ func _ready() -> void:
 	super()
 	
 	baseSpeed = speed
-	
-	instance = child.instantiate() as ChildAlienAI
-	add_child(instance)
-	instance.scale = Vector3(0.5, 0.5, 0.5)
-	instance.global_position = global_position + Vector3.FORWARD
-	instance.reparent(get_parent())
 
 func _process(delta: float) -> void:
 	super(delta)
@@ -36,9 +30,21 @@ func _process(delta: float) -> void:
 		angry = false
 		
 	instance.motherLocation = global_position
+	
+	#print("Mother: ", global_position)
 
 func checkChildLost() -> bool:
 	return instance.lost
 
 func callChild() -> void:
 	instance.called = true
+
+func spawnReady() -> void:
+	instance = child.instantiate() as ChildAlienAI
+	add_child(instance)
+	instance.scale = Vector3(0.5, 0.5, 0.5)
+	instance.global_position = global_position + Vector3.UP
+	instance.reparent(get_parent())
+	instance.motherLocation = global_position
+	
+	instance.begin = true

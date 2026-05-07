@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://gyaonerkw6lo" path="res://Scripts/hurtbox.gd" id="3_q62an"]
 [ext_resource type="Script" uid="uid://dgfl3skp075ft" path="res://addons/fpc/EditorModule.gd" id="3_v3ckk"]
 [ext_resource type="Script" uid="uid://u5u7xxlvmcxx" path="res://addons/fpc/debug.gd" id="3_x1wcc"]
+[ext_resource type="Script" uid="uid://ct6bbgt26vl7r" path="res://WashingMachine(Temp)/New Scripts/healthDisplay.gd" id="6_q34qd"]
 [ext_resource type="PackedScene" uid="uid://de55exyv4kfso" path="res://Systems/Interaction/interaction_controller.tscn" id="7_4fv23"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uy03j"]
@@ -397,6 +398,9 @@ _data = {
 &"land_right": SubResource("Animation_vsknp")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_q62an"]
+font_size = 47
+
 [sub_resource type="Theme" id="Theme_wdf0f"]
 MarginContainer/constants/margin_bottom = 10
 MarginContainer/constants/margin_left = 10
@@ -421,6 +425,7 @@ properties/3/replication_mode = 1
 
 [node name="Character" type="CharacterBody3D" unique_id=1656167916 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH")]
 transform = Transform3D(-3.934025e-08, 0, -0.9, 0, 0.9, 0, 0.9, 0, -3.934025e-08, 0, 0, 0)
+collision_layer = 2147483777
 script = ExtResource("1_0t4e8")
 default_reticle = "res://addons/fpc/reticles/reticle_1.tscn"
 HEAD = NodePath("Head")
@@ -452,13 +457,13 @@ shape = SubResource("CapsuleShape3D_uy03j")
 
 [node name="Hurtbox" type="Area3D" parent="." unique_id=1219879523]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32941848, 0)
-collision_layer = 132
-collision_mask = 128
+collision_layer = 128
+collision_mask = 2147483648
 monitorable = false
 script = ExtResource("3_q62an")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1088722030]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6653692, 0)
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0.6653692, 0)
 shape = SubResource("CapsuleShape3D_uy03j")
 
 [node name="CrouchAnimation" type="AnimationPlayer" parent="." unique_id=2146621399]
@@ -489,6 +494,14 @@ collision_mask = 3
 
 [node name="Hand" type="Marker3D" parent="Head/CamSpot/InteractionRaycast" unique_id=876639822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.9976974)
+
+[node name="Label" type="Label" parent="Head" unique_id=324676315 node_paths=PackedStringArray("player")]
+offset_right = 123.0
+offset_bottom = 63.0
+text = "Health: "
+label_settings = SubResource("LabelSettings_q62an")
+script = ExtResource("6_q34qd")
+player = NodePath("../..")
 
 [node name="UserInterface" type="Control" parent="." unique_id=93637387]
 layout_mode = 3

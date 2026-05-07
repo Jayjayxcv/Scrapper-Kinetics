@@ -55,7 +55,7 @@ replication_config = SubResource("SceneReplicationConfig_nqm6o")
 [node name="InteractionController" parent="." unique_id=1160296632 instance=ExtResource("3_qbyki")]
 
 [node name="Hurtbox" type="Area3D" parent="." unique_id=237487992]
-collision_layer = 132
+collision_layer = 2147483780
 collision_mask = 128
 monitorable = false
 

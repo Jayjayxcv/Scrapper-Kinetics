@@ -16,7 +16,7 @@ func tick(actor: Node, blackboard: Blackboard) -> int:
 	
 	var pointCount: int = stats.roamNodes.get_point_count()
 	
-	var destinationID: int = randi_range(0, pointCount)
+	var destinationID: int = randi_range(0, pointCount - 1)
 	if (destinationID != -1):
 		stats.destination = stats.roamNodes.get_point_position(destinationID)
 		#print(destination)

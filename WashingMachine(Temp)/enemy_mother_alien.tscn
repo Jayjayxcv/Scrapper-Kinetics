@@ -4,10 +4,12 @@
 [ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="2_bpkl6"]
 [ext_resource type="PackedScene" uid="uid://dkeupcn1bbgux" path="res://WashingMachine(Temp)/path_finder.tscn" id="2_sr6lt"]
 [ext_resource type="PackedScene" uid="uid://nu8bgjl0vjao" path="res://WashingMachine(Temp)/enemy_child_alien.tscn" id="2_tamyy"]
+[ext_resource type="Material" uid="uid://cnhrvvukpii0d" path="res://WashingMachine(Temp)/Materials/green.tres" id="3_x3x2c"]
 [ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="3_yonje"]
 [ext_resource type="Script" uid="uid://bkr7qj44253ue" path="res://addons/beehave/nodes/composites/simple_parallel.gd" id="4_xwdd5"]
 [ext_resource type="Script" uid="uid://c84st521ytmk3" path="res://addons/beehave/nodes/decorators/until_fail.gd" id="5_dawwd"]
 [ext_resource type="Script" uid="uid://crkjak4kyv56m" path="res://addons/beehave/nodes/decorators/inverter.gd" id="6_ax0be"]
+[ext_resource type="Script" uid="uid://inqyqxdhgyy7" path="res://WashingMachine(Temp)/New Scripts/Beehave/ConditionLeaf/bh_start.gd" id="6_dxa8u"]
 [ext_resource type="Script" uid="uid://b67jxadjxeiup" path="res://WashingMachine(Temp)/New Scripts/Beehave/ConditionLeaf/bh_CheckSight.gd" id="7_rjyjn"]
 [ext_resource type="Script" uid="uid://cc5orwbbh7180" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_FindUnsearched.gd" id="8_gnexj"]
 [ext_resource type="Script" uid="uid://cjcymx7mbebb0" path="res://WashingMachine(Temp)/New Scripts/Beehave/ActionLeaf/bh_FindPath.gd" id="9_5ik1x"]
@@ -41,10 +43,12 @@ size = Vector3(3.0954895, 3, 2.9385986)
 script = ExtResource("1_o848l")
 childSight = NodePath("RotationPivot/ChildSight")
 child = ExtResource("2_tamyy")
+angrySpeedMultipler = 3
 pathf = NodePath("PathFinder")
 sight = NodePath("RotationPivot/Sight")
 attack = NodePath("RotationPivot/AttackArea")
-speed = 6.0
+speed = 3.0
+attackIntervalMS = 2000.0
 collider = NodePath("CollisionShape3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1296443201]
@@ -55,6 +59,7 @@ shape = SubResource("CapsuleShape3D_o848l")
 [node name="Model" type="Node3D" parent="RotationPivot" unique_id=1640406764]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RotationPivot/Model" unique_id=1920481827]
+material_override = ExtResource("3_x3x2c")
 mesh = SubResource("CapsuleMesh_avyx5")
 
 [node name="Label3D" type="Label3D" parent="RotationPivot/Model" unique_id=62662792]
@@ -62,8 +67,8 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 text = "Mother Alien"
 
 [node name="Sight" type="Area3D" parent="RotationPivot" unique_id=242847333]
-collision_layer = 0
-collision_mask = 4
+collision_layer = 2147483648
+collision_mask = 2147483648
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RotationPivot/Sight" unique_id=1999063218]
@@ -81,7 +86,7 @@ shape = SubResource("BoxShape3D_sr6lt")
 
 [node name="AttackArea" type="Area3D" parent="RotationPivot" unique_id=1386235092]
 collision_layer = 0
-collision_mask = 4
+collision_mask = 2147483648
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RotationPivot/AttackArea" unique_id=113911438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.558)
@@ -91,13 +96,18 @@ shape = SubResource("BoxShape3D_8wa1r")
 
 [node name="Mother Alien Beehave" type="Node" parent="." unique_id=1661699231 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("2_bpkl6")
-blackboard = NodePath("@Node@184690")
+blackboard = NodePath("@Node@54685")
 actor = NodePath("..")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 
 [node name="SequenceComposite" type="Node" parent="Mother Alien Beehave" unique_id=124284532]
 script = ExtResource("3_yonje")
 metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="EnemyStart" type="Node" parent="Mother Alien Beehave/SequenceComposite" unique_id=1647752034 node_paths=PackedStringArray("stats")]
+script = ExtResource("6_dxa8u")
+stats = NodePath("../../..")
+metadata/_custom_type_script = "uid://inqyqxdhgyy7"
 
 [node name="SimpleParallelComposite" type="Node" parent="Mother Alien Beehave/SequenceComposite" unique_id=619951240]
 script = ExtResource("4_xwdd5")
@@ -264,8 +274,9 @@ metadata/_custom_type_script = "uid://bmpk5wfd600wg"
 script = ExtResource("4_xwdd5")
 metadata/_custom_type_script = "uid://bkr7qj44253ue"
 
-[node name="AlienMotherAttack" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Aggressive Chase" unique_id=739186890]
+[node name="AlienMotherAttack" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Aggressive Chase" unique_id=739186890 node_paths=PackedStringArray("stats")]
 script = ExtResource("16_5ik1x")
+stats = NodePath("../../../../../..")
 metadata/_custom_type_script = "uid://bqdbloq3y07uy"
 
 [node name="TurnTowardsTarget" type="Node" parent="Mother Alien Beehave/SequenceComposite/SimpleParallelComposite2/Search for player/Aggressive Chase" unique_id=1861895405 node_paths=PackedStringArray("stats")]

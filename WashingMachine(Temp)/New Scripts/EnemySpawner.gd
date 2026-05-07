@@ -1,0 +1,59 @@
+class_name EnemySpawner extends Node
+
+# Spawns
+
+@export var StandardEnemies : Array[PackedScene]
+
+@export var RoomEnemies: Dictionary[String,PackedScene]
+
+@export var StandardEnemyCount : int = 2
+
+@export var PathManager: AStarManager
+
+@onready var AStar: AStar3D = AStarManager.AStar
+
+var instance : EnemyAI
+
+func spawn() -> void:
+	while StandardEnemyCount > 0:
+		var nextEnemy: int = randi_range(0, StandardEnemies.size() - 1)
+		var nextSpawnID: int = randi_range(0, AStar.get_point_count() - 1)
+		var p : PackedScene = StandardEnemies[nextEnemy]
+		instance = p.instantiate() as Node3D
+		add_child(instance)
+		instance.scale = Vector3(0.5, 0.5, 0.5)
+		instance.global_position = AStar.get_point_position(nextSpawnID) + Vector3.UP
+		
+		print("Spawning at: ", AStar.get_point_position(nextSpawnID))
+		
+		instance.spawnReady()
+		
+		instance.begin = true
+		
+		StandardEnemyCount -= 1
+	
+	# Spawns the room-specific enemies specified in the dictionary
+	for n in PathManager.MapNodes:
+		if n is RoomEnemySpawn:
+			print("Room Enemy Spawn Point located")
+			var spawner : RoomEnemySpawn = n as RoomEnemySpawn
+			if RoomEnemies.has(spawner.type):
+				var p: PackedScene = RoomEnemies.get(spawner.type)
+				var i: RoomEnemyAI = p.instantiate() as RoomEnemyAI
+				add_child(i)
+				i.scale = Vector3(0.5, 0.5, 0.5)
+				i.global_position = spawner.global_position + Vector3.UP
+				i.home = spawner.global_position
+				print(spawner.dropPoint.global_position)
+				i.drop = spawner.dropPoint.global_position
+				
+				print("Spawning room enemy at: ", spawner.global_position)
+				
+				i.spawnReady()
+				
+				i.begin = true
+
+			else:
+				print("No such enemy exists, check typo")
+	#sEngine.time_scale = 0.01
+	pass

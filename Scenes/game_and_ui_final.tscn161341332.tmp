@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://jyxaqp2eiogp"]
+
+[ext_resource type="Script" uid="uid://bcd4eyo70akl0" path="res://Scenes/game_and_ui.gd" id="1_xuljn"]
+[ext_resource type="Script" uid="uid://c1uwrr2p6od7" path="res://Scenes/vr_cheaker.gd" id="2_mijwv"]
+[ext_resource type="Script" uid="uid://dfe8dndet1tr1" path="res://Scenes/Entities/node_that_kills_fake_player.gd" id="2_u3701"]
+[ext_resource type="PackedScene" uid="uid://yhds1tlu64fa" path="res://Scenes/lobby_ui.tscn" id="3_n56fl"]
+[ext_resource type="PackedScene" uid="uid://cga4k3ntnmxxy" path="res://Scenes/multi_game_world.tscn" id="5_u3701"]
+[ext_resource type="Script" uid="uid://d3wa0a5bopk64" path="res://Scenes/game_ui.gd" id="6_liif5"]
+[ext_resource type="Texture2D" uid="uid://cocudmykpsjie" path="res://Models/Hand_icon.png" id="9_6xnyl"]
+[ext_resource type="Texture2D" uid="uid://cbhxhw0bskmju" path="res://Models/Sprint_icon.png" id="10_jsvnn"]
+[ext_resource type="Script" uid="uid://dob3pba7ag8lg" path="res://addons/touch_joystick/joystick.gd" id="10_u6i63"]
+[ext_resource type="Texture2D" uid="uid://bi10ik056eops" path="res://Models/Flashlight_icon.png" id="11_gtm10"]
+
+[node name="GameAndUi" type="Node" unique_id=1019102727]
+script = ExtResource("1_xuljn")
+
+[node name="NodeThatKillsFakePlayer" type="Node" parent="." unique_id=925708749]
+script = ExtResource("2_u3701")
+
+[node name="VrCheaker" type="Node" parent="." unique_id=1827057816]
+script = ExtResource("2_mijwv")
+
+[node name="Ui" parent="." unique_id=1666421763 instance=ExtResource("3_n56fl")]
+
+[node name="Lobby" parent="Ui" index="1" unique_id=1737114126 node_paths=PackedStringArray("host_controls")]
+host_controls = []
+
+[node name="VirtualKeyboard2D" parent="Ui" index="2" unique_id=751345784]
+visible = false
+
+[node name="GameWorld" parent="." unique_id=1446482818 instance=ExtResource("5_u3701")]
+unique_name_in_owner = true
+
+[node name="GameUI" type="Control" parent="." unique_id=165208196]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_liif5")
+
+[node name="GridContainer" type="GridContainer" parent="GameUI" unique_id=1079628035]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -308.0
+offset_top = -314.00003
+offset_right = 200.33337
+offset_bottom = 204.33337
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.6, 0.6)
+columns = 2
+
+[node name="Interact" type="TouchScreenButton" parent="GameUI/GridContainer" unique_id=225124805]
+position = Vector2(21.666666, 138.33337)
+texture_normal = ExtResource("9_6xnyl")
+action = "primary_interact"
+
+[node name="Sprint" type="TouchScreenButton" parent="GameUI/GridContainer" unique_id=987622301]
+position = Vector2(256.66666, 1.6667175)
+texture_normal = ExtResource("10_jsvnn")
+action = "sprint"
+
+[node name="Crouch" type="TouchScreenButton" parent="GameUI/GridContainer" unique_id=395444557]
+position = Vector2(256.66666, 270.00003)
+texture_normal = ExtResource("11_gtm10")
+action = "crouch"
+
+[node name="Moving" type="Node2D" parent="GameUI" unique_id=1312105107]
+position = Vector2(125.99999, 342)
+scale = Vector2(3.5, 3.5)
+script = ExtResource("10_u6i63")
+base_color = Color(0.9471994, 0.9471994, 0.9471994, 1)
+left = &"look_left"
+right = &"look_right"
+up = &"look_up"
+down = &"look_down"
+metadata/_custom_type_script = "uid://dob3pba7ag8lg"
+
+[node name="Looking" type="Node2D" parent="GameUI" unique_id=2140097426]
+position = Vector2(407.99997, 513)
+scale = Vector2(3.5, 3.5)
+script = ExtResource("10_u6i63")
+base_color = Color(0.9471994, 0.9471994, 0.9471994, 1)
+left = &"move_left"
+right = &"move_right"
+up = &"move_forward"
+down = &"move_back"
+metadata/_custom_type_script = "uid://dob3pba7ag8lg"
+
+[editable path="Ui"]
