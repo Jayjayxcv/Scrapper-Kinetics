@@ -19,4 +19,5 @@ An unfinished 3D multiplayer sci-fi scavenging prototype built in **Godot 4 (GDS
 ## Project Status
 Archived prototype / technical demo. Contains work-in-progress test scenes and temporary development files left as-is from group development.
 <img width="1021" height="624" alt="image" src="https://github.com/user-attachments/assets/b471ae3e-fcce-4066-9a24-00ce459c4f27" />
-<img width="1021" height="624" alt="image" src="https://github.com/user-attachments/assets/218db3bf-2906-4d60-b5bf-df5dc0c70f32" />
+<img width="1131" height="622" alt="image" src="https://github.com/user-attachments/assets/b490e037-8eaa-4222-816a-aa3ad8eb1710" />
+<img width="3838" height="1683" alt="image" src="https://github.com/user-attachments/assets/b1fa26da-813b-40a7-9d52-fcbf5b9d987e" />
